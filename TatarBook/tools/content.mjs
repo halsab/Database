@@ -39,6 +39,16 @@ function decodeCell(cell, hint) {
   return result;
 }
 
+export function encodeTsvCell(value) {
+  const left = /^ */.exec(value)[0].length;
+  if (left === value.length) return '\\s'.repeat(left);
+  const right = / *$/.exec(value)[0].length;
+  const inner = value.slice(left, value.length - right).replace(/[\\\\\t\n\r]/g, (ch) => ({
+    '\\': '\\\\', '\t': '\\t', '\n': '\\n', '\r': '\\r',
+  })[ch]);
+  return '\\s'.repeat(left) + inner + '\\s'.repeat(right);
+}
+
 export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
@@ -109,6 +119,7 @@ export async function bookFromVault(folder) {
     const entries = [];
     let parts, part;
     for (const line of lines) {
+      if (line === '<!-- tatarbook:draft -->') throw new Error(hint + ': незавершённый черновик');
       if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
       if (line === entry) {
         parts = new Map();
