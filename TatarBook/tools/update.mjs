@@ -47,8 +47,9 @@ if (command === 'new-chapter' && args.length === 2) {
   if (dictionaryFromTsv(old).some((item) => item.tatar === tatar && item.oldTatar === oldTatar)) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {
-    await appendFile(path, (old.endsWith('\n') ? '' : '\n') +
-      [tatar, oldTatar].map(encodeTsvCell).join('\t') + '\n');
+    const cells = [tatar, oldTatar].map(encodeTsvCell);
+    if (old.split(/\r?\n/, 1)[0] === 'tatar\toldTatar\tru') cells.push('null');
+    await appendFile(path, (old.endsWith('\n') ? '' : '\n') + cells.join('\t') + '\n');
     console.log('Пара добавлена в TatarBook/source/dictionary.tsv. Укажите источник в PR.');
   }
 } else if ((command === 'preview' || command === 'prepare') && !args.length) {

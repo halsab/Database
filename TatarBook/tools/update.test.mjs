@@ -100,3 +100,17 @@ test('stale config blocks preparation before an artifact can be overwritten', as
   assert.throws(() => f.invoke('prepare'), /должны совпадать/);
   assert.equal(await f.raw('dictionary'), dict);
 });
+
+test('add-word continues to work after enabling the optional Russian column', async (t) => {
+  const f = await copyFixture(t);
+  const source = join(f.dir, 'source/dictionary.tsv');
+  const current = (await readFile(source, 'utf8')).trimEnd();
+  const raw = current.split('\n');
+  if (raw[0] === 'tatar\toldTatar') {
+    await writeFile(source, 'tatar\toldTatar\tru\n' + raw.slice(1).map(row => row+'\t').join('\n') + '\n');
+  }
+  f.invoke('add-word', 'example-word-without-gloss', 'اب');
+  const next = dictionaryFromTsv(await readFile(source, 'utf8'));
+  assert.deepEqual(next.at(-1), {tatar: 'example-word-without-gloss', oldTatar: 'اب'});
+  assert.match(f.invoke('add-word', 'example-word-without-gloss', 'اب'), /уже есть/);
+});
