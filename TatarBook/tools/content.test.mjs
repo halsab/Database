@@ -60,3 +60,21 @@ test('generator preview emits the same data but never updates active distributio
   }
   assert.throws(() => execFileSync(process.execPath, [fileURLToPath(cli), '--out', out], { stdio: 'pipe' }));
 });
+
+test('dictionary accepts optional Russian glosses without changing existing wire fields', () => {
+  const input = 'tatar\toldTatar\tru\r\nигълан\t\\sاِعلان\t["объявление","извещение"]\r\nкүңел\tكوڭل\tnull\r\nигълан\tاِعلان\t["объявление"]\r\n';
+  assert.deepEqual(dictionaryFromTsv(input), [
+    {tatar: 'игълан', oldTatar: ' اِعلان', ru: ['объявление', 'извещение']},
+    {tatar: 'күңел', oldTatar: 'كوڭل'},
+    {tatar: 'игълан', oldTatar: 'اِعلان', ru: ['объявление']},
+  ]);
+  assert.equal(Object.hasOwn(dictionaryFromTsv(input)[1], 'ru'), false);
+});
+
+test('dictionary rejects malformed, ambiguous or control-bearing Russian cells', () => {
+  for (const cell of ['[]', '"мир"', '[23]', '[""]', '["мир "]', '["world"]',
+    '["мир","Мир"]', '["мир\\tозеро"]', '["мир\\u202e"]', '["мир\\ud800"]', '{not json}']) {
+    assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\nсүз\tسوز\t' + cell + '\n'), /dictionary\.tsv:2.*ru/);
+  }
+  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\nсүз\tسوز\n'), /dictionary\.tsv:2/);
+});

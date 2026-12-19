@@ -49,16 +49,38 @@ export function encodeTsvCell(value) {
   return '\\s'.repeat(left) + inner + '\\s'.repeat(right);
 }
 
+function readRussianGlosses(cell, hint) {
+  let glosses;
+  try {
+    glosses = JSON.parse(cell);
+  } catch {
+    throw new Error(hint + ': ru должен быть JSON-массивом значений');
+  }
+  requireContent(
+    Array.isArray(glosses) && glosses.length > 0 && glosses.length <= 8 &&
+      glosses.every((value) => typeof value === 'string' && value !== '' &&
+        value === value.trim() && value.length <= 180 &&
+        /\p{Script=Cyrillic}/u.test(value) && !/[\p{Cc}\p{Cf}\p{Cs}]/u.test(value)) &&
+      new Set(glosses.map((value) => value.normalize('NFC').toLowerCase())).size === glosses.length,
+    hint + ': ru должен содержать 1–8 кратких неповторяющихся русских значений',
+  );
+  return glosses;
+}
+
 export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
-  requireContent(lines.shift() === 'tatar\toldTatar', 'Словарь: ожидаются столбцы tatar и oldTatar');
+  const header = lines.shift();
+  const withRu = header === 'tatar\toldTatar\tru';
+  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательный столбец ru');
   requireContent(lines.length > 0, 'Словарь не может быть пустым');
   return lines.map((row, i) => {
     const fields = row.split('\t');
     const hint = 'dictionary.tsv:' + (i + 2);
-    requireContent(fields.length === 2, hint + ': ожидаются ровно две ячейки');
-    return { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
+    requireContent(fields.length === (withRu ? 3 : 2), hint + ': неверное число ячеек');
+    const entry = { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
+    if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
+    return entry;
   });
 }
 
