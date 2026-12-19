@@ -40,21 +40,27 @@ test('prepare only increments the changed artifact plus manifest, never the quiz
   const f = await copyFixture(t);
   const oldBook = await f.raw('book');
   const oldTest = await f.raw('test');
-  const oldDict = await f.data('dictionary');
+  const rawDictionary = await f.raw('dictionary');
+  const oldDict = JSON.parse(rawDictionary);
   const before = await f.data('config');
+  const nextVersion = nextCompatibleVersion(oldDict.version);
+  assert.ok(oldDict.version < nextVersion);
   assert.match(f.invoke('prepare'), /Обновлять нечего/);
   f.invoke('add-word', 'example-word-for-test', ' اب ');
   assert.match(f.invoke('add-word', 'example-word-for-test', ' اب '), /уже есть/);
-  assert.match(f.invoke('preview'), /0\.2\.3 → 0\.2\.4/);
+  assert.ok(f.invoke('preview').includes(oldDict.version + ' → ' + nextVersion));
   assert.deepEqual(await f.data('config'), before);
   assert.match(f.invoke('prepare'), /dictionary\.json, config\.json/);
   assert.equal(await f.raw('book'), oldBook);
   assert.equal(await f.raw('test'), oldTest);
   const current = await f.data('dictionary');
-  assert.equal(current.version, '0.2.4');
+  assert.equal(current.version, nextVersion);
+  const unchangedPrefix = rawDictionary.replace(/\r?\n[ \t]*\]\r?\n[ \t]*\}[ \t]*(?:\r?\n)?$/, '')
+    .replace('"version": "' + oldDict.version + '"', '"version": "' + nextVersion + '"');
+  assert.ok((await f.raw('dictionary')).startsWith(unchangedPrefix + ','));
   assert.deepEqual(current.content, [...oldDict.content, { tatar: 'example-word-for-test', oldTatar: ' اب ' }]);
   assert.deepEqual((await f.data('config')).files, before.files.map(file =>
-    file.name === 'dictionary' ? { ...file, version: '0.2.4' } : file));
+    file.name === 'dictionary' ? { ...file, version: nextVersion } : file));
   assert.match(f.invoke('prepare'), /Обновлять нечего/);
 });
 
@@ -74,7 +80,7 @@ test('new chapter is staged for editing and cannot be prepared until removed fro
   await writeFile(file, template.replace('<!-- tatarbook:draft -->\n', '') + 'Проверочный абзац.\n');
   f.invoke('prepare');
   const updated = await f.data('book');
-  assert.equal(updated.version, '0.0.2');
+  assert.equal(updated.version, nextCompatibleVersion(book.version));
   assert.deepEqual(updated.content, [...book.content, {
     title: 'Глава для теста',
     contents: [{ text: { texts: ['Проверочный абзац.'] } }],
@@ -87,7 +93,8 @@ test('new chapter is staged for editing and cannot be prepared until removed fro
 test('stale config blocks preparation before an artifact can be overwritten', async (t) => {
   const f = await copyFixture(t);
   const data = await f.data('config');
-  data.files.find(file => file.name === 'dictionary').version = '0.2.9';
+  const dictionary = data.files.find(file => file.name === 'dictionary');
+  dictionary.version = nextCompatibleVersion(dictionary.version);
   await writeFile(join(f.dir, 'config.json'), JSON.stringify(data));
   const dict = await f.raw('dictionary');
   assert.throws(() => f.invoke('prepare'), /должны совпадать/);

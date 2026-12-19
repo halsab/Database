@@ -7,9 +7,15 @@ import { bookFromVault, dictionaryFromTsv } from './content.mjs';
 export const outputNames = ['book', 'dictionary'];
 function renderLike(value, original) {
   const end = original.includes('\r\n') ? '\r\n' : '\n';
-  const indent = /^\{\r?\n([ \t]+)"/.exec(original)?.[1] ?? '  ';
-  return JSON.stringify(value, null, indent).replaceAll('\n', end) +
-    (original.endsWith('\n') ? end : '');
+  const keyIndent = /^\{\r?\n([ \t]+)"/.exec(original)?.[1] ?? '  ';
+  // Some shipped files used 2-space JSON with a base offset after the opening brace.
+  // Read the root closing brace as that offset so updates do not reindent old rows.
+  const closingIndent = /\r?\n([ \t]*)\}[ \t]*(?:\r?\n)?$/.exec(original)?.[1] ?? '';
+  const baseIndent = keyIndent.startsWith(closingIndent) && keyIndent.length > closingIndent.length
+    ? closingIndent : '';
+  const indent = keyIndent.slice(baseIndent.length);
+  const output = JSON.stringify(value, null, indent).replaceAll('\n', end + baseIndent);
+  return output + (original.endsWith('\n') ? end : '');
 }
 
 // The current iOS client uses String '<', not a semantic version parser.
