@@ -1,5 +1,5 @@
 {
-    "version": "0.2.4",
+    "version": "0.2.5",
     "content": [
       {
         "tatar": "мәчет",
@@ -2052,6 +2052,42 @@
       {
         "tatar": "мунча",
         "oldTatar": "مونچه"
+      },
+      {
+        "tatar": "тимер",
+        "oldTatar": "تيمور"
+      },
+      {
+        "tatar": "чәй",
+        "oldTatar": "چاى"
+      },
+      {
+        "tatar": "агач",
+        "oldTatar": "آغاج"
+      },
+      {
+        "tatar": "балкон",
+        "oldTatar": "بالكون"
+      },
+      {
+        "tatar": "бамбук",
+        "oldTatar": "بامبوق"
+      },
+      {
+        "tatar": "барабан",
+        "oldTatar": "بارابان"
+      },
+      {
+        "tatar": "бант",
+        "oldTatar": "بانت"
+      },
+      {
+        "tatar": "сарык",
+        "oldTatar": "صارق"
+      },
+      {
+        "tatar": "каен",
+        "oldTatar": "قاين"
       }
     ]
   }
