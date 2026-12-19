@@ -1,0 +1,165 @@
+import { readFile, readdir, realpath } from 'node:fs/promises';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+
+const marker = (name) => '<!-- tatarbook:' + name + ' -->';
+const entry = marker('entry');
+const kinds = ['text', 'list', 'hTable', 'vTable', 'child'];
+const basename = /^(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.md$/;
+
+function requireContent(condition, hint) {
+  if (!condition) throw new Error(hint);
+}
+
+function normalizedLines(input) {
+  return input.replace(/\r\n/g, '\n').split('\n');
+}
+
+function body(lines) {
+  let a = 0, b = lines.length;
+  while (a < b && lines[a] === '') a++;
+  while (b > a && lines[b - 1] === '') b--;
+  return lines.slice(a, b);
+}
+
+const escapes = { '\\': '\\', t: '\t', n: '\n', r: '\r', s: ' ' };
+
+function decodeCell(cell, hint) {
+  requireContent(cell !== '' && !/^[ \t]|[ \t]$/.test(cell), hint + ': пустая ячейка или крайний пробел без \\s');
+  let result = '';
+  for (let i = 0; i < cell.length; i++) {
+    const ch = cell[i];
+    if (ch !== '\\') {
+      result += ch;
+      continue;
+    }
+    const key = cell[++i];
+    requireContent(Object.hasOwn(escapes, key), hint + ': неизвестная escape-последовательность');
+    result += escapes[key];
+  }
+  return result;
+}
+
+export function dictionaryFromTsv(input) {
+  const lines = normalizedLines(input);
+  if (lines.at(-1) === '') lines.pop();
+  requireContent(lines.shift() === 'tatar\toldTatar', 'Словарь: ожидаются столбцы tatar и oldTatar');
+  requireContent(lines.length > 0, 'Словарь не может быть пустым');
+  return lines.map((row, i) => {
+    const fields = row.split('\t');
+    const hint = 'dictionary.tsv:' + (i + 2);
+    requireContent(fields.length === 2, hint + ': ожидаются ровно две ячейки');
+    return { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
+  });
+}
+
+function linkFromLine(line, hint) {
+  const match = /^- \[([^\]]+)\]\(([^)]+)\)$/.exec(line);
+  requireContent(match && basename.test(match[2]) && match[2] !== 'index.md', hint + ': нужна локальная ссылка на .md');
+  return { title: match[1], path: match[2] };
+}
+
+function textBlock(lines, kind, hint) {
+  const result = {};
+  if (lines[0]?.startsWith('## ')) result.title = lines.shift().slice(3);
+  lines = body(lines);
+  if (kind === 'text' && lines.at(-1)?.startsWith('> ')) {
+    result.footer = lines.pop().slice(2);
+    lines = body(lines);
+  }
+  if (lines.length > 0) {
+    if (kind === 'list') {
+      requireContent(lines.every((l) => /^- .+/.test(l)), hint + ': список должен начинаться с "- " в каждой строке');
+      result.texts = lines.map((l) => l.slice(2));
+    } else {
+      requireContent(lines.every((l) => !/^#{1,6} |^> |^<!--|^~~~/.test(l)), hint + ': неожиданный заголовок, комментарий или разделитель в тексте');
+      result.texts = lines.join('\n').split(/\n{2,}/);
+    }
+  }
+  requireContent(Object.keys(result).length > 0, hint + ': пустой блок');
+  return result;
+}
+
+function tableBlock(lines, hint) {
+  requireContent(lines.shift() === '~~~tsv' && lines.pop() === '~~~' && lines.length > 0, hint + ': ожидается непустая таблица в ограде ~~~tsv');
+  return lines.map((line) => {
+    const [head, ...rows] = line.split('\t').map((field) => decodeCell(field, hint));
+    return rows.length ? { head, rows } : { head };
+  });
+}
+
+export async function bookFromVault(folder) {
+  const base = await realpath(folder);
+  const seen = new Set();
+
+  async function safeRead(file) {
+    const full = await realpath(file);
+    const rel = relative(base, full);
+    requireContent(rel && !isAbsolute(rel) && !rel.startsWith('..' + sep) && rel !== '..', 'Ссылка должна оставаться внутри book/');
+    requireContent(full === file, 'Символьные ссылки не поддерживаются');
+    requireContent(!seen.has(full), 'Повтор или цикл ссылки: ' + rel);
+    seen.add(full);
+    return normalizedLines(await readFile(full, 'utf8'));
+  }
+
+  async function chapter(file, expectedTitle) {
+    const hint = relative(base, file);
+    const lines = await safeRead(file);
+    const heading = lines.shift();
+    requireContent(heading === '# ' + expectedTitle, hint + ': заголовок должен совпадать с оглавлением');
+    const entries = [];
+    let parts, part;
+    for (const line of lines) {
+      if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
+      if (line === entry) {
+        parts = new Map();
+        entries.push(parts);
+        part = undefined;
+        continue;
+      }
+      const kind = kinds.find((k) => marker(k) === line);
+      if (kind) {
+        requireContent(parts && !parts.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
+        part = [];
+        parts.set(kind, part);
+      } else {
+        requireContent(part || line === '', hint + ': блок должен начинаться с комментария tatarbook');
+        part?.push(line);
+      }
+    }
+    requireContent(entries.length > 0, hint + ': глава без записей');
+    const contents = [];
+    for (const fields of entries) {
+      requireContent(fields.size > 0, hint + ': пустая запись');
+      if (fields.has('child')) {
+        const child = body(fields.get('child'));
+        requireContent(fields.size === 1 && child.length === 1, hint + ': подраздел — одна локальная ссылка');
+        const link = linkFromLine(child[0], hint);
+        contents.push(await chapter(resolve(dirname(file), link.path), link.title));
+        continue;
+      }
+      const result = {};
+      for (const [kind, field] of fields) {
+        const lines = body(field);
+        if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
+        else result[kind] = tableBlock(lines, hint);
+      }
+      contents.push(result);
+    }
+    return { title: expectedTitle, contents };
+  }
+
+  const root = resolve(base, 'index.md');
+  const index = await safeRead(root);
+  requireContent(index.shift()?.startsWith('# '), 'book/index.md: ожидается заголовок');
+  const content = [];
+  for (const line of body(index)) {
+    if (line === '') continue;
+    const link = linkFromLine(line, 'book/index.md');
+    content.push(await chapter(resolve(base, link.path), link.title));
+  }
+  requireContent(content.length > 0, 'Пустое оглавление');
+  for (const file of await readdir(base, { recursive: true })) {
+    if (file.endsWith('.md')) requireContent(seen.has(resolve(base, file)), 'Глава не включена в оглавление: ' + file);
+  }
+  return content;
+}
