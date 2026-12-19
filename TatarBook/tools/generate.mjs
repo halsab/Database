@@ -1,22 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { mkdir, realpath, writeFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bookFromVault, dictionaryFromTsv } from './content.mjs';
+import { inspectPublication } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(root, 'source');
-const config = JSON.parse(await readFile(resolve(root, 'config.json'), 'utf8'));
-const previous = {};
-for (const name of ['book', 'dictionary']) {
-  previous[name] = JSON.parse(await readFile(resolve(root, name + '.json'), 'utf8'));
-  const entry = config.files.find((record) => record.name === name);
-  assert.equal(entry?.version, previous[name].version, 'Версии ' + name + ' в config и JSON должны совпадать');
-}
-const generated = {
-  book: { version: previous.book.version, content: await bookFromVault(resolve(source, 'book')) },
-  dictionary: { version: previous.dictionary.version, content: dictionaryFromTsv(await readFile(resolve(source, 'dictionary.tsv'), 'utf8')) },
-};
+const { current: previous, draft: generated } = await inspectPublication(root);
+delete previous.config;
 
 const [mode, dir, ...extra] = process.argv.slice(2);
 if (mode === '--check' && !dir && !extra.length) {
