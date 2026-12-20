@@ -48,7 +48,7 @@ if (command === 'new-chapter' && args.length === 2) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {
     const cells = [tatar, oldTatar].map(encodeTsvCell);
-    if (old.split(/\r?\n/, 1)[0] === 'tatar\toldTatar\tru') cells.push('null');
+    if (['tatar\toldTatar\tru', 'tatar\toldTatar\tru\texplanationRu'].includes(old.split(/\r?\n/, 1)[0])) cells.push('null');
     await appendFile(path, (old.endsWith('\n') ? '' : '\n') + cells.join('\t') + '\n');
     console.log('Пара добавлена в TatarBook/source/dictionary.tsv. Укажите источник в PR.');
   }

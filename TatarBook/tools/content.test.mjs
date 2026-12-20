@@ -78,3 +78,33 @@ test('dictionary rejects malformed, ambiguous or control-bearing Russian cells',
   }
   assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\nсүз\tسوز\n'), /dictionary\.tsv:2/);
 });
+
+test('optional explanationRu adds a separate property and preserves legacy and ordinary rows', () => {
+  const header = 'tatar\toldTatar\tru\texplanationRu\r\n';
+  const row = 'сүз\tسوز\t["слово","речь"]';
+  const ordinary = 'көн\tكون\tnull';
+  const explanation = 'Значение зависит от контекста.';
+  assert.deepEqual(dictionaryFromTsv(header + row + '\t' + explanation + '\r\n' + ordinary + '\t\r\n' + row), [
+    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово','речь'], explanationRu: explanation},
+    {tatar: 'көн', oldTatar: 'كون'},
+    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово','речь']},
+  ]);
+  assert.equal(dictionaryFromTsv(header + row + '\t' + 'я'.repeat(420))[0].explanationRu.length, 420);
+});
+
+test('explanationRu rejects missing glosses, invalid text and unexpected columns', () => {
+  const header = 'tatar\toldTatar\tru\texplanationRu\n';
+  for (const [gloss, explanation] of [
+    ['null', 'Пояснение'], ['', 'Пояснение'], ['["слово"]', 'null'],
+    ['["слово"]', 'new'], ['["слово"]', ' Текст'], ['["слово"]', 'Текст '],
+    ['["слово"]', 'Т\u200bекст'], ['["слово"]', 'Т\u0000екст'],
+    ['["слово"]', 'Текст\u2028строка'], ['["слово"]', 'я'.repeat(421)],
+  ]) {
+    assert.throws(() => dictionaryFromTsv(header + 'сүз\tسوز\t' + gloss + '\t' + explanation), /dictionary\.tsv:2.*explanationRu/);
+  }
+  for (const wrong of [
+    header + 'сүз\tسوز',
+    header + 'сүз\tسوز\tnull\t\t',
+    'tatar\toldTatar\tru\nсүз\tسوز\t["слово"]\tТекст',
+  ]) assert.throws(() => dictionaryFromTsv(wrong), /dictionary\.tsv:2/);
+});
