@@ -114,3 +114,38 @@ test('add-word continues to work after enabling the optional Russian column', as
   assert.deepEqual(next.at(-1), {tatar: 'example-word-without-gloss', oldTatar: 'اب'});
   assert.match(f.invoke('add-word', 'example-word-without-gloss', 'اب'), /уже есть/);
 });
+
+test('new explanation header supports add-word, prepare and generate --check', async (t) => {
+  const f = await copyFixture(t);
+  const oldBook = await f.raw('book');
+  const oldTest = await f.raw('test');
+  const oldDict = await f.data('dictionary');
+  const oldConfig = await f.data('config');
+  const source = join(f.dir, 'source/dictionary.tsv');
+  const rows = (await readFile(source, 'utf8')).replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+  if (rows[0] === 'tatar\toldTatar') {
+    for (let i = 1; i < rows.length; i++) rows[i] += '\tnull';
+  }
+  rows[0] = 'tatar\toldTatar\tru\texplanationRu';
+  rows.push('example-explained-word\tباب\t["дверь"]\tЗдесь поясняется значение.');
+  await writeFile(source, rows.join('\n') + '\n');
+
+  f.invoke('add-word', 'example-word-without-explanation', 'اب');
+  assert.match(f.invoke('add-word', 'example-word-without-explanation', 'اب'), /уже есть/);
+  assert.match(await readFile(source, 'utf8'), /example-word-without-explanation\tاب\tnull\n$/);
+  f.invoke('prepare');
+  const next = await f.data('dictionary');
+  assert.equal(next.version, nextCompatibleVersion(oldDict.version));
+  assert.deepEqual(next.content.slice(0, -2), oldDict.content);
+  assert.deepEqual(next.content.slice(-2), [
+    {tatar: 'example-explained-word', oldTatar: 'باب', ru: ['дверь'], explanationRu: 'Здесь поясняется значение.'},
+    {tatar: 'example-word-without-explanation', oldTatar: 'اب'},
+  ]);
+  assert.equal(await f.raw('book'), oldBook);
+  assert.equal(await f.raw('test'), oldTest);
+  assert.deepEqual(await f.data('config'), {
+    ...oldConfig, files: oldConfig.files.map(file =>
+      file.name === 'dictionary' ? {...file, version: next.version} : file),
+  });
+  assert.match(execFileSync(process.execPath, [join(f.dir, 'tools/generate.mjs'), '--check'], {encoding: 'utf8'}), /Совпадают/);
+});
