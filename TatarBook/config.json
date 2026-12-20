@@ -1,16 +1,16 @@
 {
-    "files": [
-        {
-            "name": "book",
-            "version": "0.0.1"
-        },
-        {
-            "name": "test",
-            "version": "0.0.1"
-        },
-        {
-            "name": "dictionary",
-            "version": "0.2.3"
-        }
-    ]
+  "files": [
+    {
+      "name": "book",
+      "version": "0.0.2"
+    },
+    {
+      "name": "test",
+      "version": "0.0.2"
+    },
+    {
+      "name": "dictionary",
+      "version": "0.2.3"
+    }
+  ]
 }
