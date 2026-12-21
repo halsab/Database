@@ -2,11 +2,11 @@
   "files": [
     {
       "name": "book",
-      "version": "0.1.38"
+      "version": "0.1.39"
     },
     {
       "name": "test",
-      "version": "0.0.34"
+      "version": "0.0.35"
     },
     {
       "name": "dictionary",
