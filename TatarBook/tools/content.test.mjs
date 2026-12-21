@@ -108,3 +108,16 @@ test('explanationRu rejects missing glosses, invalid text and unexpected columns
     'tatar\toldTatar\tru\nсүз\tسوز\t["слово"]\tТекст',
   ]) assert.throws(() => dictionaryFromTsv(wrong), /dictionary\.tsv:2/);
 });
+
+test('Tatar explanations are optional and independent of Russian translations', () => {
+  const h = 'tatar\toldTatar\tru\texplanationTt\n';
+  const tt = 'Сөйләүдә затны яки әйберне күрсәтә.';
+  assert.deepEqual(dictionaryFromTsv(h + 'сүз\tسوز\t["слово"]\t' + tt + '\nбаш\tباش\tnull\t' + tt + '\nисем\tاسم\tnull\n'), [
+    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово'], explanationTt: tt},
+    {tatar: 'баш', oldTatar: 'باش', explanationTt: tt},
+    {tatar: 'исем', oldTatar: 'اسم'},
+  ]);
+  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\t ' + tt), /explanationTt/);
+  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\tLatin only'), /explanationTt/);
+  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\t' + 'җ'.repeat(421)), /explanationTt/);
+});

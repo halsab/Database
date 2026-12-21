@@ -126,8 +126,10 @@ test('new explanation header supports add-word, prepare and generate --check', a
   if (rows[0] === 'tatar\toldTatar') {
     for (let i = 1; i < rows.length; i++) rows[i] += '\tnull';
   }
-  rows[0] = 'tatar\toldTatar\tru\texplanationRu';
-  rows.push('example-explained-word\tباب\t["дверь"]\tЗдесь поясняется значение.');
+  const field = rows[0].endsWith('explanationTt') ? 'explanationTt' : 'explanationRu';
+  const explanation = field === 'explanationTt' ? 'Монда сүзнең мәгънәсе аңлатыла.' : 'Здесь поясняется значение.';
+  rows[0] = 'tatar\toldTatar\tru\t' + field;
+  rows.push('example-explained-word\tباب\t["дверь"]\t' + explanation);
   await writeFile(source, rows.join('\n') + '\n');
 
   f.invoke('add-word', 'example-word-without-explanation', 'اب');
@@ -138,7 +140,7 @@ test('new explanation header supports add-word, prepare and generate --check', a
   assert.equal(next.version, nextCompatibleVersion(oldDict.version));
   assert.deepEqual(next.content.slice(0, -2), oldDict.content);
   assert.deepEqual(next.content.slice(-2), [
-    {tatar: 'example-explained-word', oldTatar: 'باب', ru: ['дверь'], explanationRu: 'Здесь поясняется значение.'},
+    {tatar: 'example-explained-word', oldTatar: 'باب', ru: ['дверь'], [field]: explanation},
     {tatar: 'example-word-without-explanation', oldTatar: 'اب'},
   ]);
   assert.equal(await f.raw('book'), oldBook);

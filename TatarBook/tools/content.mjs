@@ -71,24 +71,26 @@ export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
   const header = lines.shift();
-  const withExplanation = header === 'tatar\toldTatar\tru\texplanationRu';
-  const withRu = header === 'tatar\toldTatar\tru' || withExplanation;
-  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationRu');
+  const explanationField =
+    header === 'tatar\toldTatar\tru\texplanationRu' ? 'explanationRu' :
+      header === 'tatar\toldTatar\tru\texplanationTt' ? 'explanationTt' : null;
+  const withRu = header === 'tatar\toldTatar\tru' || explanationField !== null;
+  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt или прежний explanationRu');
   requireContent(lines.length > 0, 'Словарь не может быть пустым');
   return lines.map((row, i) => {
     const fields = row.split('\t');
     const hint = 'dictionary.tsv:' + (i + 2);
-    requireContent(fields.length === (withRu ? 3 : 2) || (withExplanation && fields.length === 4), hint + ': неверное число ячеек');
+    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4), hint + ': неверное число ячеек');
     const entry = { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
     if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
     const explanation = fields[3];
-    if (withExplanation && explanation !== undefined && explanation !== '') {
+    if (explanationField && explanation !== undefined && explanation !== '') {
       requireContent(
-        entry.ru && explanation === explanation.trim() && explanation.length <= 420 &&
+        (explanationField === 'explanationTt' || entry.ru) && explanation === explanation.trim() && explanation.length <= 420 &&
           /\p{Script=Cyrillic}/u.test(explanation) && !/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(explanation),
-        hint + ': explanationRu требует ru и короткий русский текст в одну строку без управляющих символов',
+        hint + ': ' + explanationField + ' — краткий текст в одну строку без управляющих символов; старый explanationRu требует ru',
       );
-      entry.explanationRu = explanation;
+      entry[explanationField] = explanation;
     }
     return entry;
   });
