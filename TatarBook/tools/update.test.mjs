@@ -126,9 +126,9 @@ test('new explanation header supports add-word, prepare and generate --check', a
   if (rows[0] === 'tatar\toldTatar') {
     for (let i = 1; i < rows.length; i++) rows[i] += '\tnull';
   }
-  const field = rows[0].endsWith('explanationTt') ? 'explanationTt' : 'explanationRu';
+  const field = rows[0].split('\t').includes('explanationTt') ? 'explanationTt' : 'explanationRu';
   const explanation = field === 'explanationTt' ? 'Монда сүзнең мәгънәсе аңлатыла.' : 'Здесь поясняется значение.';
-  rows[0] = 'tatar\toldTatar\tru\t' + field;
+  if (!rows[0].endsWith('\treadingTt')) rows[0] = 'tatar\toldTatar\tru\t' + field;
   rows.push('example-explained-word\tباب\t["дверь"]\t' + explanation);
   await writeFile(source, rows.join('\n') + '\n');
 
@@ -142,6 +142,42 @@ test('new explanation header supports add-word, prepare and generate --check', a
   assert.deepEqual(next.content.slice(-2), [
     {tatar: 'example-explained-word', oldTatar: 'باب', ru: ['дверь'], [field]: explanation},
     {tatar: 'example-word-without-explanation', oldTatar: 'اب'},
+  ]);
+  assert.equal(await f.raw('book'), oldBook);
+  assert.equal(await f.raw('test'), oldTest);
+  assert.deepEqual(await f.data('config'), {
+    ...oldConfig, files: oldConfig.files.map(file =>
+      file.name === 'dictionary' ? {...file, version: next.version} : file),
+  });
+  assert.match(execFileSync(process.execPath, [join(f.dir, 'tools/generate.mjs'), '--check'], {encoding: 'utf8'}), /Совпадают/);
+});
+
+test('enabling reading header keeps published data identical; a reading round-trips with add-word and prepare', async (t) => {
+  const f = await copyFixture(t);
+  const oldDict = await f.data('dictionary');
+  const oldRaw = await f.raw('dictionary');
+  const oldBook = await f.raw('book');
+  const oldTest = await f.raw('test');
+  const oldConfig = await f.data('config');
+  const source = join(f.dir, 'source/dictionary.tsv');
+  const rows = (await readFile(source, 'utf8')).replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+  assert.ok(['tatar\toldTatar\tru\texplanationTt', 'tatar\toldTatar\tru\texplanationTt\treadingTt'].includes(rows[0]));
+  rows[0] = 'tatar\toldTatar\tru\texplanationTt\treadingTt';
+  await writeFile(source, rows.join('\n') + '\n');
+  assert.match(f.invoke('prepare'), /Обновлять нечего/);
+  assert.equal(await f.raw('dictionary'), oldRaw);
+  assert.deepEqual(await f.data('config'), oldConfig);
+  await writeFile(source, rows.join('\n') + '\n' + 'example-reading\tعِلْم\t["знание"]\t\tгыйлем\n');
+  f.invoke('add-word', 'example-word-without-reading', 'اب');
+  assert.match(f.invoke('add-word', 'example-word-without-reading', 'اب'), /уже есть/);
+  assert.match(await readFile(source, 'utf8'), /example-word-without-reading\tاب\tnull\n$/);
+  f.invoke('prepare');
+  const next = await f.data('dictionary');
+  assert.equal(next.version, nextCompatibleVersion(oldDict.version));
+  assert.deepEqual(next.content.slice(0, -2), oldDict.content);
+  assert.deepEqual(next.content.slice(-2), [
+    {tatar: 'example-reading', oldTatar: 'عِلْم', ru: ['знание'], readingTt: 'гыйлем'},
+    {tatar: 'example-word-without-reading', oldTatar: 'اب'},
   ]);
   assert.equal(await f.raw('book'), oldBook);
   assert.equal(await f.raw('test'), oldTest);
