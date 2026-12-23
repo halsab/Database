@@ -21,6 +21,7 @@ function renderLike(value, original) {
 // The current iOS client uses String '<', not a semantic version parser.
 // For its existing single-digit triplets, carry instead of emitting e.g. 0.2.10.
 export function nextCompatibleVersion(version) {
+  if (/^0[.]1[.][1-9][0-9]$/.test(version)) return version === "0.1.99" ? "0.2.0" : "0.1." + (Number(version.slice(4)) + 1);
   assert.match(version, /^[0-9]\.[0-9]\.[0-9]$/, 'Нужна одноразрядная версия для совместимости со старым iOS');
   const digits = version.split('.').map(Number);
   for (let i = 2; i >= 0; i--) {

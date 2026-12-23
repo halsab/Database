@@ -39,7 +39,7 @@ test('a joined block keeps heading without invented empty arrays or fields', asy
   assert.deepEqual(await bookFromVault(dir), [
     { title: 'Глава', contents: [{ text: { title: 'Заголовок' }, hTable: [{ head: 'ا' }, { head: 'ب', rows: ['Б'] }] }] },
   ]);
-  await writeFile(join(dir, 'chapter.md'), '# Глава\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:rule -->\nПока не поддерживается\n');
+  await writeFile(join(dir, 'chapter.md'), '# Глава\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:unknown -->\nПока не поддерживается\n');
   await assert.rejects(() => bookFromVault(dir), /блок должен начинаться/);
   await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](../chapter.md)\n');
   await assert.rejects(() => bookFromVault(dir), /локальная ссылка/);

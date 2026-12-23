@@ -3,7 +3,7 @@ import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 const marker = (name) => '<!-- tatarbook:' + name + ' -->';
 const entry = marker('entry');
-const kinds = ['text', 'list', 'hTable', 'vTable', 'child'];
+const kinds = ['text', 'list', 'hTable', 'vTable', 'rule', 'child'];
 const basename = /^(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.md$/;
 
 function requireContent(condition, hint) {
@@ -114,10 +114,31 @@ function linkFromLine(line, hint) {
   return { title: match[1], path: match[2] };
 }
 
+function paragraphs(lines, hint) {
+  const explicit = lines[0] === marker('paragraphs');
+  if (explicit) lines = body(lines.slice(1));
+  const groups = [[]];
+  for (const line of lines) {
+    if (explicit && line === marker('paragraph')) groups.push([]);
+    else {
+      requireContent(!/^#{1,6} |^> |^<!--|^~~~/.test(line), hint + ': неожиданный заголовок, комментарий или разделитель в тексте');
+      groups.at(-1).push(line);
+    }
+  }
+  if (!explicit) return lines.join('\n').split(/\n{2,}/);
+  return groups.map((group) => {
+    const value = body(group).join('\n');
+    requireContent(value.length > 0, hint + ': пустой абзац');
+    return value;
+  });
+}
+
 function textBlock(lines, kind, hint) {
   const result = {};
   if (lines[0]?.startsWith('## ')) result.title = lines.shift().slice(3);
   lines = body(lines);
+  const arabic = kind === 'text' && lines[0] === marker('style-arabic');
+  if (arabic) lines = body(lines.slice(1));
   if (kind === 'text' && lines.at(-1)?.startsWith('> ')) {
     result.footer = lines.pop().slice(2);
     lines = body(lines);
@@ -126,11 +147,9 @@ function textBlock(lines, kind, hint) {
     if (kind === 'list') {
       requireContent(lines.every((l) => /^- .+/.test(l)), hint + ': список должен начинаться с "- " в каждой строке');
       result.texts = lines.map((l) => l.slice(2));
-    } else {
-      requireContent(lines.every((l) => !/^#{1,6} |^> |^<!--|^~~~/.test(l)), hint + ': неожиданный заголовок, комментарий или разделитель в тексте');
-      result.texts = lines.join('\n').split(/\n{2,}/);
-    }
+    } else result.texts = paragraphs(lines, hint);
   }
+  if (arabic) result.style = 'arabic';
   requireContent(Object.keys(result).length > 0, hint + ': пустой блок');
   return result;
 }
@@ -198,7 +217,10 @@ export async function bookFromVault(folder) {
       for (const [kind, field] of fields) {
         const lines = body(field);
         if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
-        else result[kind] = tableBlock(lines, hint);
+        else if (kind === 'rule') {
+          requireContent(lines.length > 0, hint + ': пустое правило');
+          result[kind] = paragraphs(lines, hint);
+        } else result[kind] = tableBlock(lines, hint);
       }
       contents.push(result);
     }
