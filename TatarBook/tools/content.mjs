@@ -71,16 +71,18 @@ export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
   const header = lines.shift();
+  const withReading = header === 'tatar\toldTatar\tru\texplanationTt\treadingTt';
   const explanationField =
     header === 'tatar\toldTatar\tru\texplanationRu' ? 'explanationRu' :
-      header === 'tatar\toldTatar\tru\texplanationTt' ? 'explanationTt' : null;
+      header === 'tatar\toldTatar\tru\texplanationTt' || withReading ? 'explanationTt' : null;
   const withRu = header === 'tatar\toldTatar\tru' || explanationField !== null;
-  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt или прежний explanationRu');
+  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt (прежний explanationRu) и readingTt после explanationTt');
   requireContent(lines.length > 0, 'Словарь не может быть пустым');
   return lines.map((row, i) => {
     const fields = row.split('\t');
     const hint = 'dictionary.tsv:' + (i + 2);
-    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4), hint + ': неверное число ячеек');
+    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4) ||
+      (withReading && fields.length === 5), hint + ': неверное число ячеек');
     const entry = { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
     if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
     const explanation = fields[3];
@@ -91,6 +93,16 @@ export function dictionaryFromTsv(input) {
         hint + ': ' + explanationField + ' — краткий текст в одну строку без управляющих символов; старый explanationRu требует ru',
       );
       entry[explanationField] = explanation;
+    }
+    const reading = fields[4];
+    if (withReading && reading !== undefined && reading !== '') {
+      requireContent(
+        reading === reading.trim() && reading.length <= 180 &&
+          /\p{Script=Cyrillic}/u.test(reading) &&
+          /^[\p{Script_Extensions=Cyrillic} '’\u2010\u2011-]+$/u.test(reading),
+        hint + ': readingTt — проверенное прочтение татарской кириллицей в одну строку без квадратных скобок',
+      );
+      entry.readingTt = reading;
     }
     return entry;
   });

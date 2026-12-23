@@ -121,3 +121,32 @@ test('Tatar explanations are optional and independent of Russian translations', 
   assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\tLatin only'), /explanationTt/);
   assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\t' + 'җ'.repeat(421)), /explanationTt/);
 });
+
+test('optional readingTt under the historical spelling preserves every legacy field and row shape', () => {
+  const h = 'tatar\toldTatar\tru\texplanationTt\treadingTt\n';
+  const explanation = 'Кеше туплаган мәгълүмат.';
+  assert.deepEqual(dictionaryFromTsv(h +
+    'белем\tعِلْم\t["знание"]\t' + explanation + '\tгыйлем\n' +
+    'тереклек суы\tآب حيات\tnull\t\tаб-и хәят\n' +
+    'мәчет\tمسجد\t["мечеть"]\n' +
+    'сүз\tسوز\tnull\t' + explanation + '\n' +
+    'исем\tاسم\tnull\t\t\n'), [
+      {tatar: 'белем', oldTatar: 'عِلْم', ru: ['знание'], explanationTt: explanation, readingTt: 'гыйлем'},
+      {tatar: 'тереклек суы', oldTatar: 'آب حيات', readingTt: 'аб-и хәят'},
+      {tatar: 'мәчет', oldTatar: 'مسجد', ru: ['мечеть']},
+      {tatar: 'сүз', oldTatar: 'سوز', explanationTt: explanation},
+      {tatar: 'исем', oldTatar: 'اسم'},
+  ]);
+});
+
+test('readingTt rejects brackets, non-Cyrillic text, controls and unexpected columns', () => {
+  const h = 'tatar\toldTatar\tru\texplanationTt\treadingTt\n';
+  const row = 'белем\tعلم\tnull\t\t';
+  for (const cell of ['[гыйлем]', 'ilm', 'علم', 'гыйлем2', 'гыйлемَ', ' гыйлем', 'гыйлем ',
+    'гый\u202eлем', 'гый\u200bлем', 'гый\u0000лем', 'гыйлем\u2028сүз', 'я'.repeat(181)]) {
+    assert.throws(() => dictionaryFromTsv(h + row + cell), /dictionary\.tsv:2.*readingTt/);
+  }
+  assert.throws(() => dictionaryFromTsv(h + row + 'гыйлем\t'), /dictionary\.tsv:2/);
+  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\texplanationTt\n' + row + 'гыйлем'), /dictionary\.tsv:2/);
+  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\treadingTt\n' + row + 'гыйлем'), /Словарь/);
+});
