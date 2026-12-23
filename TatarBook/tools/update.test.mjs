@@ -68,3 +68,25 @@ test('reject duplicate IDs, missing targets, invalid word spans and ambiguous gr
   broken(x => x.book.links.push({from:x.book.content[0].id, to:x.dictionary.content[0].id, kind:'word', surface:'missing'}));
   broken(x => x.test.content[0].questions[0].options.forEach(o => o.isCorrect = true));
 });
+
+test('editing a test keeps its IDs and increments only the test and package revisions', async t => {
+  const f = await copyFixture(t);
+  const old = await f.data('manifest');
+  const before = await f.data('test');
+  const path = join(f.dir, 'source/tests/t001.md');
+  const md = await readFile(path, 'utf8');
+  await writeFile(path, md.replace(/^# .+/, '# Fixture'));
+  f.invoke('prepare');
+  const next = await f.data('manifest');
+  assert.equal(next.revision, old.revision + 1);
+  for (const entry of old.files) {
+    const changed = next.files.find(x => x.name === entry.name);
+    if (entry.name === 'test') assert.equal(changed.revision, entry.revision + 1);
+    else assert.deepEqual(changed, entry);
+  }
+  before.content[0].name = 'Fixture';
+  assert.deepEqual((await f.data('test')).content, before.content);
+  await writeFile(path, md.replace('- [x]', '- [ ]'));
+  assert.throws(() => f.invoke('prepare'), /правильный ответ/);
+  assert.deepEqual(await f.data('manifest'), next);
+});
