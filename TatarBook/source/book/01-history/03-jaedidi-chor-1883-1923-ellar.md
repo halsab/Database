@@ -1,5 +1,6 @@
 # Җәдиди чор – 1883-1923 еллар
 <!-- tatarbook:id l003 -->
+<!-- tatarbook:role reference -->
 
 <!-- tatarbook:entry b0007 -->
 <!-- tatarbook:text -->

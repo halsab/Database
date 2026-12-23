@@ -1,5 +1,6 @@
 # Тарихи юлдан мәгънәгә
 <!-- tatarbook:id l057 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0162 -->
 <!-- tatarbook:text -->

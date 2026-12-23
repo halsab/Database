@@ -1,5 +1,6 @@
 # Борынгы чор – 922-1445 еллар (28 хәреф)
 <!-- tatarbook:id l001 -->
+<!-- tatarbook:role reference -->
 
 <!-- tatarbook:entry b0001 -->
 <!-- tatarbook:text -->

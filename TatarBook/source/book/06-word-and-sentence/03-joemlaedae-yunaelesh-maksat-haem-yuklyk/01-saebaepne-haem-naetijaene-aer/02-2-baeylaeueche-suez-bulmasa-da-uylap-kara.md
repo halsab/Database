@@ -1,5 +1,6 @@
 # 2. Бәйләүче сүз булмаса да уйлап кара
 <!-- tatarbook:id l045 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0134 -->
 <!-- tatarbook:text -->

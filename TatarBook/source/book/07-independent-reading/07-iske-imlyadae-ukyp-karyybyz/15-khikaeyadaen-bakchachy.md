@@ -1,5 +1,6 @@
 # Хикәядән: «Бакчачы»
 <!-- tatarbook:id l093 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0228 -->
 <!-- tatarbook:text -->

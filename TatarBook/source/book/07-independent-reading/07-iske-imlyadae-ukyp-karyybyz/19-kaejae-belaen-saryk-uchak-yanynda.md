@@ -1,5 +1,6 @@
 # «Кәҗә белән Сарык»: Учак янында
 <!-- tatarbook:id l097 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0236 -->
 <!-- tatarbook:text -->

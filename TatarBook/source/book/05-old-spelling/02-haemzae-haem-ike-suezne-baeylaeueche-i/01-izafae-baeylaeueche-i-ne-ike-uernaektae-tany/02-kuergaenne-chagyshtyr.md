@@ -1,5 +1,6 @@
 # Күргәнне чагыштыр
 <!-- tatarbook:id l024 -->
+<!-- tatarbook:role answer -->
 
 <!-- tatarbook:entry b0084 -->
 <!-- tatarbook:vTable -->

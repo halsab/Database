@@ -1,5 +1,6 @@
 # Тукай: «Күгәрчен»
 <!-- tatarbook:id l100 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0242 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # Биктави: «Шалкан һәм бодай»
 <!-- tatarbook:id l099 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0240 -->
 <!-- tatarbook:text -->

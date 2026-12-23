@@ -1,5 +1,6 @@
 # Юклык: аерым сүзме, кушымчамы?
 <!-- tatarbook:id l051 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0144 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # Басманы тану һәм өзек чикләрен табу
 <!-- tatarbook:id l055 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0156 -->
 <!-- tatarbook:text -->

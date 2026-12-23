@@ -1,5 +1,6 @@
 # Диалог: «Бала белән Күбәләк»
 <!-- tatarbook:id l081 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0204 -->
 <!-- tatarbook:text -->

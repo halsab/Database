@@ -1,5 +1,6 @@
 # Хикәядән: «Аксак белән сукыр»
 <!-- tatarbook:id l090 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0222 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # Ике сүзне кара
 <!-- tatarbook:id l023 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0081 -->
 <!-- tatarbook:text -->

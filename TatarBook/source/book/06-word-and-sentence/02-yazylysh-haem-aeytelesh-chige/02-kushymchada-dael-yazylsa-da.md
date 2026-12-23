@@ -1,5 +1,6 @@
 # Кушымчада дәл язылса да
 <!-- tatarbook:id l042 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0124 -->
 <!-- tatarbook:text -->

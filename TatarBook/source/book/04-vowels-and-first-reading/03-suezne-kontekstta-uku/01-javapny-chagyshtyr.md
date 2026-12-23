@@ -1,5 +1,6 @@
 # Җавапны чагыштыр
 <!-- tatarbook:id l014 -->
+<!-- tatarbook:role answer -->
 
 <!-- tatarbook:entry b0050 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # «Килдек» һәм «кендек»: ахырдагы вау
 <!-- tatarbook:id l037 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0108 -->
 <!-- tatarbook:text -->

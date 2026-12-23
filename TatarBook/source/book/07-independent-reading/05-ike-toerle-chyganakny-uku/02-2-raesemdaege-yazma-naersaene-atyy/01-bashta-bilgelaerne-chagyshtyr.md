@@ -1,5 +1,6 @@
 # Башта билгеләрне чагыштыр
 <!-- tatarbook:id l072 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0190 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # «-мак»: кушымчамы, тамыр өлешеме?
 <!-- tatarbook:id l035 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0104 -->
 <!-- tatarbook:text -->

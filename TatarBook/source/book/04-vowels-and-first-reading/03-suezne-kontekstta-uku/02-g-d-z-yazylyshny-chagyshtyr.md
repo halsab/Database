@@ -1,5 +1,6 @@
 # «Г», «д», «з»: язылышны чагыштыр
 <!-- tatarbook:id l016 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0052 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # Шигырьдән: «Кораб»
 <!-- tatarbook:id l085 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0212 -->
 <!-- tatarbook:text -->

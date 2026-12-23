@@ -1,5 +1,6 @@
 # Хикәяттән: «Әбугалисина»
 <!-- tatarbook:id l084 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0210 -->
 <!-- tatarbook:text -->

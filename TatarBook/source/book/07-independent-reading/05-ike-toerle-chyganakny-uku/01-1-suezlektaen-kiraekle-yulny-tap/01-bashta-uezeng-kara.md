@@ -1,5 +1,6 @@
 # Башта үзең кара
 <!-- tatarbook:id l069 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0186 -->
 <!-- tatarbook:text -->

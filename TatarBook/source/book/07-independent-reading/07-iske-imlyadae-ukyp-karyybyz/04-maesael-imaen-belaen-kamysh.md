@@ -1,5 +1,6 @@
 # Мәсәл: «Имән белән камыш»
 <!-- tatarbook:id l082 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0206 -->
 <!-- tatarbook:text -->

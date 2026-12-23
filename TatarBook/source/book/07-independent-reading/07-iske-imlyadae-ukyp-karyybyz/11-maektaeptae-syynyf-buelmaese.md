@@ -1,5 +1,6 @@
 # Мәктәптә: «Сыйныф бүлмәсе»
 <!-- tatarbook:id l089 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0220 -->
 <!-- tatarbook:text -->

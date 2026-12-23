@@ -1,5 +1,6 @@
 # Шигырьдән: «Ана догасы»
 <!-- tatarbook:id l080 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0202 -->
 <!-- tatarbook:text -->

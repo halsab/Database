@@ -1,5 +1,6 @@
 # Хат һәм җавап: китап эзләү
 <!-- tatarbook:id l083 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0208 -->
 <!-- tatarbook:text -->

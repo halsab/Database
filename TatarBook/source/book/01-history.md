@@ -1,5 +1,6 @@
 # Тарих
 <!-- tatarbook:id l005 -->
+<!-- tatarbook:role reference -->
 
 <!-- tatarbook:entry b0017 -->
 <!-- tatarbook:text -->

@@ -187,6 +187,8 @@ export async function bookFromVault(folder) {
     const id = /^<!-- tatarbook:id ([a-z0-9-]+) -->$/.exec(lines[0])?.[1];
     requireContent(id, hint + ': отсутствует ID главы');
     lines.shift();
+    const role = /^<!-- tatarbook:role (section|lesson|practice|answer|reading|reference) -->$/.exec(lines[0])?.[1];
+    if (role) lines.shift();
     const entries = [];
     let parts, part;
     for (const line of lines) {
@@ -232,7 +234,10 @@ export async function bookFromVault(folder) {
       }
       contents.push(result);
     }
-    return { id, kind: 'chapter', title: expectedTitle, contents };
+    if (role && ['lesson', 'practice', 'reading'].includes(role)) {
+      requireContent(contents.some(item => item.kind === 'block'), hint + ': у урока нет материала');
+    }
+    return { id, kind: 'chapter', ...(role ? { role } : {}), title: expectedTitle, contents };
   }
 
   const root = resolve(base, 'index.md');

@@ -1,5 +1,6 @@
 # 2. Иҗек чиге — күчерүгә рөхсәтме?
 <!-- tatarbook:id l059 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0168 -->
 <!-- tatarbook:text -->

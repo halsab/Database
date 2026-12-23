@@ -1,5 +1,6 @@
 # Киңәш: «Остазны ничек сайларга?»
 <!-- tatarbook:id l088 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0218 -->
 <!-- tatarbook:text -->

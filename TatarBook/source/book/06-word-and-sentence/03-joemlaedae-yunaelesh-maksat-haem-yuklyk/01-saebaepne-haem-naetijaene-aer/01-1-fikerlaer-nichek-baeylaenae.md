@@ -1,5 +1,6 @@
 # 1. Фикерләр ничек бәйләнә?
 <!-- tatarbook:id l044 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0132 -->
 <!-- tatarbook:text -->

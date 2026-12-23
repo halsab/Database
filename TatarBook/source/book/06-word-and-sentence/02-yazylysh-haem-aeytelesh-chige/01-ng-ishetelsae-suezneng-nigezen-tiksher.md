@@ -1,5 +1,6 @@
 # «Ң» ишетелсә, сүзнең нигезен тикшер
 <!-- tatarbook:id l040 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0120 -->
 <!-- tatarbook:text -->

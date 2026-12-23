@@ -1,5 +1,6 @@
 # Яңа имля чоры – 1923-1928 еллар
 <!-- tatarbook:id l004 -->
+<!-- tatarbook:role reference -->
 
 <!-- tatarbook:entry b0012 -->
 <!-- tatarbook:text -->

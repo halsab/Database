@@ -1,5 +1,6 @@
 # Кадими чор – 1445-1883 еллар (34 хәреф)
 <!-- tatarbook:id l002 -->
+<!-- tatarbook:role reference -->
 
 <!-- tatarbook:entry b0002 -->
 <!-- tatarbook:text -->

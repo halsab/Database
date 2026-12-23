@@ -1,5 +1,6 @@
 # Йә турындагы җавап
 <!-- tatarbook:id l018 -->
+<!-- tatarbook:role answer -->
 
 <!-- tatarbook:entry b0064 -->
 <!-- tatarbook:text -->

@@ -1,5 +1,6 @@
 # Башта үзең тикшер
 <!-- tatarbook:id l011 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0044 -->
 <!-- tatarbook:text -->

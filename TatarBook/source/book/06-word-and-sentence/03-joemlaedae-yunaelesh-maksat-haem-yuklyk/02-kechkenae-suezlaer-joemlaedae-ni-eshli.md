@@ -1,5 +1,6 @@
 # Кечкенә сүзләр җөмләдә ни эшли?
 <!-- tatarbook:id l049 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0139 -->
 <!-- tatarbook:text -->

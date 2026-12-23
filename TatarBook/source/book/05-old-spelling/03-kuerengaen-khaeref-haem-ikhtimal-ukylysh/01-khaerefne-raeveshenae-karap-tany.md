@@ -1,5 +1,6 @@
 # Хәрефне рәвешенә карап таны
 <!-- tatarbook:id l028 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0091 -->
 <!-- tatarbook:text -->

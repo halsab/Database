@@ -1,5 +1,6 @@
 # Хикәядән: «Кошлар безнең дусларыбыз»
 <!-- tatarbook:id l092 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0226 -->
 <!-- tatarbook:text -->

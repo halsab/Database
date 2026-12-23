@@ -1,5 +1,6 @@
 # «Кәҗә белән Сарык»: Бүре башы
 <!-- tatarbook:id l096 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0234 -->
 <!-- tatarbook:text -->

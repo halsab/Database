@@ -1,5 +1,6 @@
 # Мәзәк: «Йорт ник чытырдый?»
 <!-- tatarbook:id l086 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0214 -->
 <!-- tatarbook:text -->

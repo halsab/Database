@@ -1,5 +1,6 @@
 # 1. Хәреф санын иҗек саныннан аер
 <!-- tatarbook:id l058 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0165 -->
 <!-- tatarbook:text -->

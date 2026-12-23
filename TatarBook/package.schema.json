@@ -75,6 +75,16 @@
                 "$ref": "#/$defs/node"
               },
               "minItems": 1
+            },
+            "role": {
+              "enum": [
+                "section",
+                "lesson",
+                "practice",
+                "answer",
+                "reading",
+                "reference"
+              ]
             }
           },
           "required": [

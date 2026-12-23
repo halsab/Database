@@ -1,5 +1,6 @@
 # Хикәядән: «Ата»
 <!-- tatarbook:id l079 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0200 -->
 <!-- tatarbook:text -->

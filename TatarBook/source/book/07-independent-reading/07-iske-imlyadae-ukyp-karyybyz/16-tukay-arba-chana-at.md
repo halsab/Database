@@ -1,5 +1,6 @@
 # Тукай: «Арба, Чана, Ат»
 <!-- tatarbook:id l094 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0230 -->
 <!-- tatarbook:text -->

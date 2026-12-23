@@ -1,5 +1,6 @@
 # Рәсемдәге нәтиҗә
 <!-- tatarbook:id l073 -->
+<!-- tatarbook:role answer -->
 
 <!-- tatarbook:entry b0193 -->
 <!-- tatarbook:vTable -->

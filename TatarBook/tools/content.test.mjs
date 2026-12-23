@@ -150,3 +150,19 @@ test('readingTt rejects brackets, non-Cyrillic text, controls and unexpected col
   assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\texplanationTt\n' + row + 'гыйлем'), /dictionary\.tsv:2/);
   assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\treadingTt\n' + row + 'гыйлем'), /Словарь/);
 });
+
+test('reading roles survive compilation and reject typos or empty lessons', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-role-'));
+  t.after(() => import('node:fs/promises').then(({rm}) => rm(dir, {recursive:true, force:true})));
+  await writeFile(join(dir,'index.md'), '# Index\n- [A](a.md)\n');
+  const chapter = '# A\n<!-- tatarbook:id l1 -->\n';
+  const block = '<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\nExample\n';
+  for (const role of ['answer','section','lesson','practice','reading','reference','invalid']) {
+    await writeFile(join(dir,'a.md'), chapter + '<!-- tatarbook:role '+role+' -->\n' + block);
+    if (role === 'invalid') await assert.rejects(bookFromVault(dir));
+    else assert.equal((await bookFromVault(dir))[0].role, role);
+  }
+  await writeFile(join(dir,'a.md'), chapter + '<!-- tatarbook:role lesson -->\n<!-- tatarbook:entry -->\n<!-- tatarbook:child -->\n- [B](b.md)\n');
+  await writeFile(join(dir,'b.md'), '# B\n<!-- tatarbook:id l2 -->\n' + block);
+  await assert.rejects(bookFromVault(dir), /нет материала/);
+});

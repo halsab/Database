@@ -1,5 +1,6 @@
 # Биктави: «Арыш башаклары»
 <!-- tatarbook:id l098 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0238 -->
 <!-- tatarbook:text -->

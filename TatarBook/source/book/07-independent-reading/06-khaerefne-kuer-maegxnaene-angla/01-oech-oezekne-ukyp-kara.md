@@ -1,5 +1,6 @@
 # Өч өзекне укып кара
 <!-- tatarbook:id l076 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0195 -->
 <!-- tatarbook:text -->

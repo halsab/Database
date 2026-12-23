@@ -1,5 +1,6 @@
 # Юл ахырында тукталыргамы?
 <!-- tatarbook:id l062 -->
+<!-- tatarbook:role practice -->
 
 <!-- tatarbook:entry b0173 -->
 <!-- tatarbook:text -->

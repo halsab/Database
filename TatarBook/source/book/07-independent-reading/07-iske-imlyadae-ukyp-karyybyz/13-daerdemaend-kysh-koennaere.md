@@ -1,5 +1,6 @@
 # Дәрдемәнд: «Кыш көннәре»
 <!-- tatarbook:id l091 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0224 -->
 <!-- tatarbook:text -->

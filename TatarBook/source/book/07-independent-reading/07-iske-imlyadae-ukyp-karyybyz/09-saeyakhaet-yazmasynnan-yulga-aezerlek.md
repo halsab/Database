@@ -1,5 +1,6 @@
 # Сәяхәт язмасыннан: «Юлга әзерлек»
 <!-- tatarbook:id l087 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0216 -->
 <!-- tatarbook:text -->

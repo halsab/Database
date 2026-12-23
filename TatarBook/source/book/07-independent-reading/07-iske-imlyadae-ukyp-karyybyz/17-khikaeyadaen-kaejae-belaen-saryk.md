@@ -1,5 +1,6 @@
 # Хикәядән: «Кәҗә белән Сарык»
 <!-- tatarbook:id l095 -->
+<!-- tatarbook:role reading -->
 
 <!-- tatarbook:entry b0232 -->
 <!-- tatarbook:text -->
