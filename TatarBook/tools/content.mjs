@@ -1,0 +1,244 @@
+import { readFile, readdir, realpath } from 'node:fs/promises';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+
+const marker = (name) => '<!-- tatarbook:' + name + ' -->';
+const entry = marker('entry');
+const kinds = ['text', 'list', 'hTable', 'vTable', 'rule', 'child'];
+const basename = /^(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.md$/;
+
+function requireContent(condition, hint) {
+  if (!condition) throw new Error(hint);
+}
+
+function normalizedLines(input) {
+  return input.replace(/\r\n/g, '\n').split('\n');
+}
+
+function body(lines) {
+  let a = 0, b = lines.length;
+  while (a < b && lines[a] === '') a++;
+  while (b > a && lines[b - 1] === '') b--;
+  return lines.slice(a, b);
+}
+
+const escapes = { '\\': '\\', t: '\t', n: '\n', r: '\r', s: ' ' };
+
+function decodeCell(cell, hint) {
+  requireContent(cell !== '' && !/^[ \t]|[ \t]$/.test(cell), hint + ': пустая ячейка или крайний пробел без \\s');
+  let result = '';
+  for (let i = 0; i < cell.length; i++) {
+    const ch = cell[i];
+    if (ch !== '\\') {
+      result += ch;
+      continue;
+    }
+    const key = cell[++i];
+    requireContent(Object.hasOwn(escapes, key), hint + ': неизвестная escape-последовательность');
+    result += escapes[key];
+  }
+  return result;
+}
+
+export function encodeTsvCell(value) {
+  const left = /^ */.exec(value)[0].length;
+  if (left === value.length) return '\\s'.repeat(left);
+  const right = / *$/.exec(value)[0].length;
+  const inner = value.slice(left, value.length - right).replace(/[\\\\\t\n\r]/g, (ch) => ({
+    '\\': '\\\\', '\t': '\\t', '\n': '\\n', '\r': '\\r',
+  })[ch]);
+  return '\\s'.repeat(left) + inner + '\\s'.repeat(right);
+}
+
+function readRussianGlosses(cell, hint) {
+  let glosses;
+  try {
+    glosses = JSON.parse(cell);
+  } catch {
+    throw new Error(hint + ': ru должен быть JSON-массивом значений');
+  }
+  requireContent(
+    Array.isArray(glosses) && glosses.length > 0 && glosses.length <= 8 &&
+      glosses.every((value) => typeof value === 'string' && value !== '' &&
+        value === value.trim() && value.length <= 180 &&
+        /\p{Script=Cyrillic}/u.test(value) && !/[\p{Cc}\p{Cf}\p{Cs}]/u.test(value)) &&
+      new Set(glosses.map((value) => value.normalize('NFC').toLowerCase())).size === glosses.length,
+    hint + ': ru должен содержать 1–8 кратких неповторяющихся русских значений',
+  );
+  return glosses;
+}
+
+export function dictionaryFromTsv(input) {
+  const lines = normalizedLines(input);
+  if (lines.at(-1) === '') lines.pop();
+  const header = lines.shift();
+  const withReading = header === 'tatar\toldTatar\tru\texplanationTt\treadingTt';
+  const explanationField =
+    header === 'tatar\toldTatar\tru\texplanationRu' ? 'explanationRu' :
+      header === 'tatar\toldTatar\tru\texplanationTt' || withReading ? 'explanationTt' : null;
+  const withRu = header === 'tatar\toldTatar\tru' || explanationField !== null;
+  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt (прежний explanationRu) и readingTt после explanationTt');
+  requireContent(lines.length > 0, 'Словарь не может быть пустым');
+  return lines.map((row, i) => {
+    const fields = row.split('\t');
+    const hint = 'dictionary.tsv:' + (i + 2);
+    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4) ||
+      (withReading && fields.length === 5), hint + ': неверное число ячеек');
+    const entry = { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
+    if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
+    const explanation = fields[3];
+    if (explanationField && explanation !== undefined && explanation !== '') {
+      requireContent(
+        (explanationField === 'explanationTt' || entry.ru) && explanation === explanation.trim() && explanation.length <= 420 &&
+          /\p{Script=Cyrillic}/u.test(explanation) && !/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(explanation),
+        hint + ': ' + explanationField + ' — краткий текст в одну строку без управляющих символов; старый explanationRu требует ru',
+      );
+      entry[explanationField] = explanation;
+    }
+    const reading = fields[4];
+    if (withReading && reading !== undefined && reading !== '') {
+      requireContent(
+        reading === reading.trim() && reading.length <= 180 &&
+          /\p{Script=Cyrillic}/u.test(reading) &&
+          /^[\p{Script_Extensions=Cyrillic} '’\u2010\u2011-]+$/u.test(reading),
+        hint + ': readingTt — проверенное прочтение татарской кириллицей в одну строку без квадратных скобок',
+      );
+      entry.readingTt = reading;
+    }
+    return entry;
+  });
+}
+
+function linkFromLine(line, hint) {
+  const match = /^- \[([^\]]+)\]\(([^)]+)\)$/.exec(line);
+  requireContent(match && basename.test(match[2]) && match[2] !== 'index.md', hint + ': нужна локальная ссылка на .md');
+  return { title: match[1], path: match[2] };
+}
+
+function paragraphs(lines, hint) {
+  const explicit = lines[0] === marker('paragraphs');
+  if (explicit) lines = body(lines.slice(1));
+  const groups = [[]];
+  for (const line of lines) {
+    if (explicit && line === marker('paragraph')) groups.push([]);
+    else {
+      requireContent(!/^#{1,6} |^> |^<!--|^~~~/.test(line), hint + ': неожиданный заголовок, комментарий или разделитель в тексте');
+      groups.at(-1).push(line);
+    }
+  }
+  if (!explicit) return lines.join('\n').split(/\n{2,}/);
+  return groups.map((group) => {
+    const value = body(group).join('\n');
+    requireContent(value.length > 0, hint + ': пустой абзац');
+    return value;
+  });
+}
+
+function textBlock(lines, kind, hint) {
+  const result = {};
+  if (lines[0]?.startsWith('## ')) result.title = lines.shift().slice(3);
+  lines = body(lines);
+  const arabic = kind === 'text' && lines[0] === marker('style-arabic');
+  if (arabic) lines = body(lines.slice(1));
+  if (kind === 'text' && lines.at(-1)?.startsWith('> ')) {
+    result.footer = lines.pop().slice(2);
+    lines = body(lines);
+  }
+  if (lines.length > 0) {
+    if (kind === 'list') {
+      requireContent(lines.every((l) => /^- .+/.test(l)), hint + ': список должен начинаться с "- " в каждой строке');
+      result.texts = lines.map((l) => l.slice(2));
+    } else result.texts = paragraphs(lines, hint);
+  }
+  if (arabic) result.style = 'arabic';
+  requireContent(Object.keys(result).length > 0, hint + ': пустой блок');
+  return result;
+}
+
+function tableBlock(lines, hint) {
+  requireContent(lines.shift() === '~~~tsv' && lines.pop() === '~~~' && lines.length > 0, hint + ': ожидается непустая таблица в ограде ~~~tsv');
+  return lines.map((line) => {
+    const [head, ...rows] = line.split('\t').map((field) => decodeCell(field, hint));
+    return rows.length ? { head, rows } : { head };
+  });
+}
+
+export async function bookFromVault(folder) {
+  const base = await realpath(folder);
+  const seen = new Set();
+
+  async function safeRead(file) {
+    const full = await realpath(file);
+    const rel = relative(base, full);
+    requireContent(rel && !isAbsolute(rel) && !rel.startsWith('..' + sep) && rel !== '..', 'Ссылка должна оставаться внутри book/');
+    requireContent(full === file, 'Символьные ссылки не поддерживаются');
+    requireContent(!seen.has(full), 'Повтор или цикл ссылки: ' + rel);
+    seen.add(full);
+    return normalizedLines(await readFile(full, 'utf8'));
+  }
+
+  async function chapter(file, expectedTitle) {
+    const hint = relative(base, file);
+    const lines = await safeRead(file);
+    const heading = lines.shift();
+    requireContent(heading === '# ' + expectedTitle, hint + ': заголовок должен совпадать с оглавлением');
+    const entries = [];
+    let parts, part;
+    for (const line of lines) {
+      if (line === '<!-- tatarbook:draft -->') throw new Error(hint + ': незавершённый черновик');
+      if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
+      if (line === entry) {
+        parts = new Map();
+        entries.push(parts);
+        part = undefined;
+        continue;
+      }
+      const kind = kinds.find((k) => marker(k) === line);
+      if (kind) {
+        requireContent(parts && !parts.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
+        part = [];
+        parts.set(kind, part);
+      } else {
+        requireContent(part || line === '', hint + ': блок должен начинаться с комментария tatarbook');
+        part?.push(line);
+      }
+    }
+    requireContent(entries.length > 0, hint + ': глава без записей');
+    const contents = [];
+    for (const fields of entries) {
+      requireContent(fields.size > 0, hint + ': пустая запись');
+      if (fields.has('child')) {
+        const child = body(fields.get('child'));
+        requireContent(fields.size === 1 && child.length === 1, hint + ': подраздел — одна локальная ссылка');
+        const link = linkFromLine(child[0], hint);
+        contents.push(await chapter(resolve(dirname(file), link.path), link.title));
+        continue;
+      }
+      const result = {};
+      for (const [kind, field] of fields) {
+        const lines = body(field);
+        if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
+        else if (kind === 'rule') {
+          requireContent(lines.length > 0, hint + ': пустое правило');
+          result[kind] = paragraphs(lines, hint);
+        } else result[kind] = tableBlock(lines, hint);
+      }
+      contents.push(result);
+    }
+    return { title: expectedTitle, contents };
+  }
+
+  const root = resolve(base, 'index.md');
+  const index = await safeRead(root);
+  requireContent(index.shift()?.startsWith('# '), 'book/index.md: ожидается заголовок');
+  const content = [];
+  for (const line of body(index)) {
+    if (line === '') continue;
+    const link = linkFromLine(line, 'book/index.md');
+    content.push(await chapter(resolve(base, link.path), link.title));
+  }
+  requireContent(content.length > 0, 'Пустое оглавление');
+  for (const file of await readdir(base, { recursive: true })) {
+    if (file.endsWith('.md')) requireContent(seen.has(resolve(base, file)), 'Глава не включена в оглавление: ' + file);
+  }
+  return content;
+}
