@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l034 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0103 -->
 <!-- tatarbook:text -->
 ## Мәгънә һәм язылыш
 

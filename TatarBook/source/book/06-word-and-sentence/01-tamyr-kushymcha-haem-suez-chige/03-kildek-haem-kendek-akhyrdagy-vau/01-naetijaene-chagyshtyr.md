@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l036 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0107 -->
 <!-- tatarbook:text -->
 ## Күренгән хәреф һәм сузык аваз
 

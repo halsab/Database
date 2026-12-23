@@ -1,6 +1,7 @@
 # Җавапны чагыштыр
+<!-- tatarbook:id l009 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0036 -->
 <!-- tatarbook:text -->
 ## Җавапны чагыштыр
 

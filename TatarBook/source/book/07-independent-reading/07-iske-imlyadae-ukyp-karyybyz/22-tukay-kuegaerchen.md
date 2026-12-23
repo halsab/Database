@@ -1,6 +1,7 @@
 # Тукай: «Күгәрчен»
+<!-- tatarbook:id l100 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0242 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -19,7 +20,7 @@
 ⁧ضعيف، قربان بولو آرتق، خدايم،⁩
 ⁧بولودان آندان كوچلى همده ظالم!»⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0243 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

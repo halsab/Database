@@ -1,6 +1,7 @@
 # Мәзәк: «Йорт ник чытырдый?»
+<!-- tatarbook:id l086 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0214 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -14,7 +15,7 @@
 
 ⁧فقط بعض وقت كوڭلى پك نچكهروب سجده گه كتمك احتمالى وار، اويله ايسه بزم اش خراب!» ديمش.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0215 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

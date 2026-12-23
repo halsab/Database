@@ -1,4 +1,5 @@
 # Сүз төзелеше һәм җөмлә мәгънәсе
+<!-- tatarbook:id l053 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

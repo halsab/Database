@@ -1,6 +1,7 @@
 # «Кәҗә белән Сарык»: Бүре башы
+<!-- tatarbook:id l096 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0234 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -28,7 +29,7 @@
 ⁧باشنى ايكهو طوتوب ايكى قولاغندن،⁩
 ⁧يونه‌لديلر قابچقلرى اچنه صالوب.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0235 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

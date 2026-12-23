@@ -1,13 +1,14 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l046 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0136 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 А	Яңгыр — җирнең юешләнү сәбәбе.
 Б	Юешлеккә таянып фараз итә.
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0137 -->
 <!-- tatarbook:text -->
 ## Ике җөмлә бер нәтиҗә бирә
 

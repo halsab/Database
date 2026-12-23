@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l027 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0090 -->
 <!-- tatarbook:text -->
 ## Гәүдә һәм нокта
 

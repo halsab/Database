@@ -1,6 +1,7 @@
 # Башта сүзне тикшер
+<!-- tatarbook:id l031 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0097 -->
 <!-- tatarbook:text -->
 ## Ахыргы кисәк нәрсә белдерә?
 
@@ -8,14 +9,14 @@
 
 Таблица өчен өч хәрефне таны: ⁧د⁩ — дәл, ⁧ا⁩ — әлиф, ⁧ن⁩ — нун.
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0098 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 Казаннан	⁧دن⁩
 зиндан	⁧دان⁩
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0099 -->
 <!-- tatarbook:list -->
 ## Үзең тикшер
 

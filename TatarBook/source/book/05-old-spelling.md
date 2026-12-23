@@ -1,4 +1,5 @@
 # Иске язылышның үзенчәлекләре
+<!-- tatarbook:id l030 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

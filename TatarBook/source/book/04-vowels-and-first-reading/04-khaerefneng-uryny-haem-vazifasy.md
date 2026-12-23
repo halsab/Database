@@ -1,19 +1,20 @@
 # Хәрефнең урыны һәм вазифасы
+<!-- tatarbook:id l020 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0066 -->
 <!-- tatarbook:text -->
 ## Бер йә, ике вазифа
 
 ⁧ي⁩ — йә хәрефе. Ул бер сүздә сузыкны күрсәтә, икенчесендә тартык [й]ны белдерә ала. Ике сүзнең башын чагыштыр: берсендә йә алдыннан әлиф тора, икенчесендә йә үзе беренче хәреф.
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0067 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 Ил	⁧ايل⁩
 Юл	⁧يول⁩
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0068 -->
 <!-- tatarbook:list -->
 ## Язылыш һәм укылыш
 
@@ -24,20 +25,20 @@
 <!-- tatarbook:child -->
 - [Йә турындагы җавап](04-khaerefneng-uryny-haem-vazifasy/01-yae-turyndagy-javap.md)
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0069 -->
 <!-- tatarbook:text -->
 ## Тамга ачык күренмәсә
 
 Сүз ахырында йә өстендәге кечкенә тамга да аерма ясарга мөмкин. Монда өтер — хәреф өстендәге тамга, җөмләдәге өтер түгел. Таблицада сүзләрнең ахыргы хәрефләре генә бирелә.
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0070 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 Селке	⁧ىُ⁩
 Селки	⁧ى⁩
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0071 -->
 <!-- tatarbook:list -->
 ## Нәрсәгә таянып укырсың?
 

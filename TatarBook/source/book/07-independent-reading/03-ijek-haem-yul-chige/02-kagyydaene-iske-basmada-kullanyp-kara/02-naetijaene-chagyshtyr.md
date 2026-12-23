@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l063 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0176 -->
 <!-- tatarbook:text -->
 ## Бер сүз ике юлга күчкән
 

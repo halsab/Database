@@ -1,0 +1,25 @@
+name: TatarBook course
+on:
+  push:
+    branches: [dev, main]
+    paths: ['TatarBook/**', '.github/workflows/tatarbook.yml']
+  pull_request:
+    paths: ['TatarBook/**', '.github/workflows/tatarbook.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node TatarBook/tools/generate.mjs --check
+      - run: node --test TatarBook/tools/*.test.mjs
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install jsonschema==4.23.0
+          "$RUNNER_TEMP/schema/bin/python" TatarBook/tools/schema.py

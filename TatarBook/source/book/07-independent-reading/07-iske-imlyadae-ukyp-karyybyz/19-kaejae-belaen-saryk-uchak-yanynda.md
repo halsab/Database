@@ -1,6 +1,7 @@
 # «Кәҗә белән Сарык»: Учак янында
+<!-- tatarbook:id l097 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0236 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -23,7 +24,7 @@
 ⁧اوچ، دورت بورى اوطورغانلر قارشى اوطقه،⁩
 ⁧طرشوب، طرشوب پشرمكده آلار بوطقه.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0237 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

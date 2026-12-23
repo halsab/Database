@@ -1,6 +1,7 @@
 # Мәктәптә: «Сыйныф бүлмәсе»
+<!-- tatarbook:id l089 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0220 -->
 <!-- tatarbook:text -->
 ## Иске имля · Вәлинең җавабыннан
 
@@ -12,7 +13,7 @@
 
 ⁧خلفهنڭ اورنديغى يانندا زور صنف تاقتاسى تورا.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0221 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

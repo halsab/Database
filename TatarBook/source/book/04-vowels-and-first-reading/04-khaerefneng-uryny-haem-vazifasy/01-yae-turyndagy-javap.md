@@ -1,6 +1,7 @@
 # Йә турындагы җавап
+<!-- tatarbook:id l018 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0064 -->
 <!-- tatarbook:text -->
 ## Җавапны чагыштыр
 

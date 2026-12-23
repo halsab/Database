@@ -1,4 +1,5 @@
 # Ике төрле чыганакны уку
+<!-- tatarbook:id l075 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

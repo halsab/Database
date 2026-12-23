@@ -1,6 +1,7 @@
 # Җавапны чагыштыр
+<!-- tatarbook:id l054 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0155 -->
 <!-- tatarbook:text -->
 ## Сан һәм исем
 

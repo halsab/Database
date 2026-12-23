@@ -1,6 +1,7 @@
 # 3. Нәтиҗәне чагыштыр
+<!-- tatarbook:id l060 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0171 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 Кызыл	Өч тартык, ике иҗек.
@@ -8,7 +9,7 @@
 Б бүленеше	Сүз башында бер генә хәреф.
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0172 -->
 <!-- tatarbook:text -->
 ## Ни өчен җаваплар аерыла?
 

@@ -1,6 +1,7 @@
 # Биктави: «Арыш башаклары»
+<!-- tatarbook:id l098 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0238 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -12,7 +13,7 @@
 
 ⁧آتاسى: «بارچاسى‌نڭدا باشلارى اورلوق بلن طولغان، بو باشاقنڭ باشى بوش» ديگه‌ن.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0239 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

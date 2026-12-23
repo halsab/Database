@@ -1,4 +1,5 @@
 # 2. Рәсемдәге язма нәрсәне атый?
+<!-- tatarbook:id l074 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

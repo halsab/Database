@@ -1,6 +1,7 @@
 # Мәсәл: «Имән белән камыш»
+<!-- tatarbook:id l082 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0206 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -16,7 +17,7 @@
 
 ⁧آخرندا قاتى داول ايمهننى شارتلاطب صندرغان.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0207 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

@@ -1,6 +1,7 @@
 # Шигырьдән: «Ана догасы»
+<!-- tatarbook:id l080 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0202 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -14,7 +15,7 @@
 
 ⁧خلق يوقلى؛ قاتى، تهملى و راحت اويقوغه طالغان.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0203 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

@@ -1,6 +1,7 @@
 # Иске имлядә укып карыйбыз
+<!-- tatarbook:id l101 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0244 -->
 <!-- tatarbook:text -->
 ## Ничек эшләргә?
 

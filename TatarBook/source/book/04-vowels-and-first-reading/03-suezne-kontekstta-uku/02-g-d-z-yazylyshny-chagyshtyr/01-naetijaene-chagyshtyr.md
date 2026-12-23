@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l015 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0051 -->
 <!-- tatarbook:text -->
 ## Ишеткәнне һәм күргәнне аер
 

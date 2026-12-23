@@ -1,13 +1,14 @@
 # Укыганны чагыштыр
+<!-- tatarbook:id l067 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0184 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 Беренче чик	1 нче юл эчендә.
 Икенче чик	3 нче юлда.
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0185 -->
 <!-- tatarbook:text -->
 ## Фикер чикне ачыкларга ярдәм итә
 

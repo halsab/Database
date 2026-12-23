@@ -1,6 +1,7 @@
 # Хикәядән: «Кәҗә белән Сарык»
+<!-- tatarbook:id l095 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0232 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -28,7 +29,7 @@
 ⁧ايكسينه بر زورغنه قابچق تگوب،⁩
 ⁧كيتدى بولار قرغه طابا سفر چقوب.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0233 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

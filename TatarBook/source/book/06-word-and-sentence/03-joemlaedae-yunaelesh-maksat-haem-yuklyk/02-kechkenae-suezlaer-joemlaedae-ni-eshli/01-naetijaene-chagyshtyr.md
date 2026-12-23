@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
+<!-- tatarbook:id l048 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0138 -->
 <!-- tatarbook:text -->
 ## Сайлау, өстәү һәм урын
 

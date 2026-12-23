@@ -1,4 +1,5 @@
 # Кагыйдәне иске басмада кулланып кара
+<!-- tatarbook:id l064 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

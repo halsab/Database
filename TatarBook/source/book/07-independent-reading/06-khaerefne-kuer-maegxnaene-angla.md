@@ -1,4 +1,5 @@
 # Хәрефне күр, мәгънәне аңла
+<!-- tatarbook:id l078 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

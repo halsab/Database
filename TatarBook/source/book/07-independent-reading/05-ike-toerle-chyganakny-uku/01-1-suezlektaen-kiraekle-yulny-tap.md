@@ -1,4 +1,5 @@
 # 1. Сүзлектән кирәкле юлны тап
+<!-- tatarbook:id l071 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

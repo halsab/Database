@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -15,7 +16,7 @@ const help = [
   '  node TatarBook/tools/update.mjs preview',
   '  node TatarBook/tools/update.mjs prepare',
   '',
-  'prepare готовит файлы локально; не выполняет git push и не трогает test.json.',
+  'prepare готовит файлы локально; не выполняет git push.',
 ].join('\n');
 
 if (command === 'new-chapter' && args.length === 2) {
@@ -30,7 +31,7 @@ if (command === 'new-chapter' && args.length === 2) {
   const old = await readFile(index, 'utf8');
   assert.ok(old.endsWith('\n'), 'Добавьте перенос строки в конец оглавления');
   assert.ok(!old.includes('](' + slug + '.md)'));
-  await writeFile(path, '# ' + title + '\n\n<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:draft -->\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:text -->\n', { flag: 'wx' });
+  await writeFile(path, '# ' + title + '\n<!-- tatarbook:id l-' + randomUUID() + ' -->\n\n<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:draft -->\n\n<!-- tatarbook:entry b-' + randomUUID() + ' -->\n<!-- tatarbook:text -->\n', { flag: 'wx' });
   try {
     await appendFile(index, '- [' + title + '](' + slug + '.md)\n');
   } catch (err) {
@@ -47,8 +48,7 @@ if (command === 'new-chapter' && args.length === 2) {
   if (dictionaryFromTsv(old).some((item) => item.tatar === tatar && item.oldTatar === oldTatar)) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {
-    const cells = [tatar, oldTatar].map(encodeTsvCell);
-    if (['tatar\toldTatar\tru', 'tatar\toldTatar\tru\texplanationRu', 'tatar\toldTatar\tru\texplanationTt', 'tatar\toldTatar\tru\texplanationTt\treadingTt'].includes(old.split(/\r?\n/, 1)[0])) cells.push('null');
+    const cells = ['w-' + randomUUID(), encodeTsvCell(tatar), encodeTsvCell(oldTatar), 'null'];
     await appendFile(path, (old.endsWith('\n') ? '' : '\n') + cells.join('\t') + '\n');
     console.log('Пара добавлена в TatarBook/source/dictionary.tsv. Укажите источник в PR.');
   }

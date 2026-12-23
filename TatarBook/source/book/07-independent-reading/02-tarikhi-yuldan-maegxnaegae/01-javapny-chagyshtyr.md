@@ -1,6 +1,7 @@
 # Җавапны чагыштыр
+<!-- tatarbook:id l056 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0161 -->
 <!-- tatarbook:text -->
 ## Авылдагы тынлык
 

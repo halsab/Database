@@ -1,6 +1,7 @@
 # Җавапны чагыштыр
+<!-- tatarbook:id l077 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0198 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 А	Ярата: йә тартык вазифасында.
@@ -8,7 +9,7 @@
 В	Урманнан: «каян?» соравы.
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0199 -->
 <!-- tatarbook:text -->
 ## Дәлилләр
 

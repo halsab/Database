@@ -1,6 +1,7 @@
 # Сүзлектәге нәтиҗә
+<!-- tatarbook:id l070 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0189 -->
 <!-- tatarbook:text -->
 ## Тәрҗемәне баш сүз белән бергә укы
 

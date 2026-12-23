@@ -1,6 +1,7 @@
 # Дәрдемәнд: «Кыш көннәре»
+<!-- tatarbook:id l091 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0224 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -26,7 +27,7 @@
 ⁧هم كوكده يوره در⁩
 ⁧بس بلن طومان!⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0225 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

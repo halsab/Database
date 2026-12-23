@@ -1,12 +1,13 @@
 # Күренгән хәреф һәм ихтимал укылыш
+<!-- tatarbook:id l029 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0093 -->
 <!-- tatarbook:text -->
 ## Нокта сүзне күчергәндә әһәмиятле
 
 Сүзне тулысынча укый алмасаң да, хәрефне ноктасына карап танырга була. ⁧خبر⁩ сүзендә уңнан беренче хәреф — ⁧خ⁩: өстә бер ноктасы бар. ⁧رحمت⁩ («рәхмәт») сүзендә уңнан икенче хәреф — ⁧ح⁩: аңа охшаш, ләкин ноктасы юк.
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0094 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 ⁧خ⁩	Өстә нокта бар.
@@ -18,14 +19,14 @@
 <!-- tatarbook:child -->
 - [Хәрефне рәвешенә карап таны](03-kuerengaen-khaeref-haem-ikhtimal-ukylysh/01-khaerefne-raeveshenae-karap-tany.md)
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0095 -->
 <!-- tatarbook:hTable -->
 ~~~tsv
 Нокталы	⁧غ⁩
 Ноктасыз	⁧ع⁩
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0096 -->
 <!-- tatarbook:text -->
 ## Язылыш һәм әйтелеш баганалары
 

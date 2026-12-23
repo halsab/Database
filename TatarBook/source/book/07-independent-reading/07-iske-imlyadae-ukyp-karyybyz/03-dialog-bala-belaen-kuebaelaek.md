@@ -1,6 +1,7 @@
 # Диалог: «Бала белән Күбәләк»
+<!-- tatarbook:id l081 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0204 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -46,7 +47,7 @@
 
 ⁧هم تيمه سين ميڭا.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0205 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

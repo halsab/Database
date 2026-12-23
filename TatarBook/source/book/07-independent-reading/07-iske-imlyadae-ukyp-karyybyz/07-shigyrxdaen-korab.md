@@ -1,6 +1,7 @@
 # Шигырьдән: «Кораб»
+<!-- tatarbook:id l085 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0212 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -30,7 +31,7 @@
 
 ⁧طارتا بزنى جان صوراب؟!⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0213 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

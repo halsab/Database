@@ -1,4 +1,5 @@
 # Сәбәпне һәм нәтиҗәне аер
+<!-- tatarbook:id l047 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

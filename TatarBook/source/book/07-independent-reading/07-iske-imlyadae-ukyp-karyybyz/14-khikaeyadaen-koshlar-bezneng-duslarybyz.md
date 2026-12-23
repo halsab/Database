@@ -1,6 +1,7 @@
 # Хикәядән: «Кошлар безнең дусларыбыз»
+<!-- tatarbook:id l092 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0226 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -16,7 +17,7 @@
 
 ⁧آول كوڭلسزلنگهن، خلق قايغوغا باتقان.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0227 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

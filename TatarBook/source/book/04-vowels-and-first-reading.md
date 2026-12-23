@@ -1,4 +1,5 @@
 # Сузыклар һәм беренче уку
+<!-- tatarbook:id l021 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

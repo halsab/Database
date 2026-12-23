@@ -1,6 +1,7 @@
 # Хикәядән: «Ата»
+<!-- tatarbook:id l079 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0200 -->
 <!-- tatarbook:text -->
 ## Иске имля
 
@@ -10,7 +11,7 @@
 
 ⁧بو آشلەرنڭ كوبسنده ئهتيگه، آبيلارم هم آپالارمدا بولشالر.⁩
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0201 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

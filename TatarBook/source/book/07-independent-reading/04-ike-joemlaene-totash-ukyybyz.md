@@ -1,4 +1,5 @@
 # Ике җөмләне тоташ укыйбыз
+<!-- tatarbook:id l068 -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

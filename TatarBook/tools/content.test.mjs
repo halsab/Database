@@ -35,11 +35,11 @@ test('a joined block keeps heading without invented empty arrays or fields', asy
   const dir = await mkdtemp(join(tmpdir(), 'tatarbook-markdown-'));
   t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
   await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](chapter.md)\n');
-  await writeFile(join(dir, 'chapter.md'), '# Глава\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:text -->\n## Заголовок\n<!-- tatarbook:hTable -->\n~~~tsv\nا\nب\tБ\n~~~\n');
+  await writeFile(join(dir, 'chapter.md'), '# Глава\n<!-- tatarbook:id l1 -->\n\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\n## Заголовок\n<!-- tatarbook:hTable -->\n~~~tsv\nا\nب\tБ\n~~~\n');
   assert.deepEqual(await bookFromVault(dir), [
-    { title: 'Глава', contents: [{ text: { title: 'Заголовок' }, hTable: [{ head: 'ا' }, { head: 'ب', rows: ['Б'] }] }] },
+    { id: 'l1', kind: 'chapter', title: 'Глава', contents: [{ id: 'b1', kind: 'block', text: { title: 'Заголовок' }, hTable: [{ head: 'ا' }, { head: 'ب', rows: ['Б'] }] }] },
   ]);
-  await writeFile(join(dir, 'chapter.md'), '# Глава\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:unknown -->\nПока не поддерживается\n');
+  await writeFile(join(dir, 'chapter.md'), '# Глава\n<!-- tatarbook:id l1 -->\n\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:unknown -->\nПока не поддерживается\n');
   await assert.rejects(() => bookFromVault(dir), /блок должен начинаться/);
   await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](../chapter.md)\n');
   await assert.rejects(() => bookFromVault(dir), /локальная ссылка/);
@@ -50,12 +50,12 @@ test('generator preview emits the same data but never updates active distributio
   t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
   const out = join(dir, 'preview');
   const cli = new URL('./generate.mjs', import.meta.url);
-  const liveNames = ['book', 'dictionary', 'config', 'test'];
+  const liveNames = ['book', 'dictionary', 'manifest', 'test'];
   const live = (name) => readFile(new URL('../' + name + '.json', import.meta.url));
   const before = await Promise.all(liveNames.map(live));
   execFileSync(process.execPath, [fileURLToPath(cli), '--out', out]);
   for (const [i, name] of liveNames.entries()) assert.deepEqual(await live(name), before[i]);
-  for (const name of ['book', 'dictionary']) {
+  for (const name of ['book', 'dictionary', 'test', 'manifest']) {
     assert.deepEqual(JSON.parse(await readFile(join(out, name + '.json'), 'utf8')), await original(name));
   }
   assert.throws(() => execFileSync(process.execPath, [fileURLToPath(cli), '--out', out], { stdio: 'pipe' }));

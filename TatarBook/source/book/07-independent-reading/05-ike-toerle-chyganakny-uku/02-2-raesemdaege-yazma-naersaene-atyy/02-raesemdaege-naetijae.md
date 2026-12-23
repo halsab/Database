@@ -1,13 +1,14 @@
 # Рәсемдәге нәтиҗә
+<!-- tatarbook:id l073 -->
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0193 -->
 <!-- tatarbook:vTable -->
 ~~~tsv
 ⁧مثلث⁩	Өчпочмак: бөтен фигура.
 ⁧ضلع⁩	Як: рәсемдәге сызык кисәге.
 ~~~
 
-<!-- tatarbook:entry -->
+<!-- tatarbook:entry b0194 -->
 <!-- tatarbook:text -->
 ## Язуның мәгънәсен урыны ачыклый
 
