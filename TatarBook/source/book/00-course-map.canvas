@@ -1,0 +1,165 @@
+{
+  "nodes": [
+    {
+      "id": "0000000000000001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 1620,
+      "height": 155,
+      "text": "# Иске имля — уку картасы\n\n[[index|Эчтәлек]] · 7 бүлек. Бүлек исеменә яки эчке темага басыгыз — чыганакны ачарсыз. Түбәнрәк темалар тиешле бүлек эчендә урнашкан.\n\n1 → 2 → 3 → 4 → 5 → 6 → 7"
+    },
+    {
+      "id": "0000000000000002",
+      "type": "group",
+      "x": 0,
+      "y": 210,
+      "width": 520,
+      "height": 315,
+      "label": "1. Тарих",
+      "color": "#9B6749"
+    },
+    {
+      "id": "0000000000000003",
+      "type": "text",
+      "x": 20,
+      "y": 240,
+      "width": 480,
+      "height": 265,
+      "text": "## [[01-history|Тарих]]\n\n- [[01-history/01-boryngy-chor-922-1445-ellar-28-khaeref|Борынгы чор – 922-1445 еллар (28 хәреф)]]\n- [[01-history/02-kadimi-chor-1445-1883-ellar-34-khaeref|Кадими чор – 1445-1883 еллар (34 хәреф)]]\n- [[01-history/03-jaedidi-chor-1883-1923-ellar|Җәдиди чор – 1883-1923 еллар]]\n- [[01-history/04-yanga-imlya-chory-1923-1928-ellar|Яңа имля чоры – 1923-1928 еллар]]"
+    },
+    {
+      "id": "0000000000000004",
+      "type": "group",
+      "x": 550,
+      "y": 210,
+      "width": 520,
+      "height": 315,
+      "label": "2. Хәреф һәм аваз",
+      "color": "#377DA4"
+    },
+    {
+      "id": "0000000000000005",
+      "type": "text",
+      "x": 570,
+      "y": 240,
+      "width": 480,
+      "height": 265,
+      "text": "## [[02-letters-and-sounds|Хәреф һәм аваз]]\n\n- Темалар һәм кагыйдәләр бүлекнең үзендә."
+    },
+    {
+      "id": "0000000000000006",
+      "type": "group",
+      "x": 1100,
+      "y": 210,
+      "width": 520,
+      "height": 315,
+      "label": "3. Хәрефне тану",
+      "color": "#6756A7"
+    },
+    {
+      "id": "0000000000000007",
+      "type": "text",
+      "x": 1120,
+      "y": 240,
+      "width": 480,
+      "height": 265,
+      "text": "## [[03-recognizing-letters|Хәрефне тану]]\n\n- [[03-recognizing-letters/01-javapny-chagyshtyr|Җавапны чагыштыр]]"
+    },
+    {
+      "id": "0000000000000008",
+      "type": "group",
+      "x": 0,
+      "y": 555,
+      "width": 520,
+      "height": 315,
+      "label": "4. Сузыклар һәм беренче уку",
+      "color": "#398272"
+    },
+    {
+      "id": "0000000000000009",
+      "type": "text",
+      "x": 20,
+      "y": 585,
+      "width": 480,
+      "height": 265,
+      "text": "## [[04-vowels-and-first-reading|Сузыклар һәм беренче уку]]\n\n- [[04-vowels-and-first-reading/01-yazylgan-haem-ishetelgaen-suzyklar|Язылган һәм ишетелгән сузыклар]]\n- [[04-vowels-and-first-reading/02-suzyklar-nichek-yarasha|Сузыклар ничек яраша?]]\n- [[04-vowels-and-first-reading/03-suezne-kontekstta-uku|Сүзне контекстта уку]]\n- [[04-vowels-and-first-reading/04-khaerefneng-uryny-haem-vazifasy|Хәрефнең урыны һәм вазифасы]]"
+    },
+    {
+      "id": "000000000000000a",
+      "type": "group",
+      "x": 550,
+      "y": 555,
+      "width": 520,
+      "height": 315,
+      "label": "5. Иске язылышның үзенчәлекләре",
+      "color": "#9C6E24"
+    },
+    {
+      "id": "000000000000000b",
+      "type": "text",
+      "x": 570,
+      "y": 585,
+      "width": 480,
+      "height": 265,
+      "text": "## [[05-old-spelling|Иске язылышның үзенчәлекләре]]\n\n- [[05-old-spelling/01-alynmalar-haem-suez-akhyryndagy-khaereflaer|Алынмалар һәм сүз ахырындагы хәрефләр]]\n- [[05-old-spelling/02-haemzae-haem-ike-suezne-baeylaeueche-i|Һәмзә һәм ике сүзне бәйләүче «и»]]\n- [[05-old-spelling/03-kuerengaen-khaeref-haem-ikhtimal-ukylysh|Күренгән хәреф һәм ихтимал укылыш]]"
+    },
+    {
+      "id": "000000000000000c",
+      "type": "group",
+      "x": 1100,
+      "y": 555,
+      "width": 520,
+      "height": 315,
+      "label": "6. Сүз төзелеше һәм җөмлә мәгънәсе",
+      "color": "#A35E8B"
+    },
+    {
+      "id": "000000000000000d",
+      "type": "text",
+      "x": 1120,
+      "y": 585,
+      "width": 480,
+      "height": 265,
+      "text": "## [[06-word-and-sentence|Сүз төзелеше һәм җөмлә мәгънәсе]]\n\n- [[06-word-and-sentence/01-tamyr-kushymcha-haem-suez-chige|Тамыр, кушымча һәм сүз чиге]]\n- [[06-word-and-sentence/02-yazylysh-haem-aeytelesh-chige|Язылыш һәм әйтелеш чиге]]\n- [[06-word-and-sentence/03-joemlaedae-yunaelesh-maksat-haem-yuklyk|Җөмләдә юнәлеш, максат һәм юклык]]"
+    },
+    {
+      "id": "000000000000000e",
+      "type": "group",
+      "x": 0,
+      "y": 900,
+      "width": 1060,
+      "height": 320,
+      "label": "7. Иске басманы мөстәкыйль уку",
+      "color": "#4E709F"
+    },
+    {
+      "id": "000000000000000f",
+      "type": "text",
+      "x": 20,
+      "y": 930,
+      "width": 1020,
+      "height": 270,
+      "text": "## [[07-independent-reading|Иске басманы мөстәкыйль уку]]\n\n- [[07-independent-reading/01-basmany-tanu-haem-oezek-chiklaeren-tabu|Басманы тану һәм өзек чикләрен табу]]\n- [[07-independent-reading/02-tarikhi-yuldan-maegxnaegae|Тарихи юлдан мәгънәгә]]\n- [[07-independent-reading/03-ijek-haem-yul-chige|Иҗек һәм юл чиге]]\n- [[07-independent-reading/04-ike-joemlaene-totash-ukyybyz|Ике җөмләне тоташ укыйбыз]]\n- [[07-independent-reading/05-ike-toerle-chyganakny-uku|Ике төрле чыганакны уку]]\n- [[07-independent-reading/06-khaerefne-kuer-maegxnaene-angla|Хәрефне күр, мәгънәне аңла]]\n- [[07-independent-reading/07-iske-imlyadae-ukyp-karyybyz|Иске имлядә укып карыйбыз]]"
+    },
+    {
+      "id": "0000000000000010",
+      "type": "text",
+      "x": 1100,
+      "y": 900,
+      "width": 520,
+      "height": 320,
+      "text": "## Graph View / граф связей\n\nДля обзора лучше открыть эту фиксированную карту: связи не перемещаются и темы видны по порядку.\n\nВ обычном Graph View → Groups → New group можно добавить отдельный цвет по запросу `path:`. Для фильтрации одного раздела используйте тот же запрос в Filters; Local graph → depth 1–2 покажет ближайшие связи.\n\n[Справка Obsidian](https://obsidian.md/help/plugins/graph)"
+    },
+    {
+      "id": "0000000000000011",
+      "type": "text",
+      "x": 0,
+      "y": 1270,
+      "width": 1620,
+      "height": 155,
+      "text": "### Graph View — запросы групп (по одному на группу)\n\n`path:\"01-history\"`　`path:\"02-letters-and-sounds\"`　`path:\"03-recognizing-letters\"`　`path:\"04-vowels-and-first-reading\"`　`path:\"05-old-spelling\"`　`path:\"06-word-and-sentence\"`　`path:\"07-independent-reading\"` \n\nЦвет на свой вкус; Canvas уже размечен цветами. Личные настройки графа не меняются."
+    }
+  ],
+  "edges": []
+}
