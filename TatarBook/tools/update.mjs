@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
+import { appendFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeTsvCell, dictionaryFromTsv, dictionaryHeader } from './content.mjs';
+import { encodeTsvCell, dictionaryFromTsv, dictionaryHeader, readUtf8 } from './content.mjs';
 import { inspectPublication, preparePublication, preview } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +28,7 @@ if (command === 'new-chapter' && args.length === 2) {
   const book = resolve(source, 'book');
   const path = resolve(book, slug + '.md');
   const index = resolve(book, 'index.md');
-  const old = await readFile(index, 'utf8');
+  const old = await readUtf8(index);
   assert.ok(old.endsWith('\n'), 'Добавьте перенос строки в конец оглавления');
   assert.ok(!old.includes('](' + slug + '.md)'));
   await writeFile(path, '# ' + title + '\n<!-- tatarbook:id l-' + randomUUID() + ' -->\n\n<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:draft -->\n\n<!-- tatarbook:entry b-' + randomUUID() + ' -->\n<!-- tatarbook:text -->\n', { flag: 'wx' });
@@ -44,7 +44,7 @@ if (command === 'new-chapter' && args.length === 2) {
   const [tatar, oldTatar] = args;
   assert.ok(tatar.trim() && oldTatar.trim(), 'Оба написания обязательны');
   const path = resolve(source, 'dictionary.tsv');
-  const old = await readFile(path, 'utf8');
+  const old = await readUtf8(path);
   if (dictionaryFromTsv(old).some((item) => item.tatar === tatar && item.oldTatar === oldTatar)) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {

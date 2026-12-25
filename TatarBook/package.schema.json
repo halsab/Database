@@ -437,7 +437,10 @@
         "content": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/node"
+            "$ref": "#/$defs/node",
+            "properties": {
+              "kind": { "const": "chapter" }
+            }
           },
           "minItems": 1
         },

@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, readdir, rename, mkdir, rm, writeFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { readFile, readdir, rename, mkdir, rm, writeFile, realpath, lstat } from 'node:fs/promises';
+import { join, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { bookFromVault, dictionaryFromTsv, testsFromVault, visibleString, visibleChoice } from './content.mjs';
+import { bookFromVault, dictionaryFromTsv, testsFromVault, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
 const names = ['book', 'test', 'dictionary'];
 const encode = value => JSON.stringify(value) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
-const read = (root, name) => readFile(join(root, name + '.json'), 'utf8');
+const read = (root, name) => readUtf8(join(root, name + '.json'));
 
 const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
 export function validateVersion(value) {
@@ -85,6 +85,7 @@ export function validate({ book, test, dictionary }) {
       }
     }
   }
+  assert(Array.isArray(book.content) && book.content.every(node => node.kind === 'chapter'), 'Корень книги должен содержать только главы');
   visit(book.content);
   assert(test.content.length && dictionary.content.length);
   for (const word of dictionary.content) {
@@ -117,23 +118,49 @@ export function validate({ book, test, dictionary }) {
     assert(!seen.has(key), 'Повтор ссылки: ' + key);
     seen.add(key);
     if (link.surface !== undefined) {
-      assert(link.kind === 'word' && link.surface.length && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
+      assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
     }
   }
 }
 
-// Capture all parser inputs, including the directory inventory (renames/additions).
-async function fingerprint(root) {
-  const source = join(root, 'source');
-  const files = ['dictionary.tsv', 'links.json'];
+// Both fingerprint and parser consume these exact bytes, not separately
+// reopened files (an A -> B -> A edit during parsing must never publish B).
+export async function captureSource(root) {
+  const source = resolve(root, 'source');
+  const files = ['dictionary.tsv', 'links.json'].map(name => join(source, name));
   for (const section of ['book', 'tests']) {
     const dir = join(source, section);
     for (const item of await readdir(dir, { recursive: true, withFileTypes: true })) {
-      if (item.name.endsWith('.md')) files.push(relative(source, join(item.parentPath, item.name)));
+      if (item.name.endsWith('.md')) files.push(join(item.parentPath, item.name));
     }
   }
-  const entries = await Promise.all(files.sort().map(async path => [path, digest(await readFile(join(source, path)))]));
-  return digest(JSON.stringify(entries));
+  const entries = await Promise.all(files.sort().map(async path => {
+    assert((await lstat(path)).isFile() && await realpath(path) === path, path + ': нужен обычный файл без символьных ссылок');
+    const bytes = await readFile(path);
+    return [path, digest(bytes), decodeUtf8(bytes, relative(source, path))];
+  }));
+  const filesByPath = new Map(entries.map(([path, , text]) => [path, text]));
+  const section = name => new Map([...filesByPath].filter(([path]) => path.startsWith(join(source, name) + sep)));
+  return {
+    snapshot: digest(JSON.stringify(entries.map(([path, sha]) => [relative(source, path), sha]))),
+    book: section('book'),
+    tests: section('tests'),
+    tsv: filesByPath.get(join(source, 'dictionary.tsv')),
+    links: filesByPath.get(join(source, 'links.json')),
+  };
+}
+
+async function fingerprint(root) { return (await captureSource(root)).snapshot; }
+
+async function assertUnlocked(root) {
+  const stage = join(root, '.publication-lock');
+  try {
+    await lstat(stage);
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+  throw new Error('Обнаружен .publication-lock: проверьте, завершился ли другой prepare. После аварии восстановите согласованный пакет из Git, затем удалите каталог блокировки (см. README).');
 }
 
 function validateSchema(root, output) {
@@ -143,12 +170,14 @@ function validateSchema(root, output) {
 }
 
 export async function inspectPublication(root) {
-  const snapshot = await fingerprint(root);
+  await assertUnlocked(root);
+  root = await realpath(root);
+  const captured = await captureSource(root);
+  const { snapshot, tsv } = captured;
   const source = join(root, 'source');
-  const tsv = await readFile(join(source, 'dictionary.tsv'), 'utf8');
   const draft = {
-    book: { content: await bookFromVault(join(source, 'book')), links: JSON.parse(await readFile(join(source, 'links.json'), 'utf8')) },
-    test: { content: await testsFromVault(join(source, 'tests')) },
+    book: { content: await bookFromVault(join(source, 'book'), captured.book), links: JSON.parse(captured.links) },
+    test: { content: await testsFromVault(join(source, 'tests'), captured.tests) },
     dictionary: { content: dictionaryFromTsv(tsv) },
   };
   validate(draft);
@@ -191,11 +220,17 @@ export function preview({ changes, version, warnings = [] }) {
 }
 
 export async function preparePublication(root, { changes, originals, output, snapshot }) {
+  root = await realpath(root);
+  await assertUnlocked(root);
   assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
   if (!changes.length) return [];
   validateSchema(root, output);
   const stage = join(root, '.publication-lock');
-  await mkdir(stage, { mode: 0o700 });
+  try { await mkdir(stage, { mode: 0o700 }); }
+  catch (error) {
+    if (error.code === 'EEXIST') await assertUnlocked(root);
+    throw error;
+  }
   const keys = [...changes, 'manifest'];
   try {
     for (const k of keys) await writeFile(join(stage, k), output[k]);
