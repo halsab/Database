@@ -13,6 +13,7 @@
 ⁧بو آشلەرنڭ كوبسنده ئهتيگه، آبيلارم هم آپالارمدا بولشالر.⁩
 
 <!-- tatarbook:entry b0201 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

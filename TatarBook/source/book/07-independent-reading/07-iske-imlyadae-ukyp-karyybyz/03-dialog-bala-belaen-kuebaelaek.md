@@ -49,6 +49,7 @@
 ⁧هم تيمه سين ميڭا.⁩
 
 <!-- tatarbook:entry b0205 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

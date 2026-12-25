@@ -15,6 +15,7 @@
 ⁧٧–١٠ تينلك پوچته مارقهسى يباروب شونلردن جواب آلورغه ممكن.⁩
 
 <!-- tatarbook:entry b0209 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

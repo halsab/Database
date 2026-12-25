@@ -105,6 +105,9 @@
             "kind": {
               "const": "block"
             },
+            "reveal": {
+              "enum": ["answer", "translation", "hint"]
+            },
             "text": {
               "$ref": "#/$defs/text"
             },

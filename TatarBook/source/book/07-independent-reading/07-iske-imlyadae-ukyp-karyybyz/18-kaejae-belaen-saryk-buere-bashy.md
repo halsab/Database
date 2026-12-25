@@ -31,6 +31,7 @@
 ⁧يونه‌لديلر قابچقلرى اچنه صالوب.⁩
 
 <!-- tatarbook:entry b0235 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

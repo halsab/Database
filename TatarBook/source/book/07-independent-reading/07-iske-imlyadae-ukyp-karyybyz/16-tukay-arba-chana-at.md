@@ -20,6 +20,7 @@
 ⁧حال جيميم يل تهولگنده ايچماسام بر كونگنه!»⁩
 
 <!-- tatarbook:entry b0231 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 
