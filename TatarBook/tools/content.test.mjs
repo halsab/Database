@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { bookFromVault, dictionaryFromTsv } from './content.mjs';
+import { bookFromVault, dictionaryFromTsv, dictionaryHeader, testsFromVault } from './content.mjs';
 
 const original = async (name) =>
   JSON.parse(await readFile(new URL('../' + name + '.json', import.meta.url), 'utf8'));
@@ -18,16 +18,20 @@ test('migrated chapters preserve every nested entry, optional field, Unicode str
 test('dictionary preserves every variant, duplicate, space and original Unicode form', async () => {
   const tsv = await readFile(new URL('../source/dictionary.tsv', import.meta.url), 'utf8');
   assert.deepEqual(dictionaryFromTsv(tsv), (await original('dictionary')).content);
-  const input = 'tatar\toldTatar\nигълан\t\\sا\\s\\t\\n\\\\\nигълан\tا\n';
+  const input = dictionaryHeader + '\nw1\tигълан\t\\sا\\s\\t\\n\\\\\tnull\nw2\tигълан\tا\tnull\n';
   assert.deepEqual(dictionaryFromTsv(input), [
-    { tatar: 'игълан', oldTatar: ' ا \t\n\\' },
-    { tatar: 'игълан', oldTatar: 'ا' },
+    { id: 'w1', tatar: 'игълан', oldTatar: ' ا \t\n\\' },
+    { id: 'w2', tatar: 'игълан', oldTatar: 'ا' },
   ]);
 });
 
 test('bad TSV is rejected instead of trimming or ignoring changed fields', () => {
-  for (const row of ['word\t ', 'word\ta\tb', 'word\t\\x', 'word\ta\\']) {
-    assert.throws(() => dictionaryFromTsv('tatar\toldTatar\n' + row + '\n'), /dictionary\.tsv:2/);
+  for (const row of ['w1\tword\t \tnull', 'w1\tword\ta', 'w1\tword\t\\x\tnull', 'w1\tword\ta\\\tnull', '-id\tword\ta\tnull']) {
+    assert.throws(() => dictionaryFromTsv(dictionaryHeader + '\n' + row + '\n'), /dictionary\.tsv:2/);
+  }
+  assert.throws(() => dictionaryFromTsv(dictionaryHeader + '\nw1\tword\ta\tnull\nw1\tword\tb\tnull'), /dictionary\.tsv:3/);
+  for (const header of ['tatar\toldTatar', 'id\ttatar\toldTatar\tru\texplanationRu', 'id\ttatar\toldTatar\tru']) {
+    assert.throws(() => dictionaryFromTsv(header + '\nw1\tword\ta\tnull'), /Словарь/);
   }
 });
 
@@ -61,94 +65,46 @@ test('generator preview emits the same data but never updates active distributio
   assert.throws(() => execFileSync(process.execPath, [fileURLToPath(cli), '--out', out], { stdio: 'pipe' }));
 });
 
-test('dictionary accepts optional Russian glosses without changing existing wire fields', () => {
-  const input = 'tatar\toldTatar\tru\r\nигълан\t\\sاِعلان\t["объявление","извещение"]\r\nкүңел\tكوڭل\tnull\r\nигълан\tاِعلان\t["объявление"]\r\n';
-  assert.deepEqual(dictionaryFromTsv(input), [
-    {tatar: 'игълан', oldTatar: ' اِعلان', ru: ['объявление', 'извещение']},
-    {tatar: 'күңел', oldTatar: 'كوڭل'},
-    {tatar: 'игълан', oldTatar: 'اِعلان', ru: ['объявление']},
+test('canonical dictionary supports all optional fields without changing wire values', () => {
+  const h = dictionaryHeader + '\r\n';
+  const tt = 'Сөйләүдә затны яки әйберне күрсәтә.';
+  assert.deepEqual(dictionaryFromTsv(h +
+    'w1\tбелем\tعِلْم\t["знание"]\t' + tt + '\tгыйлем\r\n' +
+    'w2\tтереклек суы\tآب حيات\tnull\t\tаб-и хәят\r\n' +
+    'w3\tмәчет\tمسجد\t["мечеть"]\r\n' +
+    'w4\tсүз\tسوز\tnull\t' + tt + '\r\n' +
+    'w5\tисем\tاسم\tnull\t\t\r\n'), [
+    {id: 'w1', tatar: 'белем', oldTatar: 'عِلْم', ru: ['знание'], explanationTt: tt, readingTt: 'гыйлем'},
+    {id: 'w2', tatar: 'тереклек суы', oldTatar: 'آب حيات', readingTt: 'аб-и хәят'},
+    {id: 'w3', tatar: 'мәчет', oldTatar: 'مسجد', ru: ['мечеть']},
+    {id: 'w4', tatar: 'сүз', oldTatar: 'سوز', explanationTt: tt},
+    {id: 'w5', tatar: 'исем', oldTatar: 'اسم'},
   ]);
-  assert.equal(Object.hasOwn(dictionaryFromTsv(input)[1], 'ru'), false);
 });
 
 test('dictionary rejects malformed, ambiguous or control-bearing Russian cells', () => {
   for (const cell of ['[]', '"мир"', '[23]', '[""]', '["мир "]', '["world"]',
     '["мир","Мир"]', '["мир\\tозеро"]', '["мир\\u202e"]', '["мир\\ud800"]', '{not json}']) {
-    assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\nсүз\tسوز\t' + cell + '\n'), /dictionary\.tsv:2.*ru/);
+    assert.throws(() => dictionaryFromTsv(dictionaryHeader + '\nw1\tсүз\tسوز\t' + cell + '\n'), /dictionary\.tsv:2.*ru/);
   }
-  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\nсүз\tسوز\n'), /dictionary\.tsv:2/);
 });
 
-test('optional explanationRu adds a separate property and preserves legacy and ordinary rows', () => {
-  const header = 'tatar\toldTatar\tru\texplanationRu\r\n';
-  const row = 'сүз\tسوز\t["слово","речь"]';
-  const ordinary = 'көн\tكون\tnull';
-  const explanation = 'Значение зависит от контекста.';
-  assert.deepEqual(dictionaryFromTsv(header + row + '\t' + explanation + '\r\n' + ordinary + '\t\r\n' + row), [
-    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово','речь'], explanationRu: explanation},
-    {tatar: 'көн', oldTatar: 'كون'},
-    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово','речь']},
-  ]);
-  assert.equal(dictionaryFromTsv(header + row + '\t' + 'я'.repeat(420))[0].explanationRu.length, 420);
-});
-
-test('explanationRu rejects missing glosses, invalid text and unexpected columns', () => {
-  const header = 'tatar\toldTatar\tru\texplanationRu\n';
-  for (const [gloss, explanation] of [
-    ['null', 'Пояснение'], ['', 'Пояснение'], ['["слово"]', 'null'],
-    ['["слово"]', 'new'], ['["слово"]', ' Текст'], ['["слово"]', 'Текст '],
-    ['["слово"]', 'Т\u200bекст'], ['["слово"]', 'Т\u0000екст'],
-    ['["слово"]', 'Текст\u2028строка'], ['["слово"]', 'я'.repeat(421)],
-  ]) {
-    assert.throws(() => dictionaryFromTsv(header + 'сүз\tسوز\t' + gloss + '\t' + explanation), /dictionary\.tsv:2.*explanationRu/);
+test('Tatar explanations reject malformed text but are independent of Russian translations', () => {
+  const h = dictionaryHeader + '\nw1\tсүз\tسوز\tnull\t';
+  assert.equal(dictionaryFromTsv(h + 'җ'.repeat(420))[0].explanationTt.length, 420);
+  for (const cell of ['null', 'Latin only', ' Текст', 'Текст ', 'Т\u200bекст', 'Т\u0000екст',
+    'Текст\u2028строка', 'җ'.repeat(421)]) {
+    assert.throws(() => dictionaryFromTsv(h + cell), /explanationTt/);
   }
-  for (const wrong of [
-    header + 'сүз\tسوز',
-    header + 'сүз\tسوز\tnull\t\t',
-    'tatar\toldTatar\tru\nсүз\tسوز\t["слово"]\tТекст',
-  ]) assert.throws(() => dictionaryFromTsv(wrong), /dictionary\.tsv:2/);
-});
-
-test('Tatar explanations are optional and independent of Russian translations', () => {
-  const h = 'tatar\toldTatar\tru\texplanationTt\n';
-  const tt = 'Сөйләүдә затны яки әйберне күрсәтә.';
-  assert.deepEqual(dictionaryFromTsv(h + 'сүз\tسوز\t["слово"]\t' + tt + '\nбаш\tباش\tnull\t' + tt + '\nисем\tاسم\tnull\n'), [
-    {tatar: 'сүз', oldTatar: 'سوز', ru: ['слово'], explanationTt: tt},
-    {tatar: 'баш', oldTatar: 'باش', explanationTt: tt},
-    {tatar: 'исем', oldTatar: 'اسم'},
-  ]);
-  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\t ' + tt), /explanationTt/);
-  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\tLatin only'), /explanationTt/);
-  assert.throws(() => dictionaryFromTsv(h + 'сүз\tسوز\tnull\t' + 'җ'.repeat(421)), /explanationTt/);
-});
-
-test('optional readingTt under the historical spelling preserves every legacy field and row shape', () => {
-  const h = 'tatar\toldTatar\tru\texplanationTt\treadingTt\n';
-  const explanation = 'Кеше туплаган мәгълүмат.';
-  assert.deepEqual(dictionaryFromTsv(h +
-    'белем\tعِلْم\t["знание"]\t' + explanation + '\tгыйлем\n' +
-    'тереклек суы\tآب حيات\tnull\t\tаб-и хәят\n' +
-    'мәчет\tمسجد\t["мечеть"]\n' +
-    'сүз\tسوز\tnull\t' + explanation + '\n' +
-    'исем\tاسم\tnull\t\t\n'), [
-      {tatar: 'белем', oldTatar: 'عِلْم', ru: ['знание'], explanationTt: explanation, readingTt: 'гыйлем'},
-      {tatar: 'тереклек суы', oldTatar: 'آب حيات', readingTt: 'аб-и хәят'},
-      {tatar: 'мәчет', oldTatar: 'مسجد', ru: ['мечеть']},
-      {tatar: 'сүз', oldTatar: 'سوز', explanationTt: explanation},
-      {tatar: 'исем', oldTatar: 'اسم'},
-  ]);
 });
 
 test('readingTt rejects brackets, non-Cyrillic text, controls and unexpected columns', () => {
-  const h = 'tatar\toldTatar\tru\texplanationTt\treadingTt\n';
-  const row = 'белем\tعلم\tnull\t\t';
+  const h = dictionaryHeader + '\nw1\tбелем\tعلم\tnull\t\t';
   for (const cell of ['[гыйлем]', 'ilm', 'علم', 'гыйлем2', 'гыйлемَ', ' гыйлем', 'гыйлем ',
     'гый\u202eлем', 'гый\u200bлем', 'гый\u0000лем', 'гыйлем\u2028сүз', 'я'.repeat(181)]) {
-    assert.throws(() => dictionaryFromTsv(h + row + cell), /dictionary\.tsv:2.*readingTt/);
+    assert.throws(() => dictionaryFromTsv(h + cell), /dictionary\.tsv:2.*readingTt/);
   }
-  assert.throws(() => dictionaryFromTsv(h + row + 'гыйлем\t'), /dictionary\.tsv:2/);
-  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\texplanationTt\n' + row + 'гыйлем'), /dictionary\.tsv:2/);
-  assert.throws(() => dictionaryFromTsv('tatar\toldTatar\tru\treadingTt\n' + row + 'гыйлем'), /Словарь/);
+  assert.throws(() => dictionaryFromTsv(h + 'гыйлем\t'), /dictionary\.tsv:2/);
 });
 
 test('reading roles survive compilation and reject typos or empty lessons', async t => {
@@ -158,7 +114,7 @@ test('reading roles survive compilation and reject typos or empty lessons', asyn
   const chapter = '# A\n<!-- tatarbook:id l1 -->\n';
   const block = '<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\nExample\n';
   for (const role of ['answer','section','lesson','practice','reading','reference','invalid']) {
-    await writeFile(join(dir,'a.md'), chapter + '<!-- tatarbook:role '+role+' -->\n' + block);
+    await writeFile(join(dir,'a.md'), chapter + '<!-- tatarbook:role '+role+' -->\n' + (role === 'answer' ? '<!-- tatarbook:reveal-for b2 -->\n' : '') + block);
     if (role === 'invalid') await assert.rejects(bookFromVault(dir));
     else assert.equal((await bookFromVault(dir))[0].role, role);
   }
@@ -167,28 +123,41 @@ test('reading roles survive compilation and reject typos or empty lessons', asyn
   await assert.rejects(bookFromVault(dir), /нет материала/);
 });
 
-test('reveal metadata is explicit, typed, and preserves all authored block payloads', async (t) => {
+test('reveal metadata explicitly names its target and preserves payloads', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'tatarbook-reveal-'));
   t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
   await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](chapter.md)\n');
-  const chapter = '# Глава\n<!-- tatarbook:id l1 -->\n<!-- tatarbook:role reading -->\n\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\n## Иске имля\n\n<!-- tatarbook:style-arabic -->\n\nا\n\n';
+  const chapter = '# Глава\n<!-- tatarbook:id l1 -->\n<!-- tatarbook:role reading -->\n\n';
   const helpers = ['answer', 'translation', 'hint'];
-  const tail = helpers.map((kind, i) => '<!-- tatarbook:entry b' + (i + 2) + ' -->\n<!-- tatarbook:reveal ' + kind + ' -->\n<!-- tatarbook:text -->\n## Заголовок\n\nТекст\n').join('\n');
+  const tail = helpers.map((kind, i) => '<!-- tatarbook:entry b' + (i*2+2) + ' -->\n<!-- tatarbook:reveal ' + kind + ' -->\n<!-- tatarbook:reveal-for b' +(i*2+1)+ ' -->\n<!-- tatarbook:text -->\n## Заголовок\n\nТекст\n<!-- tatarbook:entry b'+(i*2+1)+' -->\n<!-- tatarbook:text -->\nЗадание\n').join('');
   await writeFile(join(dir, 'chapter.md'), chapter + tail);
   const [book] = await bookFromVault(dir);
-  assert.deepEqual(book.contents.slice(1).map(block => [block.reveal, block.text]), helpers.map(kind => [kind, { title: 'Заголовок', texts: ['Текст'] }]));
-  for (const bad of [tail.replace('reveal answer', 'reveal typo'), tail.replace('reveal answer -->', 'reveal answer -->\n<!-- tatarbook:reveal hint -->')]) {
+  assert.deepEqual(book.contents.filter(block => block.reveal).map(block => [block.reveal, block.revealFor, block.text]),
+    helpers.map((kind,i) => [kind, 'b'+(2*i+1), { title: 'Заголовок', texts: ['Текст'] }]));
+  for (const bad of [tail.replace('reveal answer', 'reveal typo'), tail.replace('reveal answer -->', 'reveal answer -->\n<!-- tatarbook:reveal hint -->'),
+    tail.replace('<!-- tatarbook:reveal-for b1 -->\n',''),
+    tail.replace('reveal-for b1 -->','reveal-for b1 -->\n<!-- tatarbook:reveal-for b3 -->')]) {
     await writeFile(join(dir, 'chapter.md'), chapter + bad);
     await assert.rejects(() => bookFromVault(dir), /reveal/);
   }
-  const real = await original('book');
-  const marks = [];
-  function visit(nodes) {
-    for (const node of nodes) {
-      if (node.reveal) marks.push(node.id);
-      if (node.contents) visit(node.contents);
-    }
-  }
-  visit(real.content);
-  assert.deepEqual(marks, Array.from({ length: 22 }, (_, i) => 'b' + String(201 + 2 * i).padStart(4, '0')));
+});
+
+test('style alone cannot make a readable block or satisfy an authored answer', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-empty-block-'));
+  t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
+  await writeFile(join(dir, 'index.md'), '# Index\n- [A](a.md)\n');
+  const chapter = '# A\n<!-- tatarbook:id l1 -->\n';
+  await writeFile(join(dir, 'a.md'), chapter + '<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\n<!-- tatarbook:style-arabic -->\n');
+  await assert.rejects(() => bookFromVault(dir), /пустой блок/);
+  await writeFile(join(dir, 'a.md'), chapter + '<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\nПример\n');
+  await assert.rejects(() => bookFromVault(dir), /заполните источник/);
+});
+
+test('test sets must not silently disappear into subdirectories', async t => {
+  const { mkdir } = await import('node:fs/promises');
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-test-nested-'));
+  t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
+  await mkdir(join(dir, 'nested'));
+  await writeFile(join(dir,'nested','t1.md'), '# Test\n<!-- test t1 -->\n');
+  await assert.rejects(() => testsFromVault(dir), /source\/tests/);
 });

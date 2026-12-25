@@ -16,6 +16,7 @@
 
 <!-- tatarbook:entry b0221 -->
 <!-- tatarbook:reveal translation -->
+<!-- tatarbook:reveal-for b0220 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

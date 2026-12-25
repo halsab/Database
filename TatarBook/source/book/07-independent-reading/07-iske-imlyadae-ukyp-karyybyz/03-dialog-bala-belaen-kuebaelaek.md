@@ -50,6 +50,7 @@
 
 <!-- tatarbook:entry b0205 -->
 <!-- tatarbook:reveal translation -->
+<!-- tatarbook:reveal-for b0204 -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

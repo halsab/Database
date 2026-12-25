@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { inspectPublication } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = resolve(root, 'source');
 const { changes, output } = await inspectPublication(root);
 
 const [mode, dir, ...extra] = process.argv.slice(2);

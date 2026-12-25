@@ -1,6 +1,7 @@
 # Соңгы тамга турындагы җавап
 <!-- tatarbook:id l019 -->
 <!-- tatarbook:role answer -->
+<!-- tatarbook:reveal-for b0071 -->
 
 <!-- tatarbook:entry b0065 -->
 <!-- tatarbook:text -->

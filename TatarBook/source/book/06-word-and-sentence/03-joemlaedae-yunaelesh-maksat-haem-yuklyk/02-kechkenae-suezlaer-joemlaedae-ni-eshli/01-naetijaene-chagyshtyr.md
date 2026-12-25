@@ -1,6 +1,7 @@
 # Нәтиҗәне чагыштыр
 <!-- tatarbook:id l048 -->
 <!-- tatarbook:role answer -->
+<!-- tatarbook:reveal-for b0142 -->
 
 <!-- tatarbook:entry b0138 -->
 <!-- tatarbook:text -->

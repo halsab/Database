@@ -1,6 +1,7 @@
 # Сүзлектәге нәтиҗә
 <!-- tatarbook:id l070 -->
 <!-- tatarbook:role answer -->
+<!-- tatarbook:reveal-for l069 -->
 
 <!-- tatarbook:entry b0189 -->
 <!-- tatarbook:text -->
