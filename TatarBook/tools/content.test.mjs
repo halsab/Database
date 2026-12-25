@@ -161,3 +161,18 @@ test('test sets must not silently disappear into subdirectories', async t => {
   await writeFile(join(dir,'nested','t1.md'), '# Test\n<!-- test t1 -->\n');
   await assert.rejects(() => testsFromVault(dir), /source\/tests/);
 });
+
+test('reject malformed or indented option markers rather than silently publishing them as prose', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-quiz-markers-'));
+  t.after(() => import('node:fs/promises').then(({rm}) => rm(dir, {recursive:true, force:true})));
+  const prefix = '# Test\n<!-- test t1 -->\n\n## q1\n\nQuestion\n\n';
+  for (const body of [
+    '- [X] <!-- a0 --> Invalid\n\n- [ ] <!-- a1 --> No\n- [x] <!-- a2 --> Yes\n',
+    '- [ ] <!-- a1 --> No\n  - [x] <!-- a3 --> Another right\n- [x] <!-- a2 --> Yes\n',
+  ]) {
+    await writeFile(join(dir,'t1.md'), prefix + body);
+    await assert.rejects(testsFromVault(dir), /неверный вопрос|неверный ответ/);
+  }
+  await writeFile(join(dir,'t1.md'), prefix + '- [ ] <!-- a1 --> First line\n  continuation\n- [x] <!-- a2 --> Yes\n');
+  assert.equal((await testsFromVault(dir))[0].questions[0].options[0].text, 'First line\ncontinuation');
+});

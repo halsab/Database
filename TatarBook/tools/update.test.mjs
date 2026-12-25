@@ -107,8 +107,8 @@ test('one visible sibling owner per reveal, with explicit binding and visible pa
   const secondOwner = b('b3', { text: { texts: ['Another question'] } });
   const data = {
     book: { content: [{ id: 'l1', kind: 'chapter', title: 'Lesson', contents: [owner, secondOwner, helper] }], links: [] },
-    test: { content: [{ id: 't1', questions: [{ id: 'q1', options: [{ id: 'a1', isCorrect: true }, { id: 'a2', isCorrect: false }] }] }] },
-    dictionary: { content: [{ id: 'w1' }] },
+    test: { content: [{ id: 't1', name: 'Test', questions: [{ id: 'q1', text: 'Question', options: [{ id: 'a1', text: 'Right', isCorrect: true }, { id: 'a2', text: 'Wrong', isCorrect: false }] }] }] },
+    dictionary: { content: [{ id: 'w1', tatar: 'сүз', oldTatar: 'سوز' }] },
   };
   validate(data);
   const invalid = mutate => {
@@ -122,6 +122,7 @@ test('one visible sibling owner per reveal, with explicit binding and visible pa
   invalid(nodes => { nodes.push(b('b4', { ...helper, id: 'b4' })); });
   invalid(nodes => { nodes[2].text = { style: 'arabic' }; });
   invalid(nodes => { nodes[2].text = { texts: [' \u200f '] }; });
+  invalid(nodes => { nodes[2].text = { texts: ['Answer', '\u200f'] }; });
   invalid(nodes => { nodes[0].revealFor = 'b3'; });
   const chapter = { id: 'l2', kind: 'chapter', role: 'answer', revealFor: 'b1', title: 'Answer', contents: [b('b4', { text: { texts: ['Answer'] } })] };
   const copy = structuredClone(data);
@@ -129,4 +130,53 @@ test('one visible sibling owner per reveal, with explicit binding and visible pa
   validate(copy);
   copy.book.content[0].contents.push(helper);
   assert.throws(() => validate(copy));
+});
+
+test('reject invisible/duplicate quiz choices and invisible dictionary spellings', async () => {
+  const data = Object.fromEntries(await Promise.all(['book','test','dictionary'].map(async k => [k, JSON.parse(await readFile(join(root,k+'.json')))])));
+  const bad = (mutate, error) => {
+    const copy = structuredClone(data);
+    mutate(copy, copy.test.content[0].questions[0]);
+    assert.throws(() => validate(copy), error);
+  };
+  bad((_, q) => q.text = '\u200f', /пустой вопрос/);
+  bad((_, q) => q.options[0].text = '\u0000', /пустой вариант/);
+  bad((_, q) => q.options[0].text = q.options[1].text + '\u200f', /совпадающие/);
+  bad(d => d.dictionary.content[0].oldTatar = ' \t', /пустое написание/);
+  bad(d => {
+    const find = nodes => {
+      for (const n of nodes) {
+        if (n.role === 'answer') return n;
+        const child = find(n.contents ?? []);
+        if (child) return child;
+      }
+    };
+    find(d.book.content).contents.push({
+      id: 'fixture-chapter', kind: 'chapter', title: 'Nested',
+      contents: [{id:'fixture-block',kind:'block',text:{texts:['Nested answer']}}]
+    });
+  }, /вложенная глава/);
+});
+
+test('schema-invalid staged output rejected before replacing any published file', async t => {
+  const f = await copyFixture(t);
+  const links = join(f.dir, 'source/links.json');
+  const data = JSON.parse(await readFile(links));
+  data[0].unexpected = true;
+  await writeFile(links, JSON.stringify(data));
+  const before = await Promise.all(['manifest','book','test','dictionary'].map(f.raw));
+  assert.throws(() => f.invoke('prepare'), /ValidationError/);
+  assert.deepEqual(await Promise.all(['manifest','book','test','dictionary'].map(f.raw)), before);
+});
+
+test('a stale source plan is rejected without replacing the active files', async t => {
+  const f = await copyFixture(t);
+  const file = join(f.dir, 'source/book/01-history.md');
+  const text = await readFile(file, 'utf8');
+  await writeFile(file, text.replace('## Кереш сүз', '## AA'));
+  const plan = await inspectPublication(f.dir);
+  await writeFile(file, text.replace('## Кереш сүз', '## BB'));
+  const before = await f.raw('book');
+  await assert.rejects(preparePublication(f.dir, plan), /Исходники изменились/);
+  assert.equal(await f.raw('book'), before);
 });

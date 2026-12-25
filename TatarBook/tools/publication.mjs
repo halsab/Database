@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, rename, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { bookFromVault, dictionaryFromTsv, testsFromVault } from './content.mjs';
+import { readFile, readdir, rename, mkdir, rm, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { bookFromVault, dictionaryFromTsv, testsFromVault, visibleString, visibleChoice } from './content.mjs';
 
 const names = ['book', 'test', 'dictionary'];
 const encode = value => JSON.stringify(value) + '\n';
@@ -23,13 +24,28 @@ export function nextVersion(value) {
 }
 
 const isReveal = node => node.role === 'answer' || node.reveal !== undefined;
-const visibleString = value => typeof value === 'string' &&
-  value.replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}]/gu, '').length > 0;
 function visibleBlock(node) {
-  return [node.text, node.list].some(field =>
-    field && [field.title, field.footer, ...(field.texts ?? [])].some(visibleString)) ||
-    (node.rule ?? []).some(visibleString) ||
-    [node.hTable, node.vTable].some(table => table?.some(row => [row.head, ...(row.rows ?? [])].some(visibleString)));
+  const values = [];
+  for (const field of [node.text, node.list]) {
+    if (!field) continue;
+    const strings = [field.title, field.footer, ...(field.texts ?? [])].filter(value => value !== undefined);
+    if (!strings.length || !strings.every(visibleString)) return false;
+    values.push(...strings);
+  }
+  if (node.rule !== undefined) {
+    if (!node.rule.length || !node.rule.every(visibleString)) return false;
+    values.push(...node.rule);
+  }
+  for (const table of [node.hTable, node.vTable]) {
+    if (table === undefined) continue;
+    if (!table.length) return false;
+    for (const row of table) {
+      const strings = [row.head, ...(row.rows ?? [])];
+      if (!strings.every(visibleString)) return false;
+      values.push(...strings);
+    }
+  }
+  return values.length > 0;
 }
 
 export function validate({ book, test, dictionary }) {
@@ -61,6 +77,7 @@ export function validate({ book, test, dictionary }) {
         assert(node.revealFor === undefined, node.id + ': revealFor без подсказки');
       }
       if (node.kind === 'chapter') {
+        assert(!withinReveal, node.id + ': вложенная глава внутри разбора не отображается');
         assert(visibleString(node.title), node.id + ': пустой заголовок главы');
         visit(node.contents, withinReveal || reveal);
       } else {
@@ -70,14 +87,25 @@ export function validate({ book, test, dictionary }) {
   }
   visit(book.content);
   assert(test.content.length && dictionary.content.length);
-  for (const word of dictionary.content) add(word, 'word');
+  for (const word of dictionary.content) {
+    add(word, 'word');
+    assert(visibleString(word.tatar) && visibleString(word.oldTatar), word.id + ': пустое написание');
+  }
   for (const quiz of test.content) {
     add(quiz, 'test');
-    assert(quiz.questions.length);
+    assert(visibleString(quiz.name) && quiz.questions.length, quiz.id + ': пустой тест');
     for (const q of quiz.questions) {
       add(q, 'question');
+      assert(visibleString(q.text), q.id + ': пустой вопрос');
       const options = new Map();
-      for (const option of q.options) add(option, 'option', options);
+      const choices = new Set();
+      for (const option of q.options) {
+        add(option, 'option', options);
+        assert(visibleString(option.text), q.id + ': пустой вариант');
+        const choice = visibleChoice(option.text);
+        assert(!choices.has(choice), q.id + ': совпадающие варианты');
+        choices.add(choice);
+      }
       assert(options.size >= 2 && q.options.filter(o => o.isCorrect).length === 1, q.id + ': нужен один правильный ответ');
     }
   }
@@ -94,7 +122,28 @@ export function validate({ book, test, dictionary }) {
   }
 }
 
+// Capture all parser inputs, including the directory inventory (renames/additions).
+async function fingerprint(root) {
+  const source = join(root, 'source');
+  const files = ['dictionary.tsv', 'links.json'];
+  for (const section of ['book', 'tests']) {
+    const dir = join(source, section);
+    for (const item of await readdir(dir, { recursive: true, withFileTypes: true })) {
+      if (item.name.endsWith('.md')) files.push(relative(source, join(item.parentPath, item.name)));
+    }
+  }
+  const entries = await Promise.all(files.sort().map(async path => [path, digest(await readFile(join(source, path)))]));
+  return digest(JSON.stringify(entries));
+}
+
+function validateSchema(root, output) {
+  const python = process.env.TATARBOOK_SCHEMA_PYTHON || 'python3';
+  const data = Object.fromEntries(Object.entries(output).map(([name, value]) => [name, JSON.parse(value)]));
+  execFileSync(python, [join(root, 'tools/schema.py'), '--stdin'], { input: JSON.stringify(data), stdio: ['pipe', 'pipe', 'inherit'] });
+}
+
 export async function inspectPublication(root) {
+  const snapshot = await fingerprint(root);
   const source = join(root, 'source');
   const tsv = await readFile(join(source, 'dictionary.tsv'), 'utf8');
   const draft = {
@@ -103,6 +152,10 @@ export async function inspectPublication(root) {
     dictionary: { content: dictionaryFromTsv(tsv) },
   };
   validate(draft);
+  assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время чтения');
+  const warnings = draft.dictionary.content.filter(item => item.tatar.split(/\p{White_Space}+/u).some(token =>
+    /\p{Script=Cyrillic}/u.test(token) && /\p{Script=Arabic}/u.test(token)))
+    .map(item => item.id + ': смешение кириллицы и арабской графики в tatar; проверьте источник');
   const old = await read(root, 'manifest');
   const previous = JSON.parse(old);
   assert(previous.schemaVersion === 1 && Array.isArray(previous.files) && previous.files.length === names.length,
@@ -129,26 +182,32 @@ export async function inspectPublication(root) {
   const version = changes.length ? nextVersion(previous.version) : previous.version;
   output.manifest = JSON.stringify({ schemaVersion: 1, version, files }, null, 2) + '\n';
   if (!changes.length) assert.equal(output.manifest, old, 'Неверный манифест');
-  return { changes, originals, output, version };
+  validateSchema(root, output);
+  return { changes, originals, output, version, snapshot, warnings };
 }
 
-export function preview({ changes, version }) {
-  return 'Версия ' + version + ' · ' + (changes.join(', ') || 'без изменений');
+export function preview({ changes, version, warnings = [] }) {
+  return ['Версия ' + version + ' · ' + (changes.join(', ') || 'без изменений'), ...warnings].join('\n');
 }
 
-export async function preparePublication(root, { changes, originals, output }) {
+export async function preparePublication(root, { changes, originals, output, snapshot }) {
+  assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
   if (!changes.length) return [];
-  const stage = await mkdtemp(join(root, '.publication-'));
+  validateSchema(root, output);
+  const stage = join(root, '.publication-lock');
+  await mkdir(stage, { mode: 0o700 });
   const keys = [...changes, 'manifest'];
   try {
     for (const k of keys) await writeFile(join(stage, k), output[k]);
     for (const [k, text] of Object.entries(originals)) assert.equal(await read(root, k), text, 'Изменён ' + k);
+    assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
     const written = [];
     try {
       for (const k of keys) {
         await rename(join(stage, k), join(root, k + '.json'));
         written.push(k);
       }
+      assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время записи');
     } catch (error) {
       for (const k of written) await writeFile(join(root, k + '.json'), originals[k]);
       throw error;

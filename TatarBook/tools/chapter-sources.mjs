@@ -11,9 +11,9 @@ export function requireChapterSource(path, before, after) {
   // Existing transcriptions without a source marker are not retroactively
   // assigned invented sources. Moving a file or adding an anchor is metadata,
   // not a change to the authored lesson.
-  if (before !== null && comparable(before) === comparable(after)) return;
-  const header = after.replace(/\r\n/g, '\n').split(/^<!-- tatarbook:entry\b/m)[0];
-  const source = /^<!-- source: (.+) -->$/m.exec(header)?.[1]?.trim();
+  const sourceIn = text => /^<!-- source: (.+) -->$/m.exec(text.replace(/\r\n/g, '\n').split(/^<!-- tatarbook:entry\b/m)[0])?.[1]?.trim();
+  const source = sourceIn(after);
+  if (before !== null && comparable(before) === comparable(after) && !sourceIn(before)) return;
   assert(source && !/^укажите издание и страницу или ссылку$/i.test(source),
     path + ': для новой или изменённой главы укажите проверенный источник');
 }

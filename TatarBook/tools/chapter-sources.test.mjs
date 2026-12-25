@@ -21,3 +21,10 @@ test('new and edited chapter text requires a non-placeholder source in the chapt
   requireChapterSource('chapter.md', null, sourced(original));
   requireChapterSource('chapter.md', original, sourced(changed));
 });
+
+test('do not silently remove or replace existing provenance with a placeholder', () => {
+  const before = sourced(original);
+  assert.throws(() => requireChapterSource('chapter.md', before, original), /проверенный источник/);
+  assert.throws(() => requireChapterSource('chapter.md', before, before.replace('Fixture source, p. 1', 'укажите издание и страницу или ссылку')), /проверенный источник/);
+  requireChapterSource('chapter.md', before, before);
+});
