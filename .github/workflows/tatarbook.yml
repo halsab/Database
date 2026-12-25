@@ -14,9 +14,17 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check chapter provenance
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node TatarBook/tools/chapter-sources.mjs "$BASE_SHA"
+          fi
       - run: node TatarBook/tools/generate.mjs --check
       - run: node --test TatarBook/tools/*.test.mjs
       - run: |

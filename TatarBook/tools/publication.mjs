@@ -9,6 +9,29 @@ const encode = value => JSON.stringify(value) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
 const read = (root, name) => readFile(join(root, name + '.json'), 'utf8');
 
+const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
+export function validateVersion(value) {
+  assert(typeof value === 'string' && versionPattern.exec(value)?.[0] === value &&
+    value.split('.').every(part => Number.isSafeInteger(Number(part))), 'Некорректная версия: ' + value);
+  return value;
+}
+export function nextVersion(value) {
+  const parts = validateVersion(value).split('.').map(Number);
+  assert(parts[2] < Number.MAX_SAFE_INTEGER, 'Переполнение версии: ' + value);
+  parts[2]++;
+  return parts.join('.');
+}
+
+const isReveal = node => node.role === 'answer' || node.reveal !== undefined;
+const visibleString = value => typeof value === 'string' &&
+  value.replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}]/gu, '').length > 0;
+function visibleBlock(node) {
+  return [node.text, node.list].some(field =>
+    field && [field.title, field.footer, ...(field.texts ?? [])].some(visibleString)) ||
+    (node.rule ?? []).some(visibleString) ||
+    [node.hTable, node.vTable].some(table => table?.some(row => [row.head, ...(row.rows ?? [])].some(visibleString)));
+}
+
 export function validate({ book, test, dictionary }) {
   const ids = new Map();
   function add(item, kind, scope = ids) {
@@ -16,12 +39,33 @@ export function validate({ book, test, dictionary }) {
     assert(!scope.has(item.id), 'Повтор ID: ' + item.id);
     scope.set(item.id, { kind, item });
   }
-  function visit(nodes) {
-    assert(nodes.length);
+  function visit(nodes, withinReveal = false) {
+    assert(Array.isArray(nodes) && nodes.length);
+    const siblings = new Map(nodes.map(node => [node.id, node]));
+    const owners = new Set();
     for (const node of nodes) {
       add(node, node.kind);
-      if (node.kind === 'chapter') visit(node.contents);
-      else assert(node.kind === 'block' && ['list','text','rule','hTable','vTable'].some(k => node[k]));
+      const reveal = isReveal(node);
+      if (reveal) {
+        assert(!withinReveal, node.id + ': вложенная подсказка');
+        assert(node.kind === 'chapter' ? node.role === 'answer' :
+          node.kind === 'block' && ['answer', 'translation', 'hint'].includes(node.reveal),
+          node.id + ': неверный тип подсказки');
+        const owner = siblings.get(node.revealFor);
+        assert(owner && owner.id !== node.id && !isReveal(owner) &&
+          (owner.kind === 'block' || (node.kind === 'chapter' && owner.kind === 'chapter')),
+          node.id + ': revealFor должен указывать на обычный соседний блок или главу');
+        assert(!owners.has(owner.id), owner.id + ': допускается только одна подсказка');
+        owners.add(owner.id);
+      } else {
+        assert(node.revealFor === undefined, node.id + ': revealFor без подсказки');
+      }
+      if (node.kind === 'chapter') {
+        assert(visibleString(node.title), node.id + ': пустой заголовок главы');
+        visit(node.contents, withinReveal || reveal);
+      } else {
+        assert(node.kind === 'block' && visibleBlock(node), node.id + ': нет видимого текста блока');
+      }
     }
   }
   visit(book.content);
@@ -53,7 +97,6 @@ export function validate({ book, test, dictionary }) {
 export async function inspectPublication(root) {
   const source = join(root, 'source');
   const tsv = await readFile(join(source, 'dictionary.tsv'), 'utf8');
-  assert.equal(tsv.split(/\r?\n/, 1)[0], 'id\ttatar\toldTatar\tru\texplanationTt\treadingTt');
   const draft = {
     book: { content: await bookFromVault(join(source, 'book')), links: JSON.parse(await readFile(join(source, 'links.json'), 'utf8')) },
     test: { content: await testsFromVault(join(source, 'tests')) },
@@ -62,7 +105,9 @@ export async function inspectPublication(root) {
   validate(draft);
   const old = await read(root, 'manifest');
   const previous = JSON.parse(old);
-  assert(previous.schemaVersion === 1 && Number.isSafeInteger(previous.revision) && previous.revision >= 0);
+  assert(previous.schemaVersion === 1 && Array.isArray(previous.files) && previous.files.length === names.length,
+    'Некорректный манифест');
+  validateVersion(previous.version);
   const files = [];
   const changes = [];
   const originals = { manifest: old };
@@ -70,26 +115,25 @@ export async function inspectPublication(root) {
   for (const name of names) {
     const path = name + '.json';
     const entry = previous.files.find(f => f.name === name);
-    if (previous.revision) {
-      assert(entry && Number.isSafeInteger(entry.revision) && entry.revision > 0 && entry.revision <= previous.revision);
-      originals[name] = await read(root, name);
-      assert.equal(digest(originals[name]), entry.sha256, 'Повреждён пакет ' + path);
-    }
-    const revision = entry?.revision ?? 0;
-    const changed = !entry || encode({ revision, ...draft[name] }) !== originals[name];
+    assert(entry && entry.path === path && /^[0-9a-f]{64}$/.test(entry.sha256), 'Некорректная запись: ' + path);
+    const version = validateVersion(entry.version);
+    originals[name] = await read(root, name);
+    assert.equal(digest(originals[name]), entry.sha256, 'Повреждён пакет ' + path);
+    assert.equal(JSON.parse(originals[name]).version, version, 'Несовпадение версии ' + path);
+    const changed = encode({ version, ...draft[name] }) !== originals[name];
     if (changed) changes.push(name);
-    const data = { revision: revision + Number(changed), ...draft[name] };
+    const data = { version: changed ? nextVersion(version) : version, ...draft[name] };
     output[name] = encode(data);
-    files.push({ name, path, revision: data.revision, sha256: digest(output[name]) });
+    files.push({ name, path, version: data.version, sha256: digest(output[name]) });
   }
-  const revision = previous.revision + Number(changes.length > 0);
-  output.manifest = JSON.stringify({ schemaVersion: 1, revision, files }, null, 2) + '\n';
+  const version = changes.length ? nextVersion(previous.version) : previous.version;
+  output.manifest = JSON.stringify({ schemaVersion: 1, version, files }, null, 2) + '\n';
   if (!changes.length) assert.equal(output.manifest, old, 'Неверный манифест');
-  return { changes, originals, output, revision };
+  return { changes, originals, output, version };
 }
 
-export function preview({ changes, revision }) {
-  return 'Ревизия ' + revision + ' · ' + (changes.join(', ') || 'без изменений');
+export function preview({ changes, version }) {
+  return 'Версия ' + version + ' · ' + (changes.join(', ') || 'без изменений');
 }
 
 export async function preparePublication(root, { changes, originals, output }) {

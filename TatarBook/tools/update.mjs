@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeTsvCell, dictionaryFromTsv } from './content.mjs';
+import { encodeTsvCell, dictionaryFromTsv, dictionaryHeader } from './content.mjs';
 import { inspectPublication, preparePublication, preview } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,7 +49,9 @@ if (command === 'new-chapter' && args.length === 2) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {
     const cells = ['w-' + randomUUID(), encodeTsvCell(tatar), encodeTsvCell(oldTatar), 'null'];
-    await appendFile(path, (old.endsWith('\n') ? '' : '\n') + cells.join('\t') + '\n');
+    const row = cells.join('\t');
+    dictionaryFromTsv(dictionaryHeader + '\n' + row + '\n');
+    await appendFile(path, (old.endsWith('\n') ? '' : '\n') + row + '\n');
     console.log('Пара добавлена в TatarBook/source/dictionary.tsv. Укажите источник в PR.');
   }
 } else if ((command === 'preview' || command === 'prepare') && !args.length) {

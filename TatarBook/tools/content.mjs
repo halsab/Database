@@ -67,38 +67,31 @@ function readRussianGlosses(cell, hint) {
   return glosses;
 }
 
+export const dictionaryHeader = 'id\ttatar\toldTatar\tru\texplanationTt\treadingTt';
+
 export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
-  const first = lines.shift();
-  const identified = first.startsWith('id\t');
-  const header = identified ? first.slice(3) : first;
-  const withReading = header === 'tatar\toldTatar\tru\texplanationTt\treadingTt';
-  const explanationField =
-    header === 'tatar\toldTatar\tru\texplanationRu' ? 'explanationRu' :
-      header === 'tatar\toldTatar\tru\texplanationTt' || withReading ? 'explanationTt' : null;
-  const withRu = header === 'tatar\toldTatar\tru' || explanationField !== null;
-  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt (прежний explanationRu) и readingTt после explanationTt');
+  requireContent(lines.shift() === dictionaryHeader, 'Словарь: ожидается ' + dictionaryHeader);
   requireContent(lines.length > 0, 'Словарь не может быть пустым');
+  const ids = new Set();
   return lines.map((row, i) => {
-    const fields = row.split('\t');
-    const id = identified ? fields.shift() : undefined;
+    const [id, tatar, oldTatar, ru, explanation, reading, ...extra] = row.split('\t');
     const hint = 'dictionary.tsv:' + (i + 2);
-    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4) ||
-      (withReading && fields.length === 5), hint + ': неверное число ячеек');
-    const entry = { ...(identified ? { id } : {}), tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
-    if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
-    const explanation = fields[3];
-    if (explanationField && explanation !== undefined && explanation !== '') {
+    requireContent(/^[a-z0-9][a-z0-9-]*$/.test(id) && !ids.has(id), hint + ': неверный или повторный ID');
+    ids.add(id);
+    requireContent(ru !== undefined && !extra.length, hint + ': неверное число ячеек');
+    const entry = { id, tatar: decodeCell(tatar, hint), oldTatar: decodeCell(oldTatar, hint) };
+    if (ru !== '' && ru !== 'null') entry.ru = readRussianGlosses(ru, hint);
+    if (explanation !== undefined && explanation !== '') {
       requireContent(
-        (explanationField === 'explanationTt' || entry.ru) && explanation === explanation.trim() && explanation.length <= 420 &&
+        explanation === explanation.trim() && explanation.length <= 420 &&
           /\p{Script=Cyrillic}/u.test(explanation) && !/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(explanation),
-        hint + ': ' + explanationField + ' — краткий текст в одну строку без управляющих символов; старый explanationRu требует ru',
+        hint + ': explanationTt — краткий текст в одну строку без управляющих символов',
       );
-      entry[explanationField] = explanation;
+      entry.explanationTt = explanation;
     }
-    const reading = fields[4];
-    if (withReading && reading !== undefined && reading !== '') {
+    if (reading !== undefined && reading !== '') {
       requireContent(
         reading === reading.trim() && reading.length <= 180 &&
           /\p{Script=Cyrillic}/u.test(reading) &&
@@ -153,7 +146,7 @@ function textBlock(lines, kind, hint) {
     } else result.texts = paragraphs(lines, hint);
   }
   if (arabic) result.style = 'arabic';
-  requireContent(Object.keys(result).length > 0, hint + ': пустой блок');
+  requireContent([result.title, result.footer, ...(result.texts ?? [])].some(value => value?.trim()), hint + ': пустой блок');
   return result;
 }
 
@@ -182,6 +175,7 @@ export async function bookFromVault(folder) {
   async function chapter(file, expectedTitle) {
     const hint = relative(base, file);
     const lines = await safeRead(file);
+    requireContent(!lines.includes('<!-- tatarbook:draft -->'), hint + ': незавершённый черновик');
     const heading = lines.shift();
     requireContent(heading === '# ' + expectedTitle, hint + ': заголовок должен совпадать с оглавлением');
     const id = /^<!-- tatarbook:id ([a-z0-9-]+) -->$/.exec(lines[0])?.[1];
@@ -189,11 +183,16 @@ export async function bookFromVault(folder) {
     lines.shift();
     const role = /^<!-- tatarbook:role (section|lesson|practice|answer|reading|reference) -->$/.exec(lines[0])?.[1];
     if (role) lines.shift();
+    const revealFor = /^<!-- tatarbook:reveal-for ([a-z0-9][a-z0-9-]*) -->$/.exec(lines[0])?.[1];
+    if (revealFor) lines.shift();
+    requireContent((role === 'answer') === Boolean(revealFor), hint + ': reveal-for обязателен только для главы answer');
     const entries = [];
     let parts, part, currentEntry;
     for (const line of lines) {
-      if (line === '<!-- tatarbook:draft -->') throw new Error(hint + ': незавершённый черновик');
-      if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
+      if (/^<!-- source: .+ -->$/.test(line) && !parts) {
+        requireContent(line !== '<!-- source: укажите издание и страницу или ссылку -->', hint + ': заполните источник');
+        continue;
+      }
       const entry = /^<!-- tatarbook:entry(?: ([a-z0-9-]+))? -->$/.exec(line);
       if (entry) {
         parts = new Map();
@@ -209,6 +208,13 @@ export async function bookFromVault(folder) {
         currentEntry.reveal = reveal;
         continue;
       }
+      const anchor = /^<!-- tatarbook:reveal-for ([a-z0-9][a-z0-9-]*) -->$/.exec(line)?.[1];
+      if (anchor) {
+        requireContent(currentEntry?.reveal && !currentEntry.revealFor && !parts.size,
+          hint + ': reveal-for следует один раз после reveal и перед содержимым');
+        currentEntry.revealFor = anchor;
+        continue;
+      }
       requireContent(!line.startsWith('<!-- tatarbook:reveal'), hint + ': неизвестный вид reveal');
       const kind = kinds.find((k) => marker(k) === line);
       if (kind) {
@@ -222,7 +228,7 @@ export async function bookFromVault(folder) {
     }
     requireContent(entries.length > 0, hint + ': глава без записей');
     const contents = [];
-    for (const { fields, blockID, reveal } of entries) {
+    for (const { fields, blockID, reveal, revealFor } of entries) {
       requireContent(fields.size > 0, hint + ': пустая запись');
       if (fields.has('child')) {
         const child = body(fields.get('child'));
@@ -232,12 +238,13 @@ export async function bookFromVault(folder) {
         continue;
       }
       requireContent(blockID, hint + ': отсутствует ID блока');
-      const result = { id: blockID, kind: 'block', ...(reveal ? { reveal } : {}) };
+      requireContent(Boolean(reveal) === Boolean(revealFor), hint + ': reveal требует явный reveal-for');
+      const result = { id: blockID, kind: 'block', ...(reveal ? { reveal, revealFor } : {}) };
       for (const [kind, field] of fields) {
         const lines = body(field);
         if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
         else if (kind === 'rule') {
-          requireContent(lines.length > 0, hint + ': пустое правило');
+          requireContent(lines.some(line => line.trim()), hint + ': пустое правило');
           result[kind] = paragraphs(lines, hint);
         } else result[kind] = tableBlock(lines, hint);
       }
@@ -246,7 +253,7 @@ export async function bookFromVault(folder) {
     if (role && ['lesson', 'practice', 'reading'].includes(role)) {
       requireContent(contents.some(item => item.kind === 'block' && !item.reveal), hint + ': у урока нет материала');
     }
-    return { id, kind: 'chapter', ...(role ? { role } : {}), title: expectedTitle, contents };
+    return { id, kind: 'chapter', ...(role ? { role } : {}), ...(revealFor ? { revealFor } : {}), title: expectedTitle, contents };
   }
 
   const root = resolve(base, 'index.md');
@@ -266,8 +273,12 @@ export async function bookFromVault(folder) {
 }
 
 export async function testsFromVault(folder) {
-  const files = (await readdir(folder)).filter(f => f.endsWith('.md')).sort();
-  return Promise.all(files.map(async file => {
+  const files = (await readdir(folder, { recursive: true, withFileTypes: true }))
+    .filter(file => file.name.endsWith('.md'));
+  requireContent(files.every(file => file.isFile() && resolve(file.parentPath) === resolve(folder)),
+    'Тесты: все Markdown-наборы должны находиться непосредственно в source/tests/');
+  const names = files.map(file => file.name).sort();
+  return Promise.all(names.map(async file => {
     const path = resolve(folder, file);
     requireContent(await realpath(path) === path, file + ': ссылка');
     const [header, ...sections] = (await readFile(path, 'utf8')).replaceAll('\r\n', '\n').trimEnd().split('\n\n## ');

@@ -1,6 +1,7 @@
 # Укыганны чагыштыр
 <!-- tatarbook:id l067 -->
 <!-- tatarbook:role answer -->
+<!-- tatarbook:reveal-for l066 -->
 
 <!-- tatarbook:entry b0184 -->
 <!-- tatarbook:vTable -->
