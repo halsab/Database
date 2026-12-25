@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install jsonschema==4.23.0
+          echo "TATARBOOK_SCHEMA_PYTHON=$RUNNER_TEMP/schema/bin/python" >> "$GITHUB_ENV"
       - name: Check chapter provenance
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -27,7 +32,4 @@ jobs:
           fi
       - run: node TatarBook/tools/generate.mjs --check
       - run: node --test TatarBook/tools/*.test.mjs
-      - run: |
-          python3 -m venv "$RUNNER_TEMP/schema"
-          "$RUNNER_TEMP/schema/bin/pip" install jsonschema==4.23.0
-          "$RUNNER_TEMP/schema/bin/python" TatarBook/tools/schema.py
+      - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py

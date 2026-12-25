@@ -6,6 +6,13 @@ const marker = (name) => '<!-- tatarbook:' + name + ' -->';
 const kinds = ['text', 'list', 'hTable', 'vTable', 'rule', 'child'];
 const basename = /^(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.md$/;
 
+export const visibleString = value => typeof value === 'string' &&
+  value.replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, '').length > 0;
+
+export const visibleChoice = value => value.normalize('NFC')
+  .replace(/[\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, c => /\p{White_Space}/u.test(c) ? ' ' : '')
+  .replace(/\p{White_Space}+/gu, ' ').trim();
+
 function requireContent(condition, hint) {
   if (!condition) throw new Error(hint);
 }
@@ -82,6 +89,7 @@ export function dictionaryFromTsv(input) {
     ids.add(id);
     requireContent(ru !== undefined && !extra.length, hint + ': неверное число ячеек');
     const entry = { id, tatar: decodeCell(tatar, hint), oldTatar: decodeCell(oldTatar, hint) };
+    requireContent(visibleString(entry.tatar) && visibleString(entry.oldTatar), hint + ': пустое написание');
     if (ru !== '' && ru !== 'null') entry.ru = readRussianGlosses(ru, hint);
     if (explanation !== undefined && explanation !== '') {
       requireContent(
@@ -131,12 +139,16 @@ function paragraphs(lines, hint) {
 
 function textBlock(lines, kind, hint) {
   const result = {};
-  if (lines[0]?.startsWith('## ')) result.title = lines.shift().slice(3);
+  if (lines[0]?.startsWith('## ')) {
+    result.title = lines.shift().slice(3);
+    requireContent(visibleString(result.title), hint + ': пустой заголовок блока');
+  }
   lines = body(lines);
   const arabic = kind === 'text' && lines[0] === marker('style-arabic');
   if (arabic) lines = body(lines.slice(1));
   if (kind === 'text' && lines.at(-1)?.startsWith('> ')) {
     result.footer = lines.pop().slice(2);
+    requireContent(visibleString(result.footer), hint + ': пустая подпись блока');
     lines = body(lines);
   }
   if (lines.length > 0) {
@@ -286,10 +298,10 @@ export async function testsFromVault(folder) {
     requireContent(title && sections.length, file + ': заголовок теста или вопросы');
     const questions = sections.map(section => {
       const match = /^([a-z0-9-]+)\n\n([\s\S]+?)\n\n(- \[[ x]\] [\s\S]+)$/.exec(section);
-      requireContent(match && !/^## |^- \[[ x]\]/m.test(match[2]), file + ': неверный вопрос');
+      requireContent(match && !/^\s*(?:## |[-*+]\s+\[[^\]\n]*\])/m.test(match[2]), file + ': неверный вопрос');
       const options = match[3].split(/\n(?=- )/).map(line => {
         const option = /^- \[([ x])\] <!-- ([a-z0-9-]+) --> (.+(?:\n  .*)*)$/.exec(line);
-        requireContent(option, file + ': неверный ответ в ' + match[1]);
+        requireContent(option && !/^\s+[-*+]\s+\[[^\]\n]*\]/m.test(option[3]), file + ': неверный ответ в ' + match[1]);
         return { id: option[2], text: option[3].replaceAll('\n  ', '\n'), isCorrect: option[1] === 'x' };
       });
       return { id: match[1], text: match[2], options };

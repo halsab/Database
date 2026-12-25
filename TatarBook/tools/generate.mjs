@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { inspectPublication } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { changes, output } = await inspectPublication(root);
+const { changes, output, warnings } = await inspectPublication(root);
+for (const warning of warnings) console.warn(warning);
 
 const [mode, dir, ...extra] = process.argv.slice(2);
 if (mode === '--check' && !dir && !extra.length) {
