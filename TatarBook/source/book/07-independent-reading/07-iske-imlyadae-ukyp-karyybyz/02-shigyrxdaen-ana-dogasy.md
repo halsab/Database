@@ -17,6 +17,7 @@
 ⁧خلق يوقلى؛ قاتى، تهملى و راحت اويقوغه طالغان.⁩
 
 <!-- tatarbook:entry b0203 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

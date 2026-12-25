@@ -26,6 +26,7 @@
 ⁧طرشوب، طرشوب پشرمكده آلار بوطقه.⁩
 
 <!-- tatarbook:entry b0237 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

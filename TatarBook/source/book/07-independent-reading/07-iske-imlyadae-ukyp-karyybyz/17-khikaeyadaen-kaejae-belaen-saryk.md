@@ -31,6 +31,7 @@
 ⁧كيتدى بولار قرغه طابا سفر چقوب.⁩
 
 <!-- tatarbook:entry b0233 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

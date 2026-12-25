@@ -190,17 +190,26 @@ export async function bookFromVault(folder) {
     const role = /^<!-- tatarbook:role (section|lesson|practice|answer|reading|reference) -->$/.exec(lines[0])?.[1];
     if (role) lines.shift();
     const entries = [];
-    let parts, part;
+    let parts, part, currentEntry;
     for (const line of lines) {
       if (line === '<!-- tatarbook:draft -->') throw new Error(hint + ': незавершённый черновик');
       if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
       const entry = /^<!-- tatarbook:entry(?: ([a-z0-9-]+))? -->$/.exec(line);
       if (entry) {
         parts = new Map();
-        entries.push({ fields: parts, blockID: entry[1] });
+        currentEntry = { fields: parts, blockID: entry[1] };
+        entries.push(currentEntry);
         part = undefined;
         continue;
       }
+      const reveal = /^<!-- tatarbook:reveal (answer|translation|hint) -->$/.exec(line)?.[1];
+      if (reveal) {
+        requireContent(currentEntry?.blockID && !currentEntry.reveal && !parts.size,
+          hint + ': reveal должен быть указан один раз после ID блока и до его содержимого');
+        currentEntry.reveal = reveal;
+        continue;
+      }
+      requireContent(!line.startsWith('<!-- tatarbook:reveal'), hint + ': неизвестный вид reveal');
       const kind = kinds.find((k) => marker(k) === line);
       if (kind) {
         requireContent(parts && !parts.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
@@ -213,7 +222,7 @@ export async function bookFromVault(folder) {
     }
     requireContent(entries.length > 0, hint + ': глава без записей');
     const contents = [];
-    for (const { fields, blockID } of entries) {
+    for (const { fields, blockID, reveal } of entries) {
       requireContent(fields.size > 0, hint + ': пустая запись');
       if (fields.has('child')) {
         const child = body(fields.get('child'));
@@ -223,7 +232,7 @@ export async function bookFromVault(folder) {
         continue;
       }
       requireContent(blockID, hint + ': отсутствует ID блока');
-      const result = { id: blockID, kind: 'block' };
+      const result = { id: blockID, kind: 'block', ...(reveal ? { reveal } : {}) };
       for (const [kind, field] of fields) {
         const lines = body(field);
         if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
@@ -235,7 +244,7 @@ export async function bookFromVault(folder) {
       contents.push(result);
     }
     if (role && ['lesson', 'practice', 'reading'].includes(role)) {
-      requireContent(contents.some(item => item.kind === 'block'), hint + ': у урока нет материала');
+      requireContent(contents.some(item => item.kind === 'block' && !item.reveal), hint + ': у урока нет материала');
     }
     return { id, kind: 'chapter', ...(role ? { role } : {}), title: expectedTitle, contents };
   }

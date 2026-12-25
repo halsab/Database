@@ -33,6 +33,7 @@
 ⁧طارتا بزنى جان صوراب؟!⁩
 
 <!-- tatarbook:entry b0213 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

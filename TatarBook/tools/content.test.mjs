@@ -166,3 +166,29 @@ test('reading roles survive compilation and reject typos or empty lessons', asyn
   await writeFile(join(dir,'b.md'), '# B\n<!-- tatarbook:id l2 -->\n' + block);
   await assert.rejects(bookFromVault(dir), /нет материала/);
 });
+
+test('reveal metadata is explicit, typed, and preserves all authored block payloads', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-reveal-'));
+  t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
+  await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](chapter.md)\n');
+  const chapter = '# Глава\n<!-- tatarbook:id l1 -->\n<!-- tatarbook:role reading -->\n\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:text -->\n## Иске имля\n\n<!-- tatarbook:style-arabic -->\n\nا\n\n';
+  const helpers = ['answer', 'translation', 'hint'];
+  const tail = helpers.map((kind, i) => '<!-- tatarbook:entry b' + (i + 2) + ' -->\n<!-- tatarbook:reveal ' + kind + ' -->\n<!-- tatarbook:text -->\n## Заголовок\n\nТекст\n').join('\n');
+  await writeFile(join(dir, 'chapter.md'), chapter + tail);
+  const [book] = await bookFromVault(dir);
+  assert.deepEqual(book.contents.slice(1).map(block => [block.reveal, block.text]), helpers.map(kind => [kind, { title: 'Заголовок', texts: ['Текст'] }]));
+  for (const bad of [tail.replace('reveal answer', 'reveal typo'), tail.replace('reveal answer -->', 'reveal answer -->\n<!-- tatarbook:reveal hint -->')]) {
+    await writeFile(join(dir, 'chapter.md'), chapter + bad);
+    await assert.rejects(() => bookFromVault(dir), /reveal/);
+  }
+  const real = await original('book');
+  const marks = [];
+  function visit(nodes) {
+    for (const node of nodes) {
+      if (node.reveal) marks.push(node.id);
+      if (node.contents) visit(node.contents);
+    }
+  }
+  visit(real.content);
+  assert.deepEqual(marks, Array.from({ length: 22 }, (_, i) => 'b' + String(201 + 2 * i).padStart(4, '0')));
+});

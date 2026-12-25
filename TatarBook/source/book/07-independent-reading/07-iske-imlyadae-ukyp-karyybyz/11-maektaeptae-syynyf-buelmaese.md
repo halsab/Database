@@ -15,6 +15,7 @@
 ⁧خلفهنڭ اورنديغى يانندا زور صنف تاقتاسى تورا.⁩
 
 <!-- tatarbook:entry b0221 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

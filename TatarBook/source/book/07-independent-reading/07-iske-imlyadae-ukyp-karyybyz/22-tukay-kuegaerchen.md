@@ -22,6 +22,7 @@
 ⁧بولودان آندان كوچلى همده ظالم!»⁩
 
 <!-- tatarbook:entry b0243 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

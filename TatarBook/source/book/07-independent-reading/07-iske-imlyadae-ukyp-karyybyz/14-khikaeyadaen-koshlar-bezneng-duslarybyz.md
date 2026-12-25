@@ -19,6 +19,7 @@
 ⁧آول كوڭلسزلنگهن، خلق قايغوغا باتقان.⁩
 
 <!-- tatarbook:entry b0227 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

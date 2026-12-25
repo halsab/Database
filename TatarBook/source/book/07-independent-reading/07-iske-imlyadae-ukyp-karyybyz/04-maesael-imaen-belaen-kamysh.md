@@ -19,6 +19,7 @@
 ⁧آخرندا قاتى داول ايمهننى شارتلاطب صندرغان.⁩
 
 <!-- tatarbook:entry b0207 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 

@@ -29,6 +29,7 @@
 ⁧بس بلن طومان!⁩
 
 <!-- tatarbook:entry b0225 -->
+<!-- tatarbook:reveal translation -->
 <!-- tatarbook:text -->
 ## Хәзерге татарча
 
