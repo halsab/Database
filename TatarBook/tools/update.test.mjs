@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { dictionaryFromTsv, encodeTsvCell } from './content.mjs';
+import { dictionaryFromTsv, encodeTsvCell, testsFromVault } from './content.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -20,7 +20,7 @@ async function copyFixture(t) {
   return { dir, invoke, raw, data };
 }
 
-import { validate, inspectPublication, preparePublication, validateVersion, nextVersion } from './publication.mjs';
+import { validate, inspectPublication, preparePublication, validateVersion, nextVersion, captureSource } from './publication.mjs';
 
 test('single-file versions, draft guard, idempotency, independent dictionary', async t => {
   const f = await copyFixture(t);
@@ -179,4 +179,38 @@ test('a stale source plan is rejected without replacing the active files', async
   const before = await f.raw('book');
   await assert.rejects(preparePublication(f.dir, plan), /Исходники изменились/);
   assert.equal(await f.raw('book'), before);
+});
+
+test('reject invalid UTF-8 before parsing or rewriting a package', async t => {
+  const f = await copyFixture(t);
+  const path = join(f.dir, 'source/tests/t001.md');
+  const bytes = await readFile(path);
+  await writeFile(path, Buffer.concat([Buffer.from('# '), Buffer.from([0xff]), bytes.subarray(bytes.indexOf(10))]));
+  const before = await Promise.all(['manifest','book','test','dictionary'].map(f.raw));
+  assert.throws(() => f.invoke('prepare'), /t001.md.*UTF-8/);
+  assert.deepEqual(await Promise.all(['manifest','book','test','dictionary'].map(f.raw)), before);
+});
+
+test('parse the captured source bytes even if an editor temporarily replaces a file', async t => {
+  const f = await copyFixture(t);
+  const testsDir = join(f.dir, 'source/tests');
+  const path = join(testsDir, 't001.md');
+  const original = await readFile(path, 'utf8');
+  const a = await captureSource(f.dir);
+  await writeFile(path, original.replace(/^# .+/, '# Temporary title'));
+  try {
+    assert.equal((await testsFromVault(testsDir, a.tests))[0].name, (await f.data('test')).content[0].name);
+    assert.notEqual((await captureSource(f.dir)).snapshot, a.snapshot);
+  } finally { await writeFile(path, original); }
+  assert.equal((await captureSource(f.dir)).snapshot, a.snapshot);
+  assert.deepEqual((await inspectPublication(f.dir)).changes, []);
+});
+
+test('interrupted publication gives recovery guidance before checksum errors', async t => {
+  const f = await copyFixture(t);
+  await mkdir(join(f.dir, '.publication-lock'));
+  await writeFile(join(f.dir, 'test.json'), '{}');
+  await assert.rejects(inspectPublication(f.dir), /publication-lock.*восстановите согласованный пакет/);
+  assert.throws(() => f.invoke('prepare'), /publication-lock.*восстановите согласованный пакет/);
+  assert.equal(await f.raw('test'), '{}');
 });

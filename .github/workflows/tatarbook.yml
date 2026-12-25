@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -33,3 +33,27 @@ jobs:
       - run: node TatarBook/tools/generate.mjs --check
       - run: node --test TatarBook/tools/*.test.mjs
       - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py
+      - name: Validate with the actual dev reader
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        shell: bash
+        run: |
+          app_url=https://github.com/halsab/TatarBook.git
+          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
+          [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "Reader dev commit: $app_sha"
+          app="$RUNNER_TEMP/tatarbook-reader"
+          git init -q "$app"
+          git -C "$app" fetch --no-tags --depth=1 "$app_url" "$app_sha"
+          git -C "$app" checkout --detach FETCH_HEAD
+          test "$(git -C "$app" rev-parse HEAD)" = "$app_sha"
+          swiftc --version
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/scripts/test-contract.swift" \
+            -o "$RUNNER_TEMP/tatarbook-check-contract"
+          "$RUNNER_TEMP/tatarbook-check-contract" \
+            "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
+            "$GITHUB_WORKSPACE/TatarBook"

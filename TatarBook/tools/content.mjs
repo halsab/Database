@@ -1,5 +1,6 @@
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const marker = (name) => '<!-- tatarbook:' + name + ' -->';
 
@@ -11,7 +12,20 @@ export const visibleString = value => typeof value === 'string' &&
 
 export const visibleChoice = value => value.normalize('NFC')
   .replace(/[\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, c => /\p{White_Space}/u.test(c) ? ' ' : '')
-  .replace(/\p{White_Space}+/gu, ' ').trim();
+  .replace(/\p{White_Space}+/gu, ' ').trim().normalize('NFC');
+
+// Keep valid Unicode unchanged; never silently replace malformed UTF-8 bytes.
+export function decodeUtf8(bytes, filename) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch (error) {
+    throw new Error(filename + ': некорректный UTF-8', { cause: error });
+  }
+}
+export async function readUtf8(file) {
+  return decodeUtf8(await readFile(file), String(file));
+}
+const absoluteFolder = folder => resolve(folder instanceof URL ? fileURLToPath(folder) : folder);
 
 function requireContent(condition, hint) {
   if (!condition) throw new Error(hint);
@@ -170,18 +184,20 @@ function tableBlock(lines, hint) {
   });
 }
 
-export async function bookFromVault(folder) {
-  const base = await realpath(folder);
+export async function bookFromVault(folder, captured) {
+  const base = captured ? absoluteFolder(folder) : await realpath(folder);
   const seen = new Set();
 
   async function safeRead(file) {
-    const full = await realpath(file);
+    const full = captured ? file : await realpath(file);
     const rel = relative(base, full);
     requireContent(rel && !isAbsolute(rel) && !rel.startsWith('..' + sep) && rel !== '..', 'Ссылка должна оставаться внутри book/');
     requireContent(full === file, 'Символьные ссылки не поддерживаются');
     requireContent(!seen.has(full), 'Повтор или цикл ссылки: ' + rel);
     seen.add(full);
-    return normalizedLines(await readFile(full, 'utf8'));
+    const text = captured ? captured.get(full) : await readUtf8(full);
+    requireContent(text !== undefined, 'Файл отсутствует в снимке: ' + rel);
+    return normalizedLines(text);
   }
 
   async function chapter(file, expectedTitle) {
@@ -278,22 +294,27 @@ export async function bookFromVault(folder) {
     content.push(await chapter(resolve(base, link.path), link.title));
   }
   requireContent(content.length > 0, 'Пустое оглавление');
-  for (const file of await readdir(base, { recursive: true })) {
+  const files = captured ? [...captured.keys()].map(file => relative(base, file)) : await readdir(base, { recursive: true });
+  for (const file of files) {
     if (file.endsWith('.md')) requireContent(seen.has(resolve(base, file)), 'Глава не включена в оглавление: ' + file);
   }
   return content;
 }
 
-export async function testsFromVault(folder) {
-  const files = (await readdir(folder, { recursive: true, withFileTypes: true }))
-    .filter(file => file.name.endsWith('.md'));
-  requireContent(files.every(file => file.isFile() && resolve(file.parentPath) === resolve(folder)),
+export async function testsFromVault(folder, captured) {
+  const base = absoluteFolder(folder);
+  const files = captured ? [...captured.keys()].map(file => relative(base, file)) :
+    (await readdir(base, { recursive: true, withFileTypes: true })).filter(file => file.name.endsWith('.md')).map(file => {
+      requireContent(file.isFile(), file.name + ': нужен обычный файл');
+      return relative(base, resolve(file.parentPath, file.name));
+    });
+  requireContent(files.every(file => dirname(file) === '.'),
     'Тесты: все Markdown-наборы должны находиться непосредственно в source/tests/');
-  const names = files.map(file => file.name).sort();
+  const names = files.sort();
   return Promise.all(names.map(async file => {
-    const path = resolve(folder, file);
-    requireContent(await realpath(path) === path, file + ': ссылка');
-    const [header, ...sections] = (await readFile(path, 'utf8')).replaceAll('\r\n', '\n').trimEnd().split('\n\n## ');
+    const path = resolve(base, file);
+    requireContent(captured || await realpath(path) === path, file + ': ссылка');
+    const [header, ...sections] = (captured ? captured.get(path) : await readUtf8(path)).replaceAll('\r\n', '\n').trimEnd().split('\n\n## ');
     const title = /^# (.+)\n<!-- test ([a-z0-9-]+) -->$/.exec(header);
     requireContent(title && sections.length, file + ': заголовок теста или вопросы');
     const questions = sections.map(section => {
