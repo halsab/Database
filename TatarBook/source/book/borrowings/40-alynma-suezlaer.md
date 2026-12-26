@@ -4,6 +4,7 @@
 <!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма, Казан: Иман, 2020. §5.1–5.3, ¶1628–1693, җәдвәлләр 94–95. -->
 <!-- source: Ә. Сабыр, 2020; редакторская сверка: §5.1 ¶1636 embedded spaces in өстәл/тәлинкә/эшләпә, originals ﺋﯘسته ل; ته لينكه; ﺋشله په; omitted broken Arabic forms from model table, modern adaptation preserved, replaced with other source examples ¶1639–1641. §5.2 table 95 only intact pairs modeled; full data retained in provided source. -->
 <!-- source: Database dictionary.tsv w01271/w02592; attested variant forms استال and تلينكه independently present in existing book dictionary, replacing broken ¶1636 tokenization as alternate examples, not claim of exact historical quote. -->
+<!-- source: Учебная редактура по существующим материалам главы и ранее указанным источникам; блоки b-c38-06, b-c38-07. Вопросы и соответствующие ответы оформлены явными порядковыми пунктами; исходные ID, связи и проверяемые исторические примеры сохранены. -->
 
 <!-- tatarbook:entry b-c38-01 -->
 <!-- tatarbook:text -->
@@ -76,17 +77,19 @@
 <!-- tatarbook:list -->
 ## Үзең тикшер
 
-- Китапның ике язылышының кайсында йә өстәлгән?
-- Тәлинкә һәм трактор сүзләрен чагыштыр. Кайсысы татар әйтелешенә ныграк җайлашкан?
-- Русча «ц» авазы өчен нинди хәрефләр кулланылган?
+1. Китапның ике язылышының кайсында йә өстәлгән?
+2. Тәлинкә һәм трактор сүзләрен чагыштыр. Кайсысы татар әйтелешенә ныграк җайлашкан?
+3. Русча «ц» авазы өчен нинди хәрефләр кулланылган?
 
 <!-- tatarbook:entry b-c38-07 -->
 <!-- tatarbook:reveal answer -->
 <!-- tatarbook:reveal-for b-c38-06 -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Җавап һәм аңлатма
 
-Китапның әйтелешкә якын ⁧كيتاب⁩ рәвешендә йә бар. Тәлинкә — ныграк җайлашкан алынма. «Ц» авазын ⁧تس⁩ яки ⁧س⁩ белән биргәннәр.
+1. Китапның әйтелешкә якын ⁧كيتاب⁩ рәвешендә йә бар.
+2. Тәлинкә — ныграк җайлашкан алынма.
+3. «Ц» авазын ⁧تس⁩ яки ⁧س⁩ белән биргәннәр.
 
 <!-- tatarbook:entry b-c38-08 -->
 <!-- tatarbook:text -->

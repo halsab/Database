@@ -4,6 +4,7 @@
 <!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма, Казан: Иман, 2020. §5.4–5.4.1, ¶1803–1816. -->
 <!-- source: Ali Ashraf Sadeghi, John R. Perry. EŻĀFA. Encyclopaedia Iranica, vol. IX, fasc. 2, pp. 127–128, 1999. https://www.iranicaonline.org/articles/ezafa/ -->
 <!-- source: Ә. Сабыр, 2020; редакторская сверка: §5.4.1 ¶1813 contains doubtful حنهءِ جديد (missing letters), excluded from visible normative example; retained source locator. Confirmed izafet examples and graphic sequences kept. Modern meanings differ from exact reading (separate third column). -->
+<!-- source: Учебная редактура по существующим материалам главы и ранее указанным источникам; блоки b0083. Вопросы и соответствующие ответы оформлены явными порядковыми пунктами; исходные ID, связи и проверяемые исторические примеры сохранены. -->
 
 <!-- tatarbook:entry b-c44-01 -->
 <!-- tatarbook:text -->
@@ -67,9 +68,9 @@
 <!-- tatarbook:list -->
 ## Үзең тикшер
 
-- Имляи кадим һәм тәрҗемәи хәл гыйбарәләрендә беренче сүз ахырында нинди билге күренә?
-- Милләт-и татар мисалында аерым һәмзә бармы? Ас билгесен тап.
-- Бәйләүче и — мөстәкыйль өченче сүзме?
+1. Имляи кадим һәм тәрҗемәи хәл гыйбарәләрендә беренче сүз ахырында нинди билге күренә?
+2. Милләт-и татар мисалында аерым һәмзә бармы? Ас билгесен тап.
+3. Бәйләүче и — мөстәкыйль өченче сүзме?
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

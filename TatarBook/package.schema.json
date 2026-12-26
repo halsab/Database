@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
-    "text": {
+    "textContent": {
       "type": "object",
       "properties": {
         "title": {
@@ -21,7 +21,10 @@
           "minLength": 1
         },
         "style": {
-          "const": "arabic"
+          "enum": [
+            "arabic",
+            "ordered"
+          ]
         }
       },
       "required": [],
@@ -41,6 +44,55 @@
           "required": [
             "footer"
           ]
+        }
+      ]
+    },
+    "text": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/textContent"
+        },
+        {
+          "properties": {
+            "style": {
+              "const": "arabic"
+            }
+          }
+        }
+      ]
+    },
+    "list": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/textContent"
+        },
+        {
+          "properties": {
+            "style": {
+              "const": "ordered"
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "style"
+            ]
+          },
+          "then": {
+            "required": [
+              "texts"
+            ],
+            "properties": {
+              "texts": {
+                "items": {
+                  "not": {
+                    "pattern": "^\\s*[0-9]+\\.\\s"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -158,7 +210,7 @@
               "$ref": "#/$defs/text"
             },
             "list": {
-              "$ref": "#/$defs/text"
+              "$ref": "#/$defs/list"
             },
             "vTable": {
               "$ref": "#/$defs/table"
@@ -439,7 +491,9 @@
           "items": {
             "$ref": "#/$defs/node",
             "properties": {
-              "kind": { "const": "chapter" }
+              "kind": {
+                "const": "chapter"
+              }
             }
           },
           "minItems": 1

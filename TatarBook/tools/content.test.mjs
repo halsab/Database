@@ -176,3 +176,55 @@ test('reject malformed or indented option markers rather than silently publishin
   await writeFile(join(dir,'t1.md'), prefix + '- [ ] <!-- a1 --> First line\n  continuation\n- [x] <!-- a2 --> Yes\n');
   assert.equal((await testsFromVault(dir))[0].questions[0].options[0].text, 'First line\ncontinuation');
 });
+
+test('ordered and bulleted lists preserve item content and reject invalid numbering', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-list-'));
+  t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
+  await writeFile(join(dir, 'index.md'), '# Оглавление\n- [Глава](chapter.md)\n');
+  const chapter = '# Глава\n<!-- tatarbook:id l1 -->\n\n<!-- tatarbook:entry b1 -->\n<!-- tatarbook:list -->\n## Сораулар\n\n';
+  const parse = async lines => {
+    await writeFile(join(dir, 'chapter.md'), chapter + lines + '\n');
+    return (await bookFromVault(dir))[0].contents[0].list;
+  };
+  assert.deepEqual(await parse('1. Хәреф нәрсә?\n2. ⁧ب⁩ укы.'), {
+    title: 'Сораулар', texts: ['Хәреф нәрсә?', '⁧ب⁩ укы.'], style: 'ordered'
+  });
+  assert.deepEqual(await parse('- Хәреф нәрсә?\n- ⁧ب⁩ укы.'), {
+    title: 'Сораулар', texts: ['Хәреф нәрсә?', '⁧ب⁩ укы.']
+  });
+  assert.deepEqual(await parse('1. 1.5 санын укы.'), {
+    title: 'Сораулар', texts: ['1.5 санын укы.'], style: 'ordered'
+  });
+  for (const lines of [
+    '2. Беренче', '01. Беренче', '1. Беренче\n3. Икенче', '1. Беренче\n1. Икенче',
+    '1. Беренче\n- Икенче', '- Беренче\n2. Икенче', '1. ', '1. Беренче\n2. \u2067',
+    '1. 1. Кабат номер', '1) Беренче', '1. Беренче\n\n2. Икенче'
+  ]) {
+    await assert.rejects(() => parse(lines), /список|пункт/);
+  }
+  await assert.rejects(() => parse('<!-- tatarbook:style-arabic -->\n1. Сүз'), /список/);
+});
+
+test('numbered questions have one ordered answer item per question', async () => {
+  const book = await bookFromVault(new URL('../source/book/', import.meta.url));
+  const nodes = new Map();
+  const visit = entries => {
+    for (const entry of entries) {
+      nodes.set(entry.id, entry);
+      visit(entry.contents ?? []);
+    }
+  };
+  visit(book);
+  let pairs = 0;
+  for (const answer of nodes.values()) {
+    if (answer.reveal !== 'answer' && answer.role !== 'answer') continue;
+    const question = nodes.get(answer.revealFor);
+    if (question?.list?.style !== 'ordered') continue;
+    const blocks = answer.kind === 'chapter' ? answer.contents : [answer];
+    const rows = blocks.filter(block => block.list?.style === 'ordered');
+    assert.equal(rows.length, 1, `Expected one ordered answer list for ${question.id}`);
+    assert.equal(rows[0].list.texts.length, question.list.texts.length, `Question/answer count ${question.id}`);
+    pairs++;
+  }
+  assert.ok(pairs > 0);
+});

@@ -12,6 +12,7 @@
 <!-- source: b-c18-rule: Редакционная сверка, Сабыр 2020; §2.6.7 and tables 29–30: original alternates ﯘ (U+06C7 final presentation form) and وُ; both used in source. Clear model uses combining damma وُ with original alternative ۇ explicitly identified; omit unverified ئوُفوُ final example. -->
 <!-- source: b-c18-oe-positions: Редакционная сверка, Сабыр 2020; §2.6.7 table 30: source combines replacement presentation form ﯘ with explicit damma variants; standardize initial forms to explicit وُ. Original final ئوُفوُ contradicts rule and was excluded from lesson; appendix final forms refer to graphical shape, not usual final phoneme position. -->
 <!-- source: b-c18-dictation: Редакционная сверка, Сабыр 2020; §2.6.7 ¶852–853: curate readable original pairs/words and short phrases; omit ambiguous/quasi-damaged longer examples (incl چه چه ک, اۈیا یاسی, ٮٔۇچ بالا, تازا اۈلتان, یازو ئوُیره نه م), retain explicit original contrast forms without inserting new word boundaries. Initial œ-yäz example ﺋﯘﯿﻪﺯ removed because insertion of space or exact reading not supported; ئوُی moved to initial position. -->
+<!-- source: Учебная редактура по существующим материалам главы и ранее указанным источникам; блоки b-c18-questions, b-c18-questions-answer. Вопросы и соответствующие ответы оформлены явными порядковыми пунктами; исходные ID, связи и проверяемые исторические примеры сохранены. -->
 
 <!-- tatarbook:entry b-c18-goal -->
 <!-- tatarbook:text -->
@@ -93,30 +94,26 @@
 
 <!-- tatarbook:entry b-c18-questions -->
 <!-- tatarbook:text -->
-## Йомгак сораулары (21 нче дәрестән соң)
 
 Икенче сорауга йә/вау вазифаларын 20 нче дәрестә өйрәнгәч җавап бир; калганнарын хәзер чиш.
 
+<!-- tatarbook:list -->
+## Йомгак сораулары (21 нче дәрестән соң)
+
 1. Иске имлядә татар сүзләрен язганда сузыклар ни рәвешле язылалар?
-
 2. «⁧ی⁩ – яй» белән «⁧و⁩ – уау» хәрефләре кайсы очракларда мәдлектән чыгалар? Мисаллар күрсәт.
-
 3. Сузыкларның чорга карата нинди аермалары бар? Мисалларда күрсәт.
-
 4. «О» һәм «Ө» хәрефләренең нинди үзенчәлекләре бар? Калын һәм нечкә сүзләрдә мисаллап язып күрсәт.
 
 <!-- tatarbook:entry b-c18-questions-answer -->
 <!-- tatarbook:reveal answer -->
 <!-- tatarbook:reveal-for b-c18-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Җавап һәм аңлатма
 
 1. Сузыклар берничә хәреф һәм өстәмә тамгалар белән белдерелә, кайберләре язуда күренми.
-
 2. Вау һәм йә тартык вазифасында сүз башында һәм башка сузык тамгасыннан соң килә ала: юл (⁧يول⁩, йә — й), авыл (⁧آول⁩, вау — тартык). 20 нче дәрестән соң кире кайт.
-
 3. Чор һәм схемага бәйле: 15 һәм 21 нче дәресләр.
-
 4. Ун хәрефле җәдиди схемасында о (калын): ⁧اۈچ⁩; ө (нечкә): ⁧ئوُچ⁩. Баш һәм урта позициясе аерыла.
 
 <!-- tatarbook:entry b-c18-homework -->
