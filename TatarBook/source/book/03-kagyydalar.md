@@ -1,7 +1,7 @@
 # III. Иске имлянең төп кагыйдәләре
 <!-- tatarbook:id l030 -->
 <!-- tatarbook:role section -->
-<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026. -->
+<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026.; уку исемнәре һәм сылтамалар бердәмләштерелде. -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
@@ -29,11 +29,11 @@
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
-- [28. Нун: ң һәм м ишетелү](orthography/28-nun-assimilation.md)
+- [28. Нүн: ң һәм м ишетелү](orthography/28-nun-assimilation.md)
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
-- [29. Нун һәм мимнан соң ләм](orthography/29-lam-assimilation.md)
+- [29. Нүн һәм мимнан соң ләм](orthography/29-lam-assimilation.md)
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
