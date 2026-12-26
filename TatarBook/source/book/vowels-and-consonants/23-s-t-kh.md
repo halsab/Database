@@ -18,6 +18,7 @@
 <!-- source: b-c23-s-dictation: Редакционная сверка, Сабыр 2020; §2.7.2 ¶997–1000: original dash-like Urdu stop replaced with em dash between pairs, remove duplicated mixed punctuation. Glossed loan words retained in readable pairs. -->
 <!-- source: b-c23-t-dictation: Редакционная сверка, Сабыр 2020; битараф исключён из ключа, так как исходная цифровая последовательность طرَف بي не подтверждает границы и направление;  §2.7.3 ¶1021–1027: ambiguous pair تل–طن removed; source битараф with mixed order omitted from lesson; exact source forms retained otherwise. -->
 <!-- source: b-c23-kh-dictation: Редакционная сверка, Сабыр 2020; §2.7.4 ¶1051–1053: selected source forms and shorter readable phrases; omit малaxай and хахул examples because loan reading not yet explained. -->
+<!-- source: Учебная редактура по существующим материалам главы и ранее указанным источникам; блоки b-c23-kh-questions, b-c23-kh-answers, b-c23-s-questions, b-c23-s-answers, b-c23-t-questions, b-c23-t-answers. Вопросы и соответствующие ответы оформлены явными порядковыми пунктами; исходные ID, связи и проверяемые исторические примеры сохранены. -->
 
 <!-- tatarbook:entry b-c23-goal -->
 <!-- tatarbook:text -->
@@ -150,57 +151,51 @@
 خان بابا. آخاق قزل. آخون یازا. خوش ساو بول.
 
 <!-- tatarbook:entry b-c23-s-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Үзең тикшер: «с»
 
 1. Иске имлядә «С» авазына ничә хәреф кулланыла? Һәрберсенә өчәр мисал күрсәт.
-
 2. «Син» хәрефе кайчан калын әйтелешле сүзләрдә языла? Һәр очрагына өчәр мисал яз.
 
 <!-- tatarbook:entry b-c23-s-answers -->
 <!-- tatarbook:reveal answer -->
 <!-- tatarbook:reveal-for b-c23-s-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Җавап һәм аңлатма
 
 1. Өч хәреф: ⁧ث⁩ (⁧حديث، عثمان، ثابت⁩), ⁧ص⁩ (⁧صو، صوز، صزق⁩), ⁧س⁩ (⁧سز، سر، سوز⁩).
-
 2. Әлифле иҗектә (сакал/сан үрнәкләре), башка калынлыкны белдерә торган хәрефтән соң (⁧قسلا، قسقا⁩), кушымчаларда (⁧آلسا، تابسا، بارماس⁩).
 
 <!-- tatarbook:entry b-c23-t-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Үзең тикшер: «т»
 
 1. Иске имлядә «Т» авазына ничә хәреф кулланыла? Һәрберсенә өчәр мисал күрсәт.
-
 2. «Тә» хәрефе кайчан калын әйтелешле сүзләрдә языла? Һәр очрагына өчәр мисал яз.
 
 <!-- tatarbook:entry b-c23-t-answers -->
 <!-- tatarbook:reveal answer -->
 <!-- tatarbook:reveal-for b-c23-t-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Җавап һәм аңлатма
 
 1. Ике хәреф: ⁧ط⁩ (⁧طش، طوغز، طوي⁩), ⁧ت⁩ (⁧تش، توك، توب⁩).
-
 2. Әлифле иҗекләрдә (⁧تاو، تاتار، آتا⁩), калынлыкны белдерә торган хәрефтән соң (⁧قارت، قرت، صرت⁩), сүз ахырындагы кушымчаларда (⁧طوترتا، قسقارتا، طوترت⁩).
 
 <!-- tatarbook:entry b-c23-kh-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Үзең тикшер: «х»
 
 1. Иске имлядә «Х» авазына ничә хәреф кулланыла?
-
 2. Калын әйтелешле татар сүзләре гарәп алифбасында кайсы «Х» хәрефе белән языла? Мисалларда күрсәт.
 
 <!-- tatarbook:entry b-c23-kh-answers -->
 <!-- tatarbook:reveal answer -->
 <!-- tatarbook:reveal-for b-c23-kh-questions -->
-<!-- tatarbook:text -->
+<!-- tatarbook:list -->
 ## Җавап һәм аңлатма
 
 1. Өч хәреф кулланыла: ⁧ح، خ، ه⁩. Аларның хәзерге х/һ укылышы сүзгә бәйле.
-
 2. Калын х өчен гадәттә ⁧خ⁩ (мәсәлән: ⁧خان، خالق، خاتون⁩). Алынмаларда ⁧ح⁩ сакланырга мөмкин.
 
 <!-- tatarbook:entry b-c23-extended -->
