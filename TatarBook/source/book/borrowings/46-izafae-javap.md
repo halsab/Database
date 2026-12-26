@@ -4,13 +4,13 @@
 <!-- tatarbook:reveal-for b0083 -->
 <!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма, Казан: Иман, 2020. §5.4.1, ¶1809–1816. -->
 <!-- source: Ali Ashraf Sadeghi, John R. Perry. EŻĀFA. Encyclopaedia Iranica, vol. IX, fasc. 2, pp. 127–128, 1999. https://www.iranicaonline.org/articles/ezafa/ -->
+<!-- source: Ә. Сабыр, 2020; редакторская сверка: §5.4.1 ¶1809–1816, same unique answer target; table headers made explicit. -->
 
 <!-- tatarbook:entry b0084 -->
-<!-- tatarbook:vTable -->
+<!-- tatarbook:hTable -->
 ~~~tsv
-Имляи кадим	Әлифтән соң һәмзә.
-Тәрҗемәи хәл	Һә-рәсмиядән соң һәмзә.
-Милләт-и татар	Тә астында ас билгесе генә.
+Сүзтезмә	имляи кадим	тәрҗемәи хәл	милләт-и татар
+Искәрмә	Әлифтән соң һәмзә	Һә-рәсмиядән соң һәмзә	Тә астында ас билгесе
 ~~~
 
 <!-- tatarbook:entry b0085 -->
