@@ -26,8 +26,11 @@ export function nextVersion(value) {
 const isReveal = node => node.role === 'answer' || node.reveal !== undefined;
 function visibleBlock(node) {
   const values = [];
-  for (const field of [node.text, node.list]) {
+  for (const [kind, field] of [['text', node.text], ['list', node.list]]) {
     if (!field) continue;
+    if (field.style !== undefined && field.style !== (kind === 'text' ? 'arabic' : 'ordered')) return false;
+    if (field.style === 'ordered' && (!Array.isArray(field.texts) || !field.texts.length ||
+        field.texts.some(value => typeof value !== 'string' || /^\s*[0-9]+\.\s/.test(value)))) return false;
     const strings = [field.title, field.footer, ...(field.texts ?? [])].filter(value => value !== undefined);
     if (!strings.length || !strings.every(visibleString)) return false;
     values.push(...strings);
