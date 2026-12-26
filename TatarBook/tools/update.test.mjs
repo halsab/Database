@@ -73,7 +73,7 @@ test('editing a test keeps its IDs and increments only the test and package vers
   const f = await copyFixture(t);
   const old = await f.data('manifest');
   const before = await f.data('test');
-  const path = join(f.dir, 'source/tests/t001.md');
+  const path = join(f.dir, 'source/tests/001-t001.md');
   const md = await readFile(path, 'utf8');
   await writeFile(path, md.replace(/^# .+/, '# Fixture'));
   f.invoke('prepare');
@@ -171,11 +171,11 @@ test('schema-invalid staged output rejected before replacing any published file'
 
 test('a stale source plan is rejected without replacing the active files', async t => {
   const f = await copyFixture(t);
-  const file = join(f.dir, 'source/book/01-history.md');
+  const file = join(f.dir, 'source/book/foundations/00-intro.md');
   const text = await readFile(file, 'utf8');
-  await writeFile(file, text.replace('## Кереш сүз', '## AA'));
+  await writeFile(file, text.replace('## Бу дәреслек кем өчен?', '## AA'));
   const plan = await inspectPublication(f.dir);
-  await writeFile(file, text.replace('## Кереш сүз', '## BB'));
+  await writeFile(file, text.replace('## Бу дәреслек кем өчен?', '## BB'));
   const before = await f.raw('book');
   await assert.rejects(preparePublication(f.dir, plan), /Исходники изменились/);
   assert.equal(await f.raw('book'), before);
@@ -183,18 +183,18 @@ test('a stale source plan is rejected without replacing the active files', async
 
 test('reject invalid UTF-8 before parsing or rewriting a package', async t => {
   const f = await copyFixture(t);
-  const path = join(f.dir, 'source/tests/t001.md');
+  const path = join(f.dir, 'source/tests/001-t001.md');
   const bytes = await readFile(path);
   await writeFile(path, Buffer.concat([Buffer.from('# '), Buffer.from([0xff]), bytes.subarray(bytes.indexOf(10))]));
   const before = await Promise.all(['manifest','book','test','dictionary'].map(f.raw));
-  assert.throws(() => f.invoke('prepare'), /t001.md.*UTF-8/);
+  assert.throws(() => f.invoke('prepare'), /001-t001.md.*UTF-8/);
   assert.deepEqual(await Promise.all(['manifest','book','test','dictionary'].map(f.raw)), before);
 });
 
 test('parse the captured source bytes even if an editor temporarily replaces a file', async t => {
   const f = await copyFixture(t);
   const testsDir = join(f.dir, 'source/tests');
-  const path = join(testsDir, 't001.md');
+  const path = join(testsDir, '001-t001.md');
   const original = await readFile(path, 'utf8');
   const a = await captureSource(f.dir);
   await writeFile(path, original.replace(/^# .+/, '# Temporary title'));
