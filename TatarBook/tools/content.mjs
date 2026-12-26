@@ -167,8 +167,16 @@ function textBlock(lines, kind, hint) {
   }
   if (lines.length > 0) {
     if (kind === 'list') {
-      requireContent(lines.every((l) => /^- .+/.test(l)), hint + ': список должен начинаться с "- " в каждой строке');
-      result.texts = lines.map((l) => l.slice(2));
+      if (lines.every(line => /^- .+/.test(line))) {
+        result.texts = lines.map(line => line.slice(2));
+      } else {
+        requireContent(lines.every((line, index) => line.startsWith(`${index + 1}. `)),
+          hint + ': список должен состоять из пунктов "- " или последовательных "1. ", "2. ", …');
+        result.texts = lines.map((line, index) => line.slice(`${index + 1}. `.length));
+        requireContent(result.texts.every(value => visibleString(value) && !/^\s*[0-9]+\.\s/.test(value)),
+          hint + ': пустой пункт или повтор номера в нумерованном списке');
+        result.style = 'ordered';
+      }
     } else result.texts = paragraphs(lines, hint);
   }
   if (arabic) result.style = 'arabic';
