@@ -1,7 +1,7 @@
 # Белешмәлек
 <!-- tatarbook:id l-course-reference -->
 <!-- tatarbook:role reference -->
-<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026. -->
+<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026.; уку исемнәре һәм сылтамалар бердәмләштерелде. -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
@@ -9,7 +9,7 @@
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
-- [Җәдиди ун сузык: язылыш рәвешләре](vowels-and-consonants/ref-vowel-forms.md)
+- [Җәдиди ун хәрефле схема: язылыш рәвешләре](vowels-and-consonants/ref-vowel-forms.md)
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->

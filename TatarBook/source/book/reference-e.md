@@ -1,15 +1,15 @@
 # Алынмалар һәм сүзлекчә
 <!-- tatarbook:id l-course-reference-e -->
 <!-- tatarbook:role reference -->
-<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026. -->
+<!-- source: Әхмәд хәзрәт Сабыр. Иске татар имлясы буенча дәреслек. 3 нче басма. Казан: Иман, 2020; редакциянең уку маршруты, 2026.; уку исемнәре һәм сылтамалар бердәмләштерелде. -->
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
-- [Алынма сүзләр: чыганактагы язылыш үрнәкләре](borrowings/ref-loan-forms.md)
+- [Алынма сүзләр: язылыш үрнәкләре](borrowings/ref-loan-forms.md)
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
-- [Алынмалар: чыганактан өстәмә имля күнегүләре](borrowings/ref-loan-practice.md)
+- [Алынмалар: өстәмә имля күнегүләре](borrowings/ref-loan-practice.md)
 
 <!-- tatarbook:entry -->
 <!-- tatarbook:child -->
