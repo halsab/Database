@@ -5,161 +5,224 @@
       "type": "text",
       "x": 0,
       "y": 0,
-      "width": 1620,
-      "height": 155,
-      "text": "# Иске имля — уку картасы\n\n[[index|Эчтәлек]] · 7 бүлек. Бүлек исеменә яки эчке темага басыгыз — чыганакны ачарсыз. Түбәнрәк темалар тиешле бүлек эчендә урнашкан.\n\n1 → 2 → 3 → 4 → 5 → 6 → 7"
+      "width": 1800,
+      "height": 150,
+      "text": "# Иске имля — уку картасы\n\n[[index|Эчтәлек]] · Кереш → I–VI дәресләр → уку өчен текстлар. Белешмәлек — ярдәмче материал."
     },
     {
       "id": "0000000000000002",
       "type": "group",
       "x": 0,
-      "y": 210,
-      "width": 520,
-      "height": 315,
-      "label": "1. Тарих",
+      "y": 200,
+      "width": 590,
+      "height": 748,
+      "label": "Кереш",
       "color": "#9B6749"
     },
     {
       "id": "0000000000000003",
       "type": "text",
       "x": 20,
-      "y": 240,
-      "width": 480,
-      "height": 265,
-      "text": "## [[01-history|Тарих]]\n\n- [[01-history/01-boryngy-chor-922-1445-ellar-28-khaeref|Борынгы чор – 922-1445 еллар (28 хәреф)]]\n- [[01-history/02-kadimi-chor-1445-1883-ellar-34-khaeref|Кадими чор – 1445-1883 еллар (34 хәреф)]]\n- [[01-history/03-jaedidi-chor-1883-1923-ellar|Җәдиди чор – 1883-1923 еллар]]\n- [[01-history/04-yanga-imlya-chory-1923-1928-ellar|Яңа имля чоры – 1923-1928 еллар]]"
+      "y": 235,
+      "width": 550,
+      "height": 190,
+      "text": "## [[foundations/00-intro|Кереш]]"
     },
     {
       "id": "0000000000000004",
       "type": "group",
-      "x": 550,
-      "y": 210,
-      "width": 520,
-      "height": 315,
-      "label": "2. Хәреф һәм аваз",
+      "x": 620,
+      "y": 200,
+      "width": 590,
+      "height": 748,
+      "label": "I. Әлифба һәм уку нигезләре",
       "color": "#377DA4"
     },
     {
       "id": "0000000000000005",
       "type": "text",
-      "x": 570,
-      "y": 240,
-      "width": 480,
-      "height": 265,
-      "text": "## [[02-letters-and-sounds|Хәреф һәм аваз]]\n\n- Темалар һәм кагыйдәләр бүлекнең үзендә."
+      "x": 640,
+      "y": 235,
+      "width": 550,
+      "height": 688,
+      "text": "## [[01-alifba|I. Әлифба һәм уку нигезләре]]\n\n- [[foundations/01-sound-and-letter|01. Хәреф һәм аваз]]\n- [[foundations/02-alif-ba-ta-sa-pa|02. Әлиф, бә, тә, сә, пе]]\n- [[foundations/03-jim-group|03. Җим һәм аңа охшаш хәрефләр]]\n- [[foundations/04-dal-group|04. Дәл, зәл, ра, зә, жэ]]\n- [[foundations/05-sin-group|05. Син, шин һәм охшаш хәрефләр]]\n- [[foundations/06-ta-za|06. Тый һәм зый]]\n- [[foundations/07-ayn-group|07. Гайн төркеме, фа, каф]]\n- [[foundations/08-kaf-gaf-lam-mim|08. Кәф, гяф, ләм, мим]]\n- [[foundations/09-nun-ha|09. Нүн һәм һә]]\n- [[foundations/10-wau|10. Вау]]\n- [[foundations/11-ya|11. Йә]]\n- [[foundations/12-additional-letters|12. Татар әлифбасындагы өстәмә билгеләр]]\n- [[foundations/13-first-words|13. Беренче сүзләр һәм кабатлау]]"
     },
     {
       "id": "0000000000000006",
       "type": "group",
-      "x": 1100,
-      "y": 210,
-      "width": 520,
-      "height": 315,
-      "label": "3. Хәрефне тану",
+      "x": 1240,
+      "y": 200,
+      "width": 590,
+      "height": 748,
+      "label": "II. Сузыклар һәм сүзне уку",
       "color": "#6756A7"
     },
     {
       "id": "0000000000000007",
       "type": "text",
-      "x": 1120,
-      "y": 240,
-      "width": 480,
-      "height": 265,
-      "text": "## [[03-recognizing-letters|Хәрефне тану]]\n\n- [[03-recognizing-letters/01-javapny-chagyshtyr|Җавапны чагыштыр]]"
+      "x": 1260,
+      "y": 235,
+      "width": 550,
+      "height": 478,
+      "text": "## [[02-suzyklar|II. Сузыклар һәм сүзне уку]]\n\n- [[vowels-and-consonants/14-harmony|14. Сузыкларның калынлыгы һәм нечкәлеге]]\n- [[vowels-and-consonants/15-signs|15. Хәреф һәм тамга]]\n- [[vowels-and-consonants/16-a-ae|16. «А» һәм «Ә»]]\n- [[vowels-and-consonants/17-u-ue|17. «У» һәм «Ү»]]\n- [[vowels-and-consonants/18-o-oe|18. «О» һәм «Ө»]]\n- [[vowels-and-consonants/19-i-yy|19. «И» һәм «Ый»]]\n- [[vowels-and-consonants/20-y-e|20. «Ы», «Э» һәм йә белән вауның вазифалары]]\n- [[vowels-and-consonants/21-unwritten-vowels|21. Язылмаган сузыклар һәм сүзне уку]]"
     },
     {
       "id": "0000000000000008",
       "type": "group",
       "x": 0,
-      "y": 555,
-      "width": 520,
-      "height": 315,
-      "label": "4. Сузыклар һәм беренче уку",
+      "y": 1003,
+      "width": 590,
+      "height": 580,
+      "label": "III. Иске имлянең төп кагыйдәләре",
       "color": "#398272"
     },
     {
       "id": "0000000000000009",
       "type": "text",
       "x": 20,
-      "y": 585,
-      "width": 480,
-      "height": 265,
-      "text": "## [[04-vowels-and-first-reading|Сузыклар һәм беренче уку]]\n\n- [[04-vowels-and-first-reading/01-yazylgan-haem-ishetelgaen-suzyklar|Язылган һәм ишетелгән сузыклар]]\n- [[04-vowels-and-first-reading/02-suzyklar-nichek-yarasha|Сузыклар ничек яраша?]]\n- [[04-vowels-and-first-reading/03-suezne-kontekstta-uku|Сүзне контекстта уку]]\n- [[04-vowels-and-first-reading/04-khaerefneng-uryny-haem-vazifasy|Хәрефнең урыны һәм вазифасы]]"
+      "y": 1038,
+      "width": 550,
+      "height": 520,
+      "text": "## [[03-kagyydalar|III. Иске имлянең төп кагыйдәләре]]\n\n- [[vowels-and-consonants/22-k-g|22. Каф, кәф һәм «г» төркемнәре]]\n- [[vowels-and-consonants/23-s-t-kh|23. «С», «Т» һәм «Х» язылышлары]]\n- [[vowels-and-consonants/24-d-z|24. «Д», «З» язылышлары]]\n- [[orthography/25-word-boundaries|25. Сүз чиге һәм хәрефләр тәртибе]]\n- [[orthography/26-syllables-and-lines|26. Иҗек һәм юлдан юлга күчерү]]\n- [[orthography/27-pronunciation-and-exceptions|27. Әйтелеш һәм язылыш: дәл, мим]]\n- [[orthography/28-nun-assimilation|28. Нун: ң һәм м ишетелү]]\n- [[orthography/29-lam-assimilation|29. Нун һәм мимнан соң ләм]]\n- [[orthography/30-compare-variants|30. Иске язылыш вариантларын чагыштыру]]"
     },
     {
       "id": "000000000000000a",
       "type": "group",
-      "x": 550,
-      "y": 555,
-      "width": 520,
-      "height": 315,
-      "label": "5. Иске язылышның үзенчәлекләре",
-      "color": "#9C6E24"
+      "x": 620,
+      "y": 1003,
+      "width": 590,
+      "height": 580,
+      "label": "IV. Сүз төзелеше һәм кушымчалар",
+      "color": "#B07834"
     },
     {
       "id": "000000000000000b",
       "type": "text",
-      "x": 570,
-      "y": 585,
-      "width": 480,
-      "height": 265,
-      "text": "## [[05-old-spelling|Иске язылышның үзенчәлекләре]]\n\n- [[05-old-spelling/01-alynmalar-haem-suez-akhyryndagy-khaereflaer|Алынмалар һәм сүз ахырындагы хәрефләр]]\n- [[05-old-spelling/02-haemzae-haem-ike-suezne-baeylaeueche-i|Һәмзә һәм ике сүзне бәйләүче «и»]]\n- [[05-old-spelling/03-kuerengaen-khaeref-haem-ikhtimal-ukylysh|Күренгән хәреф һәм ихтимал укылыш]]"
+      "x": 640,
+      "y": 1038,
+      "width": 550,
+      "height": 520,
+      "text": "## [[04-kushymchalar|IV. Сүз төзелеше һәм кушымчалар]]\n\n- [[morphology/31|31. Тамыр һәм кушымча]]\n- [[morphology/32|32. Кушымчаларда сузыклар һәм чыгыш килеше]]\n- [[morphology/33|33. Урын һәм юнәлеш кушымчалары]]\n- [[morphology/34|34. Күплек кушымчасы һәм сүз ахыры]]\n- [[morphology/35|35. Фигыль формалары: -ган/-гән, -кан/-кән, -мак/-мәк]]\n- [[morphology/36|36. Башка фигыль кушымчалары]]\n- [[morphology/37|37. Ра белән тәмамланган сүзләр]]\n- [[morphology/38|38. Юклык һәм ярдәмче сүзләр]]\n- [[morphology/39|39. Гомум төрки сүзләрнең язылышы]]"
     },
     {
       "id": "000000000000000c",
       "type": "group",
-      "x": 1100,
-      "y": 555,
-      "width": 520,
-      "height": 315,
-      "label": "6. Сүз төзелеше һәм җөмлә мәгънәсе",
-      "color": "#A35E8B"
+      "x": 1240,
+      "y": 1003,
+      "width": 590,
+      "height": 580,
+      "label": "V. Алынма сүзләр",
+      "color": "#70629A"
     },
     {
       "id": "000000000000000d",
       "type": "text",
-      "x": 1120,
-      "y": 585,
-      "width": 480,
-      "height": 265,
-      "text": "## [[06-word-and-sentence|Сүз төзелеше һәм җөмлә мәгънәсе]]\n\n- [[06-word-and-sentence/01-tamyr-kushymcha-haem-suez-chige|Тамыр, кушымча һәм сүз чиге]]\n- [[06-word-and-sentence/02-yazylysh-haem-aeytelesh-chige|Язылыш һәм әйтелеш чиге]]\n- [[06-word-and-sentence/03-joemlaedae-yunaelesh-maksat-haem-yuklyk|Җөмләдә юнәлеш, максат һәм юклык]]"
+      "x": 1260,
+      "y": 1038,
+      "width": 550,
+      "height": 478,
+      "text": "## [[05-alynmalar|V. Алынма сүзләр]]\n\n- [[borrowings/40-alynma-suezlaer|40. Алынма сүзләрне тану]]\n- [[borrowings/41-ozyn-suzyklar|41. Гарәп алынмаларында озын сузыклар]]\n- [[borrowings/42-suez-akhyrynda-tae|42. Сүз ахырында тә]]\n- [[borrowings/43-haemzae|43. Һәмзә]]\n- [[borrowings/44-ikelaete-tartyk|44. Икеләтә тартык]]\n- [[borrowings/45-tatar-isemnare|45. Татар исемнәренең язылышы]]\n- [[borrowings/46-farsy-izafae|46. Фарсы алынмалары һәм изафә]]\n- [[borrowings/47-farsy-kushymchalary|47. Фарсы кушымчалары һәм алынма сүзләр]]"
     },
     {
       "id": "000000000000000e",
       "type": "group",
       "x": 0,
-      "y": 900,
-      "width": 1060,
-      "height": 320,
-      "label": "7. Иске басманы мөстәкыйль уку",
-      "color": "#4E709F"
+      "y": 1638,
+      "width": 590,
+      "height": 412,
+      "label": "VI. Текстны аңлап уку",
+      "color": "#367E92"
     },
     {
       "id": "000000000000000f",
       "type": "text",
       "x": 20,
-      "y": 930,
-      "width": 1020,
-      "height": 270,
-      "text": "## [[07-independent-reading|Иске басманы мөстәкыйль уку]]\n\n- [[07-independent-reading/01-basmany-tanu-haem-oezek-chiklaeren-tabu|Басманы тану һәм өзек чикләрен табу]]\n- [[07-independent-reading/02-tarikhi-yuldan-maegxnaegae|Тарихи юлдан мәгънәгә]]\n- [[07-independent-reading/03-ijek-haem-yul-chige|Иҗек һәм юл чиге]]\n- [[07-independent-reading/04-ike-joemlaene-totash-ukyybyz|Ике җөмләне тоташ укыйбыз]]\n- [[07-independent-reading/05-ike-toerle-chyganakny-uku|Ике төрле чыганакны уку]]\n- [[07-independent-reading/06-khaerefne-kuer-maegxnaene-angla|Хәрефне күр, мәгънәне аңла]]\n- [[07-independent-reading/07-iske-imlyadae-ukyp-karyybyz|Иске имлядә укып карыйбыз]]"
+      "y": 1673,
+      "width": 550,
+      "height": 310,
+      "text": "## [[06-tekstny-uku|VI. Текстны аңлап уку]]\n\n- [[reading/48-print|48. Иске басманы таны]]\n- [[reading/49-sentence|49. Сүзтезмә һәм җөмлә]]\n- [[reading/50-genres|50. Төрле текстларны аңлап уку]]\n- [[reading/51-independent|51. Мөстәкыйль уку: йомгаклау]]"
     },
     {
       "id": "0000000000000010",
-      "type": "text",
-      "x": 1100,
-      "y": 900,
-      "width": 520,
-      "height": 320,
-      "text": "## Graph View / граф связей\n\nДля обзора лучше открыть эту фиксированную карту: связи не перемещаются и темы видны по порядку.\n\nВ обычном Graph View → Groups → New group можно добавить отдельный цвет по запросу `path:`. Для фильтрации одного раздела используйте тот же запрос в Filters; Local graph → depth 1–2 покажет ближайшие связи.\n\n[Справка Obsidian](https://obsidian.md/help/plugins/graph)"
+      "type": "group",
+      "x": 620,
+      "y": 1638,
+      "width": 590,
+      "height": 412,
+      "label": "Уку өчен текстлар",
+      "color": "#AF6B71"
     },
     {
       "id": "0000000000000011",
       "type": "text",
-      "x": 0,
-      "y": 1270,
-      "width": 1620,
-      "height": 155,
-      "text": "### Graph View — запросы групп (по одному на группу)\n\n`path:\"01-history\"`　`path:\"02-letters-and-sounds\"`　`path:\"03-recognizing-letters\"`　`path:\"04-vowels-and-first-reading\"`　`path:\"05-old-spelling\"`　`path:\"06-word-and-sentence\"`　`path:\"07-independent-reading\"` \n\nЦвет на свой вкус; Canvas уже размечен цветами. Личные настройки графа не меняются."
+      "x": 640,
+      "y": 1673,
+      "width": 550,
+      "height": 268,
+      "text": "## [[reading/reading|Уку өчен текстлар]]\n\n- [[reading/reading/level-1|I. Кыска һәм таныш өзекләр]]\n- [[reading/reading/level-2|II. Төрле жанр һәм контекст]]\n- [[reading/reading/level-3|III. Озак һәм бәйләнешле уку]]"
+    },
+    {
+      "id": "0000000000000012",
+      "type": "group",
+      "x": 1240,
+      "y": 1638,
+      "width": 590,
+      "height": 412,
+      "label": "Белешмәлек",
+      "color": "#6B7280"
+    },
+    {
+      "id": "0000000000000013",
+      "type": "text",
+      "x": 1260,
+      "y": 1673,
+      "width": 550,
+      "height": 352,
+      "text": "## [[08-beleshmelek|Белешмәлек]]\n\n- [[reference-a|Тарих һәм әлифбалар]]\n- [[vowels-and-consonants/ref-vowel-forms|Җәдиди ун сузык: язылыш рәвешләре]]\n- [[vowels-and-consonants/ref-consonant-exercises|Тартык язылышларына өстәмә күнегүләр]]\n- [[orthography/ref-03-extra-writing|Кагыйдәләргә өстәмә язу күнегүләре]]\n- [[reference-e|Алынмалар һәм сүзлекчә]]"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "id": "0000000000000014",
+      "fromNode": "0000000000000002",
+      "toNode": "0000000000000004",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "0000000000000015",
+      "fromNode": "0000000000000004",
+      "toNode": "0000000000000006",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "0000000000000016",
+      "fromNode": "0000000000000006",
+      "toNode": "0000000000000008",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "0000000000000017",
+      "fromNode": "0000000000000008",
+      "toNode": "000000000000000a",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "0000000000000018",
+      "fromNode": "000000000000000a",
+      "toNode": "000000000000000c",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "0000000000000019",
+      "fromNode": "000000000000000c",
+      "toNode": "000000000000000e",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "000000000000001a",
+      "fromNode": "000000000000000e",
+      "toNode": "0000000000000010",
+      "toEnd": "arrow"
+    }
+  ]
 }
