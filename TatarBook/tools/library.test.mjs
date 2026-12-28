@@ -83,10 +83,12 @@ test('initial library descriptor installs without rewriting core payloads; later
   const core = { ...prior, files: prior.files.filter(f => f.name !== 'library') };
   await writeFile(join(dir, 'manifest.json'), JSON.stringify(core, null, 2) + '\n');
   await rm(join(dir, 'library.json'), { force: true });
+  await rm(join(dir, 'library'), { recursive: true, force: true });
   const before = await Promise.all(['book','test','dictionary'].map(name => raw(dir,name)));
   const first = await inspectPublication(dir);
   assert.deepEqual(first.changes, ['library']);
-  assert.deepEqual(await preparePublication(dir, first), ['library.json','manifest.json']);
+  assert(first.newWorkNames.length > 0, 'Initial publication must stage actual immutable bodies');
+  assert.deepEqual(await preparePublication(dir, first), [...first.newWorkNames.map(name=>name+'.json'),'library.json','manifest.json']);
   const initial = JSON.parse(await raw(dir, 'manifest'));
   assert.equal(initial.version, nextVersion(core.version));
   assert.deepEqual(initial.files.filter(x => x.name !== 'library'), core.files);

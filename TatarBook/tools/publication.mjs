@@ -261,6 +261,7 @@ async function checkWorkDirectories(root, id) {
 // lightweight metadata in library.json, and each exact work at a hash path.
 async function splitLibrary(root, source, prior, originals) {
   const priorByID = new Map(), workFiles = {}, newWorkNames = [];
+  if (prior !== undefined) assert(Array.isArray(prior.works) && prior.works.length, 'Пустой предыдущий каталог');
   for (const descriptor of prior?.works ?? []) {
     validDescriptor(descriptor);
     assert(!priorByID.has(descriptor.id), 'Повтор ID произведения');
