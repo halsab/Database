@@ -1,4 +1,4 @@
-name: Reader page chrome exact check
+name: Reader page chrome merged dev check
 on:
   push:
     branches: [verify/reader-page-chrome-pinned]
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="e284d0d0da4052f318e79d094d5d975f938462cb"
+          app_sha="dbc5b8dc31b8406716012a40841d4cd56ad4ad61"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Pinned reader commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
