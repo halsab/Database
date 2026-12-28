@@ -103,5 +103,6 @@
   {"from":"b0242","to":"w05865","kind":"word","surface":"ضعيفلر","anchor":{"paragraph":0,"token":36}},
   {"from":"b0242","to":"w00179","kind":"word","surface":"رضامن","anchor":{"paragraph":0,"token":43}},
   {"from":"b0242","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":0,"token":50}},
-  {"from":"b0242","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":59}}
+  {"from":"b0242","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":59}},
+  {"to":"w06020","kind":"word","surface":"بس","anchor":{"paragraph":3,"token":10},"from":"b0224"}
 ]
