@@ -5,6 +5,8 @@ import { join, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
+import { validateWordAnchor } from './word-anchors.mjs';
+
 const names = ['book', 'test', 'dictionary'];
 const encode = value => JSON.stringify(value) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
@@ -127,10 +129,12 @@ export function validate({ book, test, dictionary }) {
   for (const link of book.links) {
     const source = ids.get(link.from);
     assert(source && ids.has(link.to) && ids.get(link.to).kind === link.kind && link.from !== link.to, 'Ссылка: ' + JSON.stringify(link));
-    const key = JSON.stringify([link.from, link.to, link.surface]);
+    const key = JSON.stringify([link.from, link.to, link.anchor === undefined ? link.surface : [link.anchor?.paragraph, link.anchor?.token]]);
     assert(!seen.has(key), 'Повтор ссылки: ' + key);
     seen.add(key);
-    if (link.surface !== undefined) {
+    if (link.anchor !== undefined) {
+      validateWordAnchor(link, source);
+    } else if (link.surface !== undefined) {
       assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
     }
   }
