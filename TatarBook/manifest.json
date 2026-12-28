@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.11",
+  "version": "0.0.12",
   "files": [
     {
       "name": "book",
       "path": "book.json",
-      "version": "0.1.75",
-      "sha256": "3d6f5a7e11516238cf9dd8c0ccbe95080d5a770b3cccac908bad256efbc62e78"
+      "version": "0.1.76",
+      "sha256": "322fdb8061c510a42d83ad02d528705902768683c6be85b8d7d3a54a335c6929"
     },
     {
       "name": "test",
