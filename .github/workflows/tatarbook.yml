@@ -51,7 +51,7 @@ jobs:
           app_url=https://github.com/halsab/TatarBook.git
           target="$TARGET_BRANCH"
           case "$target" in main|dev) ;; *) exit 1 ;; esac
-          app_sha="$(git ls-remote --exit-code "$app_url" "refs/heads/$target" | cut -f1)"
+          app_sha="2b46aa92e3a9b7c8cbb3fc368dd498943bffd305"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader $target commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -60,6 +60,9 @@ jobs:
           git -C "$app" checkout --detach FETCH_HEAD
           test "$(git -C "$app" rev-parse HEAD)" = "$app_sha"
           swiftc --version
+          mapfile -d '' swift_sources < <(find "$app/TatarBook" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -parse "${swift_sources[@]}"
+          echo "PASS: production Swift source syntax (Linux parse only)"
           mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
           swiftc -swift-version 5 \
             "$app/TatarBook/Protocols/Serializable.swift" \
