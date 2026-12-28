@@ -1,0 +1,32 @@
+name: Reproduce actual Pechan reader entrypoint
+on:
+  push:
+    branches: [verify/pechan-live-entrypoint]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Current and previous actual AppManager + URLSession
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for ref in 073fb69fc74fbf17e684b2cebc42eadb44ac48b3 2230339b8da0b2557034663afc6c3032e76366ac; do
+            app="$RUNNER_TEMP/app-$ref"
+            git init -q "$app"
+            git -C "$app" fetch --no-tags --depth=1 https://github.com/halsab/TatarBook.git "$ref"
+            git -C "$app" checkout --detach FETCH_HEAD
+            test "$(git -C "$app" rev-parse HEAD)" = "$ref"
+            shim="$RUNNER_TEMP/crypto-$ref"
+            mkdir -p "$shim"
+            swiftc -emit-module -emit-library -module-name CryptoKit "$app/scripts/linux/CryptoKit.swift" -emit-module-path "$shim/CryptoKit.swiftmodule" -o "$shim/libCryptoKit.so"
+            export LD_LIBRARY_PATH="$shim"
+            mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+            mapfile -d '' services < <(find "$app/TatarBook/Services" -maxdepth 1 -type f -name '*.swift' -print0 | sort -z)
+            swiftc -swift-version 5 -Onone -D DEBUG -I "$shim" -L "$shim" -lCryptoKit "$app/scripts/linux/ApplicationSupportDirectory.swift" "$app/TatarBook/Protocols/Serializable.swift" "$app/TatarBook/Helpers/SearchNormalization.swift" "${models[@]}" "${services[@]}" "$GITHUB_WORKSPACE/.github/workflows/pechan-live-check.swift" -o "$RUNNER_TEMP/check-$ref"
+            if [[ "$ref" == 2230339* ]]; then "$RUNNER_TEMP/check-$ref" --old; else "$RUNNER_TEMP/check-$ref"; fi
+          done
