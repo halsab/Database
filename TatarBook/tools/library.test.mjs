@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -49,6 +50,23 @@ async function copied(t) {
   return join(folder, 'TatarBook');
 }
 const raw = (folder, name) => readFile(join(folder, name + '.json'), 'utf8');
+
+test('schema requires exact descriptor/payload parity and unique required files', async () => {
+  const fixtures = JSON.parse(await readFile(join(root,'tools/contract-fixtures.json'),'utf8'));
+  const fixture = fixtures.find(f => f.id === 'library-valid-nested-links');
+  const files = ['book','test','dictionary','library'].map(name => ({ name, path: name + '.json', version:'1.0.0', sha256:'0'.repeat(64) }));
+  const packageData = { manifest:{schemaVersion:1,version:'1.0.0',files}, book:fixture.book, test:fixture.test, dictionary:fixture.dictionary,library:fixture.library };
+  const python = process.env.TATARBOOK_SCHEMA_PYTHON || 'python3';
+  const validate = data => execFileSync(python,[join(root,'tools/schema.py'),'--stdin'],{input:JSON.stringify(data),stdio:'pipe'});
+  assert.doesNotThrow(() => validate(packageData));
+  for (const mutate of [
+    p => p.manifest.files.push(p.manifest.files.at(-1)),
+    p => p.manifest.files = p.manifest.files.filter(f=>f.name!=='book'),
+    p => p.manifest.files.at(-1).path = 'book.json',
+    p => delete p.library,
+    p => p.manifest.files = p.manifest.files.filter(f=>f.name!=='library'),
+  ]) { const broken=structuredClone(packageData);mutate(broken);assert.throws(()=>validate(broken)); }
+});
 
 test('initial library descriptor installs without rewriting core payloads; later edits only library version', async t => {
   const dir = await copied(t);
