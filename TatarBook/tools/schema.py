@@ -1,5 +1,7 @@
-"""Validate the four static files as one JSON Schema document."""
+"""Validate the atomic package and all catalogued immutable work payloads."""
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
@@ -7,7 +9,37 @@ from jsonschema import Draft202012Validator
 root = Path(__file__).resolve().parents[1]
 schema = json.loads((root / "package.schema.json").read_text(encoding="utf-8"))
 Draft202012Validator.check_schema(schema)
-data = json.load(sys.stdin) if sys.argv[1:] == ["--stdin"] else {name: json.loads((root / (name + ".json")).read_text(encoding="utf-8"))
-        for name in schema["required"]}
+
+
+def expected_path(descriptor):
+    work_id, sha = descriptor["id"], descriptor["sha256"]
+    assert re.fullmatch(r"[a-z0-9][a-z0-9-]*", work_id) and re.fullmatch(r"[0-9a-f]{64}", sha)
+    expected = f"library/works/{work_id}/{sha}.json"
+    assert descriptor["path"] == expected, "Invalid immutable work path"
+    return expected
+
+
+if sys.argv[1:] == ["--stdin"]:
+    data = json.load(sys.stdin)
+else:
+    data = {name: json.loads((root / (name + ".json")).read_text(encoding="utf-8"))
+            for name in schema["required"]}
+    if (root / "library.json").exists():
+        data["library"] = json.loads((root / "library.json").read_text(encoding="utf-8"))
+        data["libraryWorks"] = []
+        for descriptor in data["library"]["works"]:
+            path = root / expected_path(descriptor)
+            assert path.resolve() == path, "Immutable work must be a regular file, not a symlink"
+            raw = path.read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == descriptor["sha256"], "Immutable work checksum mismatch"
+            data["libraryWorks"].append(json.loads(raw))
 Draft202012Validator(schema, format_checker=None).validate(data)
+if "library" in data:
+    descriptors = {d["id"]: d for d in data["library"]["works"]}
+    bodies = {b["id"]: b for b in data["libraryWorks"]}
+    assert len(descriptors) == len(data["library"]["works"]) and len(bodies) == len(data["libraryWorks"])
+    assert descriptors.keys() == bodies.keys(), "Library catalogue/body mismatch"
+    for work_id, descriptor in descriptors.items():
+        expected_path(descriptor)
+        assert descriptor["version"] == bodies[work_id]["version"], "Library body version mismatch"
 print("Package schema OK")

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lexicalTokens } from './word-anchors.mjs';
+import { libraryFromVault } from './library.mjs';
 
 // Authoring suggestions only. Normalization never enters the published
 // addresses. The suffix inventory follows lessons 31–39 and is deliberately
@@ -69,7 +70,8 @@ async function main() {
   const index = candidateIndex(dictionary.content);
   const argument = process.argv[2] ?? 'l101';
   const quizContext = argument === '--quiz-context';
-  const requested = quizContext ? process.argv[3] : argument;
+  const libraryContext = argument === '--library';
+  const requested = quizContext || libraryContext ? process.argv[3] : argument;
   function* walk(nodes) {
     for (const node of nodes) {
       yield node;
@@ -82,17 +84,28 @@ async function main() {
     blocks = test.content.flatMap(quiz => quiz.questions.flatMap(question =>
       (question.context ?? []).filter(block => !requested || [quiz.id, question.id, block.id].includes(requested))
         .map(block => ({ block, question: question.id }))));
+  } else if (libraryContext) {
+    const works = await libraryFromVault(resolve(root, 'source/library'));
+    function* paragraphs(sections) {
+      for (const section of sections) {
+        yield* section.paragraphs;
+        yield* paragraphs(section.sections ?? []);
+      }
+    }
+    blocks = works.flatMap(work => [...paragraphs(work.sections)]
+      .filter(paragraph => !requested || [work.id, paragraph.original.id].includes(requested))
+      .map(paragraph => ({ block: paragraph.original, work: work.id })));
   } else {
     const start = [...walk(book.content)].find(node => node.id === requested);
     if (!start) throw new Error('Нет главы или блока: ' + requested);
     blocks = [...walk([start])].map(block => ({ block }));
   }
-  for (const { block, question } of blocks) {
+  for (const { block, question, work } of blocks) {
     if (block.kind !== 'block' || block.text?.style !== 'arabic' || block.reveal) continue;
     for (const [paragraph, value] of (block.text.texts ?? []).entries()) {
       for (const [token, { surface }] of lexicalTokens(value).entries()) {
         const candidates = wordCandidates(surface, index);
-        if (candidates.length) console.log(JSON.stringify({ ...(question ? { question } : {}), block: block.id, paragraph, token, surface, candidates }));
+        if (candidates.length) console.log(JSON.stringify({ ...(question ? { question } : {}), ...(work ? { work } : {}), block: block.id, paragraph, token, surface, candidates }));
       }
     }
   }
