@@ -483,6 +483,15 @@
         "surface": {
           "type": "string",
           "minLength": 1
+        },
+        "anchor": {
+          "type": "object",
+          "properties": {
+            "paragraph": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "token": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "required": ["paragraph", "token"],
+          "additionalProperties": false
         }
       },
       "required": [
