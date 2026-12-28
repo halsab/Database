@@ -17,7 +17,20 @@ package = Draft202012Validator(schema)
 def package_for(x):
     names = ["book","test","dictionary"] + (["library"] if "library" in x else [])
     manifest={"schemaVersion":1,"version":"1.0.0","files":[{"name":n,"path":n+".json","version":"1.0.0","sha256":"0"*64} for n in names]}
-    return dict(manifest=manifest, **{n:x[n] for n in names})
+    result=dict(manifest=manifest, **{n:x[n] for n in names if n != "library"})
+    if "library" in x:
+        lib=x["library"]
+        if not isinstance(lib,dict):
+            result.update(library=lib,libraryWorks=[])
+            return result
+        descriptors,bodies=[],[]
+        for w in lib.get("works",[]):
+            d={k:w[k] for k in ("id","title","author","kind","level") if k in w}
+            d.update(version="1.0.0",path="library/works/"+w.get("id","")+"/"+"0"*64+".json",sha256="0"*64)
+            descriptors.append(d)
+            bodies.append(dict(id=w.get("id"),version="1.0.0",sections=w.get("sections"),links=lib.get("links",[])))
+        result.update(library=dict(version=lib.get("version"),works=descriptors),libraryWorks=bodies)
+    return result
 print(json.dumps([package.is_valid(package_for(x)) for x in json.load(sys.stdin)]))
 `, schemaFile], { input: JSON.stringify(fixtures), encoding: 'utf8' }));
 for (const [i, fixture] of fixtures.entries()) {

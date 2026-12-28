@@ -14,7 +14,9 @@ function* passages(sections) {
 }
 
 test('all published library vocabulary links resolve to exactly reviewed original passages and dictionary meanings', async () => {
-  const library = JSON.parse(await read('../library.json'));
+  const catalogue = JSON.parse(await read('../library.json'));
+  const works = await Promise.all(catalogue.works.map(async descriptor => ({ ...descriptor, ...JSON.parse(await read('../' + descriptor.path)) })));
+  const library = { works, links: works.flatMap(work => work.links) };
   const dictionary = JSON.parse(await read('../dictionary.json'));
   const owners = new Map(library.works.flatMap(work => [...passages(work.sections)].map(p => [p.original.id, { work, passage:p }])));
   const entries = new Set(dictionary.content.map(word=>word.id));

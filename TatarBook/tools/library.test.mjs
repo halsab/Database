@@ -57,7 +57,10 @@ test('schema requires exact descriptor/payload parity and unique required files'
   const fixtures = JSON.parse(await readFile(join(root,'tools/contract-fixtures.json'),'utf8'));
   const fixture = fixtures.find(f => f.id === 'library-valid-nested-links');
   const files = ['book','test','dictionary','library'].map(name => ({ name, path: name + '.json', version:'1.0.0', sha256:'0'.repeat(64) }));
-  const packageData = { manifest:{schemaVersion:1,version:'1.0.0',files}, book:fixture.book, test:fixture.test, dictionary:fixture.dictionary,library:fixture.library };
+  const work=fixture.library.works[0]; const {sections,...metadata}=work;
+  const descriptor={...metadata,version:'1.0.0',path:`library/works/${work.id}/${'0'.repeat(64)}.json`,sha256:'0'.repeat(64)};
+  const body={id:work.id,version:'1.0.0',sections,links:fixture.library.links};
+  const packageData = { manifest:{schemaVersion:1,version:'1.0.0',files}, book:fixture.book, test:fixture.test, dictionary:fixture.dictionary,library:{version:'1.0.0',works:[descriptor]},libraryWorks:[body] };
   const python = process.env.TATARBOOK_SCHEMA_PYTHON || 'python3';
   const validate = data => execFileSync(python,[join(root,'tools/schema.py'),'--stdin'],{input:JSON.stringify(data),stdio:'pipe'});
   assert.doesNotThrow(() => validate(packageData));
@@ -66,6 +69,9 @@ test('schema requires exact descriptor/payload parity and unique required files'
     p => p.manifest.files = p.manifest.files.filter(f=>f.name!=='book'),
     p => p.manifest.files.at(-1).path = 'book.json',
     p => delete p.library,
+    p => delete p.libraryWorks,
+    p => p.library.works[0].path='library/works/lib-other/'+ '0'.repeat(64)+'.json',
+    p => p.libraryWorks[0].version='1.0.1',
     p => p.manifest.files = p.manifest.files.filter(f=>f.name!=='library'),
   ]) { const broken=structuredClone(packageData);mutate(broken);assert.throws(()=>validate(broken)); }
 });
@@ -103,6 +109,24 @@ test('initial library descriptor installs without rewriting core payloads; later
   assert.deepEqual(next.files.filter(x=>x.name!=='library'), initial.files.filter(x=>x.name!=='library'));
   assert.deepEqual(await Promise.all(['book','test','dictionary'].map(name => raw(dir,name))), before);
   assert.deepEqual((await inspectPublication(dir)).changes, []);
+  const catalog=JSON.parse(await raw(dir,'library'));
+  const workID=file.slice(0,-3);
+  const priorWork=catalog.works.find(w=>w.id===workID);
+  const priorBytes=await readFile(join(dir,priorWork.path),'utf8');
+  // Deliberate fixture-only source edit in a literal reading, not its metadata.
+  const changed=await readFile(path,'utf8');
+  await writeFile(path,changed.replace(/(<!-- library:cyrillic -->\n)([^\n]*)(\n)/,(_,a,b,c)=>a+b+'!'+c));
+  const bodyUpdate=await inspectPublication(dir);
+  assert.deepEqual(bodyUpdate.changes,['library']);
+  assert.equal(bodyUpdate.newWorkNames.length,1);
+  await preparePublication(dir,bodyUpdate);
+  const newer=JSON.parse(await raw(dir,'library'));
+  const newWork=newer.works.find(w=>w.id===workID);
+  assert.equal(newWork.version,nextVersion(priorWork.version));
+  assert.notEqual(newWork.path,priorWork.path);
+  assert.equal(await readFile(join(dir,priorWork.path),'utf8'),priorBytes,'Old catalogue body must remain immutable and available');
+  assert.deepEqual(newer.works.filter(w=>w.id!==workID),catalog.works.filter(w=>w.id!==workID));
+  assert.deepEqual(await Promise.all(['book','test','dictionary'].map(name=>raw(dir,name))),before);
 });
 
 test('stale or orphaned library bytes cannot be silently published', async t => {
