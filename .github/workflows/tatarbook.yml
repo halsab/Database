@@ -70,6 +70,22 @@ jobs:
           "$RUNNER_TEMP/tatarbook-check-contract" \
             "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
             "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate book navigation and deferred search indexing (Linux)
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 6 -O \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/TatarBook/Services/AppLog.swift" \
+            "$app/scripts/linux/BookMarkdown.swift" \
+            "$app/TatarBook/Views/TabBar/Book/BookViewModel.swift" \
+            "$app/scripts/test-book-search.swift" \
+            -o "$RUNNER_TEMP/tatarbook-check-book-search"
+          "$RUNNER_TEMP/tatarbook-check-book-search" "$GITHUB_WORKSPACE/TatarBook"
       - name: Validate library reading state and anchors (Linux)
         if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
