@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "version": "0.0.12",
+  "files": [
+    {
+      "name": "book",
+      "path": "book.json",
+      "version": "0.1.76",
+      "sha256": "322fdb8061c510a42d83ad02d528705902768683c6be85b8d7d3a54a335c6929"
+    },
+    {
+      "name": "test",
+      "path": "test.json",
+      "version": "0.0.60",
+      "sha256": "bd5c718c4df0d12da47866a3b9cafe4709af2e3e3f657aca8d683951bd5360e7"
+    },
+    {
+      "name": "dictionary",
+      "path": "dictionary.json",
+      "version": "0.6.11",
+      "sha256": "9bc4706d434c235aece83289706814940df765ca621325c992700c0437d9c889"
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "textContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "footer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "enum": [
+            "arabic",
+            "ordered"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "title"
+          ]
+        },
+        {
+          "required": [
+            "texts"
+          ]
+        },
+        {
+          "required": [
+            "footer"
+          ]
+        }
+      ]
+    },
+    "text": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/textContent"
+        },
+        {
+          "properties": {
+            "style": {
+              "const": "arabic"
+            }
+          }
+        }
+      ]
+    },
+    "list": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/textContent"
+        },
+        {
+          "properties": {
+            "style": {
+              "const": "ordered"
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "style"
+            ]
+          },
+          "then": {
+            "required": [
+              "texts"
+            ],
+            "properties": {
+              "texts": {
+                "items": {
+                  "not": {
+                    "pattern": "^\\s*[0-9]+\\.\\s"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "table": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "head": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "head"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "kind": {
+              "const": "chapter"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contents": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              },
+              "minItems": 1
+            },
+            "role": {
+              "enum": [
+                "section",
+                "lesson",
+                "practice",
+                "answer",
+                "reading",
+                "reference"
+              ]
+            },
+            "revealFor": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "contents"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "const": "answer"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "revealFor"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "revealFor"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "kind": {
+              "const": "block"
+            },
+            "reveal": {
+              "enum": [
+                "answer",
+                "translation",
+                "hint"
+              ]
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "list": {
+              "$ref": "#/$defs/list"
+            },
+            "vTable": {
+              "$ref": "#/$defs/table"
+            },
+            "hTable": {
+              "$ref": "#/$defs/table"
+            },
+            "rule": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "revealFor": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "reveal": [
+              "revealFor"
+            ],
+            "revealFor": [
+              "reveal"
+            ]
+          },
+          "anyOf": [
+            {
+              "required": [
+                "text"
+              ]
+            },
+            {
+              "required": [
+                "list"
+              ]
+            },
+            {
+              "required": [
+                "vTable"
+              ]
+            },
+            {
+              "required": [
+                "hTable"
+              ]
+            },
+            {
+              "required": [
+                "rule"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isCorrect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "isCorrect"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "context": {
+          "$ref": "#/$defs/quizBlocks"
+        },
+        "prompt": {
+          "$ref": "#/$defs/quizBlocks"
+        },
+        "explanation": {
+          "$ref": "#/$defs/quizBlocks"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "prompt",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "rules",
+            "reading"
+          ]
+        },
+        "topic": {
+          "enum": [
+            "alphabet",
+            "vowels",
+            "consonants",
+            "orthography",
+            "affixes",
+            "loanwords",
+            "decoding",
+            "comprehension",
+            "historical"
+          ]
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "topic",
+        "questions"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "category": {
+            "const": "reading"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "level"
+        ],
+        "properties": {
+          "topic": {
+            "enum": [
+              "decoding",
+              "comprehension",
+              "historical"
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "level"
+          ]
+        },
+        "properties": {
+          "topic": {
+            "enum": [
+              "alphabet",
+              "vowels",
+              "consonants",
+              "orthography",
+              "affixes",
+              "loanwords"
+            ]
+          }
+        }
+      }
+    },
+    "word": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "tatar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oldTatar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ru": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "readingTt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanationTt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "tatar",
+        "oldTatar"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "chapter",
+            "block",
+            "test",
+            "question",
+            "word"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor": {
+          "type": "object",
+          "properties": {
+            "paragraph": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "token": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "required": ["paragraph", "token"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "quizBlocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/node"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "block"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reveal"
+                  ]
+                },
+                {
+                  "required": [
+                    "revealFor"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "book",
+                  "test",
+                  "dictionary"
+                ]
+              },
+              "path": {
+                "enum": [
+                  "book.json",
+                  "test.json",
+                  "dictionary.json"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "path",
+              "version",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "book": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node",
+            "properties": {
+              "kind": {
+                "const": "chapter"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "version",
+        "content",
+        "links"
+      ],
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "version",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "dictionary": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "version",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "manifest",
+    "book",
+    "test",
+    "dictionary"
+  ],
+  "additionalProperties": false
+}

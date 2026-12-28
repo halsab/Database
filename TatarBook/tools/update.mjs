@@ -1,8 +1,9 @@
+import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { appendFile, readFile, unlink, writeFile } from 'node:fs/promises';
+import { appendFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeTsvCell, dictionaryFromTsv } from './content.mjs';
+import { encodeTsvCell, dictionaryFromTsv, dictionaryHeader, readUtf8 } from './content.mjs';
 import { inspectPublication, preparePublication, preview } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +16,7 @@ const help = [
   '  node TatarBook/tools/update.mjs preview',
   '  node TatarBook/tools/update.mjs prepare',
   '',
-  'prepare готовит файлы локально; не выполняет git push и не трогает test.json.',
+  'prepare готовит файлы локально; не выполняет git push.',
 ].join('\n');
 
 if (command === 'new-chapter' && args.length === 2) {
@@ -27,10 +28,10 @@ if (command === 'new-chapter' && args.length === 2) {
   const book = resolve(source, 'book');
   const path = resolve(book, slug + '.md');
   const index = resolve(book, 'index.md');
-  const old = await readFile(index, 'utf8');
+  const old = await readUtf8(index);
   assert.ok(old.endsWith('\n'), 'Добавьте перенос строки в конец оглавления');
   assert.ok(!old.includes('](' + slug + '.md)'));
-  await writeFile(path, '# ' + title + '\n\n<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:draft -->\n\n<!-- tatarbook:entry -->\n<!-- tatarbook:text -->\n', { flag: 'wx' });
+  await writeFile(path, '# ' + title + '\n<!-- tatarbook:id l-' + randomUUID() + ' -->\n\n<!-- source: укажите издание и страницу или ссылку -->\n<!-- tatarbook:draft -->\n\n<!-- tatarbook:entry b-' + randomUUID() + ' -->\n<!-- tatarbook:text -->\n', { flag: 'wx' });
   try {
     await appendFile(index, '- [' + title + '](' + slug + '.md)\n');
   } catch (err) {
@@ -43,13 +44,14 @@ if (command === 'new-chapter' && args.length === 2) {
   const [tatar, oldTatar] = args;
   assert.ok(tatar.trim() && oldTatar.trim(), 'Оба написания обязательны');
   const path = resolve(source, 'dictionary.tsv');
-  const old = await readFile(path, 'utf8');
+  const old = await readUtf8(path);
   if (dictionaryFromTsv(old).some((item) => item.tatar === tatar && item.oldTatar === oldTatar)) {
     console.log('Такая пара уже есть. Словарь не изменён.');
   } else {
-    const cells = [tatar, oldTatar].map(encodeTsvCell);
-    if (['tatar\toldTatar\tru', 'tatar\toldTatar\tru\texplanationRu', 'tatar\toldTatar\tru\texplanationTt', 'tatar\toldTatar\tru\texplanationTt\treadingTt'].includes(old.split(/\r?\n/, 1)[0])) cells.push('null');
-    await appendFile(path, (old.endsWith('\n') ? '' : '\n') + cells.join('\t') + '\n');
+    const cells = ['w-' + randomUUID(), encodeTsvCell(tatar), encodeTsvCell(oldTatar), 'null'];
+    const row = cells.join('\t');
+    dictionaryFromTsv(dictionaryHeader + '\n' + row + '\n');
+    await appendFile(path, (old.endsWith('\n') ? '' : '\n') + row + '\n');
     console.log('Пара добавлена в TatarBook/source/dictionary.tsv. Укажите источник в PR.');
   }
 } else if ((command === 'preview' || command === 'prepare') && !args.length) {

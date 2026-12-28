@@ -1,10 +1,31 @@
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const marker = (name) => '<!-- tatarbook:' + name + ' -->';
-const entry = marker('entry');
+
 const kinds = ['text', 'list', 'hTable', 'vTable', 'rule', 'child'];
 const basename = /^(?:[a-z0-9][a-z0-9-]*\/)*[a-z0-9][a-z0-9-]*\.md$/;
+
+export const visibleString = value => typeof value === 'string' &&
+  value.replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, '').length > 0;
+
+export const visibleChoice = value => value.normalize('NFC')
+  .replace(/[\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, c => /\p{White_Space}/u.test(c) ? ' ' : '')
+  .replace(/\p{White_Space}+/gu, ' ').trim().normalize('NFC');
+
+// Keep valid Unicode unchanged; never silently replace malformed UTF-8 bytes.
+export function decodeUtf8(bytes, filename) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch (error) {
+    throw new Error(filename + ': некорректный UTF-8', { cause: error });
+  }
+}
+export async function readUtf8(file) {
+  return decodeUtf8(await readFile(file), String(file));
+}
+const absoluteFolder = folder => resolve(folder instanceof URL ? fileURLToPath(folder) : folder);
 
 function requireContent(condition, hint) {
   if (!condition) throw new Error(hint);
@@ -67,35 +88,32 @@ function readRussianGlosses(cell, hint) {
   return glosses;
 }
 
+export const dictionaryHeader = 'id\ttatar\toldTatar\tru\texplanationTt\treadingTt';
+
 export function dictionaryFromTsv(input) {
   const lines = normalizedLines(input);
   if (lines.at(-1) === '') lines.pop();
-  const header = lines.shift();
-  const withReading = header === 'tatar\toldTatar\tru\texplanationTt\treadingTt';
-  const explanationField =
-    header === 'tatar\toldTatar\tru\texplanationRu' ? 'explanationRu' :
-      header === 'tatar\toldTatar\tru\texplanationTt' || withReading ? 'explanationTt' : null;
-  const withRu = header === 'tatar\toldTatar\tru' || explanationField !== null;
-  requireContent(header === 'tatar\toldTatar' || withRu, 'Словарь: ожидаются tatar, oldTatar и необязательные столбцы ru, explanationTt (прежний explanationRu) и readingTt после explanationTt');
+  requireContent(lines.shift() === dictionaryHeader, 'Словарь: ожидается ' + dictionaryHeader);
   requireContent(lines.length > 0, 'Словарь не может быть пустым');
+  const ids = new Set();
   return lines.map((row, i) => {
-    const fields = row.split('\t');
+    const [id, tatar, oldTatar, ru, explanation, reading, ...extra] = row.split('\t');
     const hint = 'dictionary.tsv:' + (i + 2);
-    requireContent(fields.length === (withRu ? 3 : 2) || (explanationField && fields.length === 4) ||
-      (withReading && fields.length === 5), hint + ': неверное число ячеек');
-    const entry = { tatar: decodeCell(fields[0], hint), oldTatar: decodeCell(fields[1], hint) };
-    if (withRu && fields[2] !== '' && fields[2] !== 'null') entry.ru = readRussianGlosses(fields[2], hint);
-    const explanation = fields[3];
-    if (explanationField && explanation !== undefined && explanation !== '') {
+    requireContent(/^[a-z0-9][a-z0-9-]*$/.test(id) && !ids.has(id), hint + ': неверный или повторный ID');
+    ids.add(id);
+    requireContent(ru !== undefined && !extra.length, hint + ': неверное число ячеек');
+    const entry = { id, tatar: decodeCell(tatar, hint), oldTatar: decodeCell(oldTatar, hint) };
+    requireContent(visibleString(entry.tatar) && visibleString(entry.oldTatar), hint + ': пустое написание');
+    if (ru !== '' && ru !== 'null') entry.ru = readRussianGlosses(ru, hint);
+    if (explanation !== undefined && explanation !== '') {
       requireContent(
-        (explanationField === 'explanationTt' || entry.ru) && explanation === explanation.trim() && explanation.length <= 420 &&
+        explanation === explanation.trim() && explanation.length <= 420 &&
           /\p{Script=Cyrillic}/u.test(explanation) && !/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(explanation),
-        hint + ': ' + explanationField + ' — краткий текст в одну строку без управляющих символов; старый explanationRu требует ru',
+        hint + ': explanationTt — краткий текст в одну строку без управляющих символов',
       );
-      entry[explanationField] = explanation;
+      entry.explanationTt = explanation;
     }
-    const reading = fields[4];
-    if (withReading && reading !== undefined && reading !== '') {
+    if (reading !== undefined && reading !== '') {
       requireContent(
         reading === reading.trim() && reading.length <= 180 &&
           /\p{Script=Cyrillic}/u.test(reading) &&
@@ -135,22 +153,34 @@ function paragraphs(lines, hint) {
 
 function textBlock(lines, kind, hint) {
   const result = {};
-  if (lines[0]?.startsWith('## ')) result.title = lines.shift().slice(3);
+  if (lines[0]?.startsWith('## ')) {
+    result.title = lines.shift().slice(3);
+    requireContent(visibleString(result.title), hint + ': пустой заголовок блока');
+  }
   lines = body(lines);
   const arabic = kind === 'text' && lines[0] === marker('style-arabic');
   if (arabic) lines = body(lines.slice(1));
   if (kind === 'text' && lines.at(-1)?.startsWith('> ')) {
     result.footer = lines.pop().slice(2);
+    requireContent(visibleString(result.footer), hint + ': пустая подпись блока');
     lines = body(lines);
   }
   if (lines.length > 0) {
     if (kind === 'list') {
-      requireContent(lines.every((l) => /^- .+/.test(l)), hint + ': список должен начинаться с "- " в каждой строке');
-      result.texts = lines.map((l) => l.slice(2));
+      if (lines.every(line => /^- .+/.test(line))) {
+        result.texts = lines.map(line => line.slice(2));
+      } else {
+        requireContent(lines.every((line, index) => line.startsWith(`${index + 1}. `)),
+          hint + ': список должен состоять из пунктов "- " или последовательных "1. ", "2. ", …');
+        result.texts = lines.map((line, index) => line.slice(`${index + 1}. `.length));
+        requireContent(result.texts.every(value => visibleString(value) && !/^\s*[0-9]+\.\s/.test(value)),
+          hint + ': пустой пункт или повтор номера в нумерованном списке');
+        result.style = 'ordered';
+      }
     } else result.texts = paragraphs(lines, hint);
   }
   if (arabic) result.style = 'arabic';
-  requireContent(Object.keys(result).length > 0, hint + ': пустой блок');
+  requireContent([result.title, result.footer, ...(result.texts ?? [])].some(value => value?.trim()), hint + ': пустой блок');
   return result;
 }
 
@@ -162,36 +192,146 @@ function tableBlock(lines, hint) {
   });
 }
 
-export async function bookFromVault(folder) {
-  const base = await realpath(folder);
+// The same block parser serves textbook entries and quiz passages/prompts.
+function contentBlock(fields, blockID, hint, reveal, revealFor) {
+  requireContent(blockID && fields.size, hint + ': отсутствует ID или содержимое блока');
+  const result = { id: blockID, kind: 'block', ...(reveal ? { reveal, revealFor } : {}) };
+  for (const [kind, field] of fields) {
+    const lines = body(field);
+    if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
+    else if (kind === 'rule') {
+      requireContent(lines.some(line => line.trim()), hint + ': пустое правило');
+      result[kind] = paragraphs(lines, hint);
+    } else result[kind] = tableBlock(lines, hint);
+  }
+  return result;
+}
+
+const quizCatalog = {
+  rules: ['alphabet', 'vowels', 'consonants', 'orthography', 'affixes', 'loanwords'],
+  reading: ['decoding', 'comprehension', 'historical'],
+};
+
+export function validQuizCatalog(quiz) {
+  return Object.hasOwn(quizCatalog, quiz.category) &&
+    quizCatalog[quiz.category].includes(quiz.topic) &&
+    (quiz.category === 'reading' ? [1, 2, 3].includes(quiz.level) : quiz.level === undefined);
+}
+
+function quizBlocks(lines, hint) {
+  const entries = [];
+  let fields, part;
+  for (const line of lines) {
+    const entry = /^<!-- tatarbook:entry ([a-z0-9][a-z0-9-]*) -->$/.exec(line);
+    if (entry) {
+      fields = new Map();
+      entries.push([entry[1], fields]);
+      part = undefined;
+      continue;
+    }
+    const kind = kinds.find(k => k !== 'child' && marker(k) === line);
+    if (kind) {
+      requireContent(fields && !fields.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
+      part = [];
+      fields.set(kind, part);
+      continue;
+    }
+    requireContent((part || line === '') && !/^<!-- tatarbook:(?:entry|reveal|child)/.test(line),
+      hint + ': неверный блок задания');
+    part?.push(line);
+  }
+  requireContent(entries.length, hint + ': пустой раздел задания');
+  return entries.map(([id, fields]) => contentBlock(fields, id, hint));
+}
+
+function quizQuestion(section, file) {
+  const id = /^([a-z0-9][a-z0-9-]*)\n\n/.exec(section);
+  requireContent(id, file + ': неверный вопрос');
+  const hint = file + ': ' + id[1];
+  const sections = section.slice(id[0].length).split(/^<!-- quiz:(context|prompt|explanation|options) -->\n/m);
+  requireContent(sections[0] === '' && sections.length % 2 === 1, hint + ': неверный раздел вопроса');
+  const parts = new Map();
+  for (let i = 1; i < sections.length; i += 2) {
+    const name = sections[i];
+    requireContent(!parts.has(name), hint + ': повтор раздела ' + name);
+    parts.set(name, sections[i + 1].trimEnd());
+  }
+  const expected = [...(parts.has('context') ? ['context'] : []), 'prompt',
+    ...(parts.has('explanation') ? ['explanation'] : []), 'options'];
+  requireContent(expected.join(',') === [...parts.keys()].join(','), hint + ': неверный порядок разделов вопроса');
+  const options = parts.get('options').split(/\n(?=- )/).map(line => {
+    const option = /^- \[([ x])\] <!-- ([a-z0-9-]+) --> (.+(?:\n  .*)*)$/.exec(line);
+    requireContent(option && !/^\s+[-*+]\s+\[[^\]\n]*\]/m.test(option[3]), hint + ': неверный ответ');
+    return { id: option[2], text: option[3].replaceAll('\n  ', '\n'), isCorrect: option[1] === 'x' };
+  });
+  const result = { id: id[1] };
+  for (const name of ['context', 'prompt', 'explanation']) {
+    if (parts.has(name)) result[name] = quizBlocks(normalizedLines(parts.get(name)), hint + ': ' + name);
+  }
+  result.options = options;
+  return result;
+}
+
+export async function bookFromVault(folder, captured) {
+  const base = captured ? absoluteFolder(folder) : await realpath(folder);
   const seen = new Set();
 
   async function safeRead(file) {
-    const full = await realpath(file);
+    const full = captured ? file : await realpath(file);
     const rel = relative(base, full);
     requireContent(rel && !isAbsolute(rel) && !rel.startsWith('..' + sep) && rel !== '..', 'Ссылка должна оставаться внутри book/');
     requireContent(full === file, 'Символьные ссылки не поддерживаются');
     requireContent(!seen.has(full), 'Повтор или цикл ссылки: ' + rel);
     seen.add(full);
-    return normalizedLines(await readFile(full, 'utf8'));
+    const text = captured ? captured.get(full) : await readUtf8(full);
+    requireContent(text !== undefined, 'Файл отсутствует в снимке: ' + rel);
+    return normalizedLines(text);
   }
 
   async function chapter(file, expectedTitle) {
     const hint = relative(base, file);
     const lines = await safeRead(file);
+    requireContent(!lines.includes('<!-- tatarbook:draft -->'), hint + ': незавершённый черновик');
     const heading = lines.shift();
     requireContent(heading === '# ' + expectedTitle, hint + ': заголовок должен совпадать с оглавлением');
+    const id = /^<!-- tatarbook:id ([a-z0-9-]+) -->$/.exec(lines[0])?.[1];
+    requireContent(id, hint + ': отсутствует ID главы');
+    lines.shift();
+    const role = /^<!-- tatarbook:role (section|lesson|practice|answer|reading|reference) -->$/.exec(lines[0])?.[1];
+    if (role) lines.shift();
+    const revealFor = /^<!-- tatarbook:reveal-for ([a-z0-9][a-z0-9-]*) -->$/.exec(lines[0])?.[1];
+    if (revealFor) lines.shift();
+    requireContent((role === 'answer') === Boolean(revealFor), hint + ': reveal-for обязателен только для главы answer');
     const entries = [];
-    let parts, part;
+    let parts, part, currentEntry;
     for (const line of lines) {
-      if (line === '<!-- tatarbook:draft -->') throw new Error(hint + ': незавершённый черновик');
-      if (/^<!-- source: .+ -->$/.test(line) && !parts) continue;
-      if (line === entry) {
+      if (/^<!-- source: .+ -->$/.test(line) && !parts) {
+        requireContent(line !== '<!-- source: укажите издание и страницу или ссылку -->', hint + ': заполните источник');
+        continue;
+      }
+      const entry = /^<!-- tatarbook:entry(?: ([a-z0-9-]+))? -->$/.exec(line);
+      if (entry) {
         parts = new Map();
-        entries.push(parts);
+        currentEntry = { fields: parts, blockID: entry[1] };
+        entries.push(currentEntry);
         part = undefined;
         continue;
       }
+      const reveal = /^<!-- tatarbook:reveal (answer|translation|hint) -->$/.exec(line)?.[1];
+      if (reveal) {
+        requireContent(currentEntry?.blockID && !currentEntry.reveal && !parts.size,
+          hint + ': reveal должен быть указан один раз после ID блока и до его содержимого');
+        currentEntry.reveal = reveal;
+        continue;
+      }
+      const anchor = /^<!-- tatarbook:reveal-for ([a-z0-9][a-z0-9-]*) -->$/.exec(line)?.[1];
+      if (anchor) {
+        requireContent(currentEntry?.reveal && !currentEntry.revealFor && !parts.size,
+          hint + ': reveal-for следует один раз после reveal и перед содержимым');
+        currentEntry.revealFor = anchor;
+        continue;
+      }
+      requireContent(!line.startsWith('<!-- tatarbook:reveal'), hint + ': неизвестный вид reveal');
       const kind = kinds.find((k) => marker(k) === line);
       if (kind) {
         requireContent(parts && !parts.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
@@ -204,27 +344,23 @@ export async function bookFromVault(folder) {
     }
     requireContent(entries.length > 0, hint + ': глава без записей');
     const contents = [];
-    for (const fields of entries) {
+    for (const { fields, blockID, reveal, revealFor } of entries) {
       requireContent(fields.size > 0, hint + ': пустая запись');
       if (fields.has('child')) {
         const child = body(fields.get('child'));
-        requireContent(fields.size === 1 && child.length === 1, hint + ': подраздел — одна локальная ссылка');
+        requireContent(!blockID && fields.size === 1 && child.length === 1, hint + ': подраздел — одна локальная ссылка');
         const link = linkFromLine(child[0], hint);
         contents.push(await chapter(resolve(dirname(file), link.path), link.title));
         continue;
       }
-      const result = {};
-      for (const [kind, field] of fields) {
-        const lines = body(field);
-        if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
-        else if (kind === 'rule') {
-          requireContent(lines.length > 0, hint + ': пустое правило');
-          result[kind] = paragraphs(lines, hint);
-        } else result[kind] = tableBlock(lines, hint);
-      }
-      contents.push(result);
+      requireContent(blockID, hint + ': отсутствует ID блока');
+      requireContent(Boolean(reveal) === Boolean(revealFor), hint + ': reveal требует явный reveal-for');
+      contents.push(contentBlock(fields, blockID, hint, reveal, revealFor));
     }
-    return { title: expectedTitle, contents };
+    if (role && ['lesson', 'practice', 'reading'].includes(role)) {
+      requireContent(contents.some(item => item.kind === 'block' && !item.reveal), hint + ': у урока нет материала');
+    }
+    return { id, kind: 'chapter', ...(role ? { role } : {}), ...(revealFor ? { revealFor } : {}), title: expectedTitle, contents };
   }
 
   const root = resolve(base, 'index.md');
@@ -237,8 +373,34 @@ export async function bookFromVault(folder) {
     content.push(await chapter(resolve(base, link.path), link.title));
   }
   requireContent(content.length > 0, 'Пустое оглавление');
-  for (const file of await readdir(base, { recursive: true })) {
+  const files = captured ? [...captured.keys()].map(file => relative(base, file)) : await readdir(base, { recursive: true });
+  for (const file of files) {
     if (file.endsWith('.md')) requireContent(seen.has(resolve(base, file)), 'Глава не включена в оглавление: ' + file);
   }
   return content;
+}
+
+export async function testsFromVault(folder, captured) {
+  const base = absoluteFolder(folder);
+  const files = captured ? [...captured.keys()].map(file => relative(base, file)) :
+    (await readdir(base, { recursive: true, withFileTypes: true })).filter(file => file.name.endsWith('.md')).map(file => {
+      requireContent(file.isFile(), file.name + ': нужен обычный файл');
+      return relative(base, resolve(file.parentPath, file.name));
+    });
+  requireContent(files.every(file => dirname(file) === '.'),
+    'Тесты: все Markdown-наборы должны находиться непосредственно в source/tests/');
+  const names = files.sort();
+  return Promise.all(names.map(async file => {
+    const path = resolve(base, file);
+    requireContent(captured || await realpath(path) === path, file + ': ссылка');
+    const [header, ...sections] = (captured ? captured.get(path) : await readUtf8(path))
+      .replaceAll('\r\n', '\n').trimEnd().split(/\n\n## (?=[a-z0-9][a-z0-9-]*\n\n<!-- quiz:)/);
+    const title = /^# (.+)\n<!-- test ([a-z0-9-]+) -->\n<!-- quiz:catalog (rules|reading) ([a-z]+)(?: ([123]))? -->$/.exec(header);
+    requireContent(title && sections.length, file + ': заголовок теста или вопросы');
+    const quiz = { id: title[2], name: title[1], category: title[3], topic: title[4],
+      ...(title[5] ? { level: Number(title[5]) } : {}) };
+    requireContent(validQuizCatalog(quiz), file + ': неверная категория, тема или уровень');
+    quiz.questions = sections.map(section => quizQuestion(section, file));
+    return quiz;
+  }));
 }

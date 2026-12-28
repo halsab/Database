@@ -1,0 +1,72 @@
+name: TatarBook course
+on:
+  push:
+    branches: [dev, main]
+    paths: ['TatarBook/**', '.github/workflows/tatarbook.yml']
+  pull_request:
+    paths: ['TatarBook/**', '.github/workflows/tatarbook.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install jsonschema==4.23.0
+          echo "TATARBOOK_SCHEMA_PYTHON=$RUNNER_TEMP/schema/bin/python" >> "$GITHUB_ENV"
+      - name: Check chapter provenance
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node TatarBook/tools/chapter-sources.mjs "$BASE_SHA"
+          fi
+      - run: node TatarBook/tools/generate.mjs --check
+      - run: node --test TatarBook/tools/*.test.mjs
+      - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py
+      - name: Validate with the actual dev reader
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        shell: bash
+        run: |
+          app_url=https://github.com/halsab/TatarBook.git
+          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
+          [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "Reader dev commit: $app_sha"
+          app="$RUNNER_TEMP/tatarbook-reader"
+          git init -q "$app"
+          git -C "$app" fetch --no-tags --depth=1 "$app_url" "$app_sha"
+          git -C "$app" checkout --detach FETCH_HEAD
+          test "$(git -C "$app" rev-parse HEAD)" = "$app_sha"
+          swiftc --version
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/scripts/test-contract.swift" \
+            -o "$RUNNER_TEMP/tatarbook-check-contract"
+          "$RUNNER_TEMP/tatarbook-check-contract" \
+            "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
+            "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate learning and exam session logic (Linux)
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/TatarBook/Views/TabBar/Test/Content/TestGameViewModel.swift" \
+            "$app/scripts/test-grading.swift" -o "$RUNNER_TEMP/tatarbook-check-quiz"
+          "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/test.json"

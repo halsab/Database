@@ -1,0 +1,7507 @@
+[
+  {
+    "id": "omitted-optional-mixed-scripts",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "visible-canonical-distinct",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "и⁠",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "visible-exact-surface",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": " тест"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "invisible-whitespace-surface",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": " "
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "invisible-bidi-surface",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "⁧"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "canonical-duplicate-after-strip",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "и⁠̆",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "root-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "b1",
+          "kind": "block",
+          "text": {
+            "title": "Сүз",
+            "texts": [
+              "⁧ب⁩ тест"
+            ]
+          },
+          "vTable": [
+            {
+              "head": "б"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-role",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "role": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-title",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": null,
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-text",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "text": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-list",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "list": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-vTable",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "vTable": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-hTable",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "hTable": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-rule",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "rule": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-contents",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-reveal",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "reveal": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-root-revealFor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ],
+          "revealFor": null
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-role",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "role": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-title",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "title": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-list",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "list": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-vTable",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-hTable",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "hTable": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-rule",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "rule": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-contents",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "contents": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-reveal",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "reveal": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-revealFor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "revealFor": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-block-text",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": null,
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-text-title",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": null,
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-text-texts",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": null
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-text-footer",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ],
+                "footer": null
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-text-style",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ],
+                "style": null
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-table-rows",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б",
+                  "rows": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-link-surface",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": null
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-word-ru",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب",
+          "ru": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-word-explanationTt",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب",
+          "explanationTt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-word-readingTt",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب",
+          "readingTt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "list-style-ordered",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "title": "Сораулар",
+                "texts": [
+                  "Сүз",
+                  "⁧ب⁩ укы."
+                ],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "list-style-bullet",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "Сүз",
+                  "Тагын бер сүз"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "text-style-arabic",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "⁧ب⁩ тест"
+                ],
+                "style": "arabic"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-text-style-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "Сүз"
+                ],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "arabic-list-style-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "Сүз"
+                ],
+                "style": "arabic"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "unknown-list-style-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "Сүз"
+                ],
+                "style": "numbered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-list-without-items-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "title": "Сораулар",
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-list-empty-items-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-list-duplicate-prefix-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "1. Сүз"
+                ],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-list-invisible-item-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "⁧"
+                ],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordered-list-decimal-content-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "list": {
+                "texts": [
+                  "1.5 санын укы."
+                ],
+                "style": "ordered"
+              }
+            }
+          ]
+        }
+      ],
+      "links": []
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "decoding",
+          "level": 1
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-and-explanation-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-context",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "ب"
+                    ],
+                    "style": "arabic"
+                  }
+                }
+              ],
+              "explanation": [
+                {
+                  "id": "q1-explanation",
+                  "kind": "block",
+                  "list": {
+                    "texts": [
+                      "Rule",
+                      "Example"
+                    ],
+                    "style": "ordered"
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-rich-shared-block-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  },
+                  "vTable": [
+                    {
+                      "head": "Example",
+                      "rows": [
+                        "ب",
+                        "ت"
+                      ]
+                    }
+                  ],
+                  "rule": [
+                    "Rule"
+                  ]
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-category-topic-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "historical"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-missing",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-null",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical",
+          "level": null
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-out-of-range",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical",
+          "level": 4
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-rules-level-not-allowed",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet",
+          "level": 1
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-prompt-empty",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": []
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-null",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": null
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-explanation-empty",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "explanation": []
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-chapter-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-chapter",
+                  "kind": "chapter",
+                  "title": "Not a quiz block",
+                  "contents": [
+                    {
+                      "id": "q1-context",
+                      "kind": "block",
+                      "text": {
+                        "texts": [
+                          "Text"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-reveal-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  },
+                  "reveal": "answer",
+                  "revealFor": "b1"
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-duplicate-id-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Context"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-duplicate-book-id-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "b1",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Context"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-invisible-prompt-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "‏"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-multi-and-repeat",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w2",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 4
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w3",
+          "kind": "word",
+          "surface": "تكبرله‌نب",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-exact-graphemes",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "أثار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "آثـار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 2
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-whole-token-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبت",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-stale-token",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 2
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-stale-paragraph",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 2,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-canonical-variant",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "أثار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-joiner-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "تكبرلهنب",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-diacritic-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-number-rejected",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "٧",
+          "anchor": {
+            "paragraph": 0,
+            "token": 1
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-duplicate-target",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-no-surface",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-null-anchor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": null
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-negative-anchor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": -1
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-non-arabic-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-reveal-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "owner",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "Уку"
+                ]
+              }
+            },
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "reveal": "answer",
+              "revealFor": "owner"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-reveal-chapter",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "owner",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "Уку"
+                ]
+              }
+            },
+            {
+              "id": "ans",
+              "kind": "chapter",
+              "title": "Ответ",
+              "role": "answer",
+              "revealFor": "owner",
+              "contents": [
+                {
+                  "id": "b1",
+                  "kind": "block",
+                  "text": {
+                    "style": "arabic",
+                    "texts": [
+                      "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                      "⁧أثار و آثـار.⁩"
+                    ]
+                  },
+                  "vTable": [
+                    {
+                      "head": "б"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-unknown-target",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "missing",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-wrong-kind",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "l1",
+          "kind": "chapter",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-quiz-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "q1-prompt",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "style": "arabic",
+                    "texts": [
+                      "⁧نَوبتنده⁩"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  }
+]

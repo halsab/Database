@@ -1,0 +1,4 @@
+# The manifest covers exact UTF-8 bytes, including the final LF.
+/*.json text eol=lf
+/source/**/*.md text eol=lf
+/source/dictionary.tsv text eol=lf
