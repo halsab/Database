@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="19e73861df692533bb2dd28af963716e377240b3"
+          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader dev commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -108,5 +108,3 @@ jobs:
             echo 'Unexpected Debug diagnostics in Release' >&2
             exit 1
           fi
-          # Temporary preflight: current main and dev package bytes are identical.
-          "$RUNNER_TEMP/tatarbook-check-loader-release" "$GITHUB_WORKSPACE/TatarBook" --live
