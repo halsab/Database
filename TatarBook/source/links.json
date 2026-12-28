@@ -94,5 +94,14 @@
   {"from":"b0222","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":2,"token":33}},
   {"from":"b0222","to":"w04847","kind":"word","surface":"راضى","anchor":{"paragraph":2,"token":28}},
   {"from":"b0230","to":"w00479","kind":"word","surface":"نوبتنده","anchor":{"paragraph":0,"token":46}},
-  {"from":"b0230","to":"w00107","kind":"word","surface":"مظلوم","anchor":{"paragraph":0,"token":71}}
+  {"from":"b0230","to":"w00107","kind":"word","surface":"مظلوم","anchor":{"paragraph":0,"token":71}},
+  {"from":"b0232","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":9}},
+  {"from":"b0232","to":"w05335","kind":"word","surface":"سفر","anchor":{"paragraph":0,"token":90}},
+  {"from":"b0234","to":"w02704","kind":"word","surface":"غيرتليروك","anchor":{"paragraph":0,"token":56}},
+  {"from":"b0242","to":"w01611","kind":"word","surface":"لاچن","anchor":{"paragraph":0,"token":14}},
+  {"from":"b0242","to":"w01611","kind":"word","surface":"لاچن","anchor":{"paragraph":0,"token":25}},
+  {"from":"b0242","to":"w05865","kind":"word","surface":"ضعيفلر","anchor":{"paragraph":0,"token":36}},
+  {"from":"b0242","to":"w00179","kind":"word","surface":"رضامن","anchor":{"paragraph":0,"token":43}},
+  {"from":"b0242","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":0,"token":50}},
+  {"from":"b0242","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":59}}
 ]
