@@ -1,4 +1,4 @@
-name: Reader compact labels exact check
+name: Reader compact labels merged dev check
 on:
   push:
     branches: [verify/reader-compact-labels-pinned]
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="efdfdca1b0b8c448d03fed7276d187192ac8517c"
+          app_sha="3f01bcd1908dd32a52456a5755a30ead7a5cbdb3"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Pinned reader commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
