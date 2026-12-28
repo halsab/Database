@@ -5471,5 +5471,2037 @@
         }
       ]
     }
+  },
+  {
+    "id": "inline-word-multi-and-repeat",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w2",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 4
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w3",
+          "kind": "word",
+          "surface": "تكبرله‌نب",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-exact-graphemes",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "أثار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "آثـار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 2
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-whole-token-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبت",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-stale-token",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 2
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-stale-paragraph",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 2,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-canonical-variant",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "أثار",
+          "anchor": {
+            "paragraph": 1,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-joiner-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "تكبرلهنب",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-diacritic-required",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-number-rejected",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "٧",
+          "anchor": {
+            "paragraph": 0,
+            "token": 1
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-duplicate-target",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-no-surface",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-null-anchor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": null
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-negative-anchor",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": -1
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-non-arabic-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-reveal-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "owner",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "Уку"
+                ]
+              }
+            },
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ],
+              "reveal": "answer",
+              "revealFor": "owner"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-reveal-chapter",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "owner",
+              "kind": "block",
+              "text": {
+                "texts": [
+                  "Уку"
+                ]
+              }
+            },
+            {
+              "id": "ans",
+              "kind": "chapter",
+              "title": "Ответ",
+              "role": "answer",
+              "revealFor": "owner",
+              "contents": [
+                {
+                  "id": "b1",
+                  "kind": "block",
+                  "text": {
+                    "style": "arabic",
+                    "texts": [
+                      "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                      "⁧أثار و آثـار.⁩"
+                    ]
+                  },
+                  "vTable": [
+                    {
+                      "head": "б"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-unknown-target",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "missing",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-wrong-kind",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "l1",
+          "kind": "chapter",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-quiz-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "q1-prompt",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "style": "arabic",
+                    "texts": [
+                      "⁧نَوبتنده⁩"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
   }
 ]
