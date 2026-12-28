@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="0c819dc9ae1015d7e16a47cee3e6cc632cf64eee"
+          app_sha="19e73861df692533bb2dd28af963716e377240b3"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader dev commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -85,7 +85,7 @@ jobs:
             -o "$shim/libCryptoKit.so"
           export LD_LIBRARY_PATH="$shim${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
-          sources=("$app/TatarBook/Protocols/Serializable.swift" \
+          sources=("$app/scripts/linux/ApplicationSupportDirectory.swift" "$app/TatarBook/Protocols/Serializable.swift" \
             "$app/TatarBook/Helpers/SearchNormalization.swift" "${models[@]}" \
             "$app/TatarBook/Services/DataManager.swift" "$app/TatarBook/Services/NetworkManager.swift")
           for mode in debug release; do
@@ -104,6 +104,9 @@ jobs:
           grep -q '^\[decode\].*decoded' "$RUNNER_TEMP/loader-debug.log"
           grep -q '^\[cache\].*atomic write complete' "$RUNNER_TEMP/loader-debug.log"
           grep -q '^\[app\].*cold launch source=' "$RUNNER_TEMP/lifecycle-debug.log"
-          ! grep -Eq '^\[(network|course|cache|decode|validate|app)\]' "$RUNNER_TEMP/loader-release.log" "$RUNNER_TEMP/lifecycle-release.log"
+          if grep -Eq '^\[(network|course|cache|decode|validate|app)\]' "$RUNNER_TEMP/loader-release.log" "$RUNNER_TEMP/lifecycle-release.log"; then
+            echo 'Unexpected Debug diagnostics in Release' >&2
+            exit 1
+          fi
           # Temporary preflight: current main and dev package bytes are identical.
           "$RUNNER_TEMP/tatarbook-check-loader-release" "$GITHUB_WORKSPACE/TatarBook" --live
