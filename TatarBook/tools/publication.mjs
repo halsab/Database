@@ -135,7 +135,7 @@ export function validate({ book, test, dictionary }) {
     assert(!seen.has(key), 'Повтор ссылки: ' + key);
     seen.add(key);
     if (link.anchor !== undefined) {
-      assert(visibleArabicBlocks.has(link.from), 'Ссылка в скрытом блоке: ' + key);
+      assert(visibleArabicBlocks.has(link.from), 'Интерактивная ссылка вне обычного текста книги: ' + key);
       validateWordAnchor(link, source);
     } else if (link.surface !== undefined) {
       assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);

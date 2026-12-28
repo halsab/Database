@@ -5554,7 +5554,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -5566,9 +5565,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -5655,7 +5667,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -5667,9 +5678,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -5746,7 +5770,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -5758,9 +5781,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -5837,7 +5873,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -5849,9 +5884,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -5928,7 +5976,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -5940,9 +5987,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6019,7 +6079,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6031,9 +6090,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6110,7 +6182,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6122,9 +6193,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6201,7 +6285,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6213,9 +6296,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6292,7 +6388,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6304,9 +6399,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6393,7 +6501,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6405,9 +6512,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6483,7 +6603,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6495,9 +6614,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6571,7 +6703,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6583,9 +6714,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6662,7 +6806,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6674,9 +6817,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6752,7 +6908,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6764,9 +6919,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6854,7 +7022,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6866,9 +7033,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -6963,7 +7143,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -6975,9 +7154,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -7054,7 +7246,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -7066,9 +7257,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -7145,7 +7349,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -7157,9 +7360,126 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "чират",
+          "oldTatar": "نَوبت"
+        },
+        {
+          "id": "w2",
+          "tatar": "нәүбәт",
+          "oldTatar": "نوبت"
+        },
+        {
+          "id": "w3",
+          "tatar": "тәкәбберләнү",
+          "oldTatar": "تكبرله‌نو"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inline-word-quiz-block",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "style": "arabic",
+                "texts": [
+                  "⁧نَوبتنده، ٧–١٠ تكبرله‌نب نَوبتنده.⁩",
+                  "⁧أثار و آثـار.⁩"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
               ]
             }
           ]
+        }
+      ],
+      "links": [
+        {
+          "from": "q1-prompt",
+          "to": "w1",
+          "kind": "word",
+          "surface": "نَوبتنده",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "style": "arabic",
+                    "texts": [
+                      "⁧نَوبتنده⁩"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
