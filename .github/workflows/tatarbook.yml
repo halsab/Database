@@ -30,17 +30,30 @@ jobs:
           if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
             node TatarBook/tools/chapter-sources.mjs "$BASE_SHA"
           fi
+      - name: Check immutable artifact history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node TatarBook/tools/immutable-history.mjs "$BASE_SHA"
+          else
+            node TatarBook/tools/immutable-history.mjs
+          fi
       - run: node TatarBook/tools/generate.mjs --check
       - run: node --test TatarBook/tools/*.test.mjs
       - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py
-      - name: Validate with the actual dev reader
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+      - name: Validate with the actual reader on the target branch
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.base_ref || github.ref_name }}
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
+          target="$TARGET_BRANCH"
+          case "$target" in main|dev) ;; *) exit 1 ;; esac
+          app_sha="$(git ls-remote --exit-code "$app_url" "refs/heads/$target" | cut -f1)"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
-          echo "Reader dev commit: $app_sha"
+          echo "Reader $target commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
           git init -q "$app"
           git -C "$app" fetch --no-tags --depth=1 "$app_url" "$app_sha"
@@ -58,7 +71,7 @@ jobs:
             "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
             "$GITHUB_WORKSPACE/TatarBook"
       - name: Validate library reading state and anchors (Linux)
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
         run: |
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -70,7 +83,7 @@ jobs:
             "$app/scripts/test-library-reading.swift" -o "$RUNNER_TEMP/tatarbook-check-library-reading"
           "$RUNNER_TEMP/tatarbook-check-library-reading" "$GITHUB_WORKSPACE/TatarBook"
       - name: Validate learning and exam session logic (Linux)
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
         run: |
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -81,9 +94,10 @@ jobs:
             "${models[@]}" \
             "$app/TatarBook/Views/TabBar/Test/Content/TestGameViewModel.swift" \
             "$app/scripts/test-grading.swift" -o "$RUNNER_TEMP/tatarbook-check-quiz"
-          "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/test.json"
+          test_path="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const m=JSON.parse(readFileSync("TatarBook/manifest.json","utf8")); process.stdout.write(m.files.find(x=>x.name==="test").path)')"
+          "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/$test_path"
       - name: Validate cold start, bounded network recovery and cache (Linux)
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
         run: |
           set -o pipefail
