@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.25",
+  "version": "0.0.26",
   "files": [
     {
       "name": "book",
@@ -22,9 +22,9 @@
     },
     {
       "name": "library",
-      "path": "content/library/8a0b87bbde20cef2282c4faf33d9ba1472cca6981f42e521924f43acdb7b4308.json",
-      "version": "0.0.11",
-      "sha256": "8a0b87bbde20cef2282c4faf33d9ba1472cca6981f42e521924f43acdb7b4308"
+      "path": "content/library/34170d05bf880e40d571b1c002086743b90e5e5746ee1017a1424ff93a1a809f.json",
+      "version": "0.0.12",
+      "sha256": "34170d05bf880e40d571b1c002086743b90e5e5746ee1017a1424ff93a1a809f"
     }
   ]
 }

@@ -124,5 +124,22 @@
   {"from":"lib-kamal-buranda-p097","to":"w00298","kind":"word","surface":"تكرار","anchor":{"paragraph":0,"token":4}},
   {"from":"lib-kamal-buranda-p097","to":"w04746","kind":"word","surface":"سواللرى","anchor":{"paragraph":0,"token":8}},
   {"from":"lib-kamal-buranda-p105","to":"w00430","kind":"word","surface":"كاشكى","anchor":{"paragraph":0,"token":2}},
-  {"from":"lib-kamal-buranda-p114","to":"w02926","kind":"word","surface":"التفات","anchor":{"paragraph":0,"token":17}}
+  {"from":"lib-kamal-buranda-p114","to":"w02926","kind":"word","surface":"التفات","anchor":{"paragraph":0,"token":17}},
+  {"from":"lib-ibrahimov-yaz-bashy-p001","to":"w05710","kind":"word","surface":"شاگرددن","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-ibrahimov-yaz-bashy-p002","to":"w04660","kind":"word","surface":"شهادتنامه‌ڭنى","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-ibrahimov-yaz-bashy-p011","to":"w00085","kind":"word","surface":"اميد","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-ibrahimov-yaz-bashy-p014","to":"w05870","kind":"word","surface":"خلفه‌نڭ","anchor":{"paragraph":0,"token":18}},
+  {"from":"lib-ibrahimov-yaz-bashy-p018","to":"w05725","kind":"word","surface":"شاد","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-ibrahimov-yaz-bashy-p019","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":50}},
+  {"from":"lib-ibrahimov-yaz-bashy-p037","to":"w05900","kind":"word","surface":"دخى","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-ibrahimov-yaz-bashy-p038","to":"w04111","kind":"word","surface":"حيات","anchor":{"paragraph":0,"token":30}},
+  {"from":"lib-ibrahimov-yaz-bashy-p076","to":"w02554","kind":"word","surface":"حسد","anchor":{"paragraph":0,"token":23}},
+  {"from":"lib-ibrahimov-yaz-bashy-p089","to":"w00200","kind":"word","surface":"مسخره","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-ibrahimov-yaz-bashy-p099","to":"w00436","kind":"word","surface":"لطيف","anchor":{"paragraph":0,"token":66}},
+  {"from":"lib-ibrahimov-yaz-bashy-p115","to":"w00192","kind":"word","surface":"لازم","anchor":{"paragraph":0,"token":18}},
+  {"from":"lib-ibrahimov-yaz-bashy-p128","to":"w02864","kind":"word","surface":"صاژين","anchor":{"paragraph":0,"token":16}},
+  {"from":"lib-ibrahimov-yaz-bashy-p130","to":"w00281","kind":"word","surface":"پرى","anchor":{"paragraph":0,"token":65}},
+  {"from":"lib-ibrahimov-yaz-bashy-p131","to":"w01961","kind":"word","surface":"مومين","anchor":{"paragraph":0,"token":109}},
+  {"from":"lib-ibrahimov-yaz-bashy-p133","to":"w00276","kind":"word","surface":"بيان","anchor":{"paragraph":0,"token":16}},
+  {"from":"lib-ibrahimov-yaz-bashy-p145","to":"w03650","kind":"word","surface":"سنه","anchor":{"paragraph":0,"token":4}}
 ]
