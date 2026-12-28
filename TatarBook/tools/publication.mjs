@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, mkdir, rm, writeFile, realpath, lstat } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { bookFromVault, dictionaryFromTsv, testsFromVault, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
+import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
 const names = ['book', 'test', 'dictionary'];
 const encode = value => JSON.stringify(value) + '\n';
@@ -98,9 +98,19 @@ export function validate({ book, test, dictionary }) {
   for (const quiz of test.content) {
     add(quiz, 'test');
     assert(visibleString(quiz.name) && quiz.questions.length, quiz.id + ': пустой тест');
+    assert(validQuizCatalog(quiz), quiz.id + ': неверная категория, тема или уровень');
     for (const q of quiz.questions) {
       add(q, 'question');
-      assert(visibleString(q.text), q.id + ': пустой вопрос');
+      for (const field of ['context', 'prompt', 'explanation']) {
+        const blocks = q[field];
+        if (field !== 'prompt' && blocks === undefined) continue;
+        assert(Array.isArray(blocks) && blocks.length, q.id + ': пустой раздел ' + field);
+        for (const block of blocks) {
+          assert(block.kind === 'block' && !isReveal(block) && block.revealFor === undefined &&
+            visibleBlock(block), q.id + ': неверный контент ' + field);
+          add(block, 'block');
+        }
+      }
       const options = new Map();
       const choices = new Set();
       for (const option of q.options) {
