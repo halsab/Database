@@ -46,7 +46,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -58,9 +57,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -122,7 +134,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -134,9 +145,22 @@
                   "text": "и⁠",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -198,7 +222,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -210,9 +233,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -274,7 +310,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -286,9 +321,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -350,7 +398,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -362,9 +409,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -426,7 +486,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -438,9 +497,22 @@
                   "text": "и⁠̆",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -495,7 +567,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -507,9 +578,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -572,7 +656,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -584,9 +667,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -648,7 +744,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -660,9 +755,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -725,7 +833,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -737,9 +844,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -802,7 +922,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -814,9 +933,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -879,7 +1011,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -891,9 +1022,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -956,7 +1100,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -968,9 +1111,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1033,7 +1189,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1045,9 +1200,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1093,7 +1261,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1105,9 +1272,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1170,7 +1350,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1182,9 +1361,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1247,7 +1439,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1259,9 +1450,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1324,7 +1528,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1336,9 +1539,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1401,7 +1617,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1413,9 +1628,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1478,7 +1706,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1490,9 +1717,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1550,7 +1790,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1562,9 +1801,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1627,7 +1879,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1639,9 +1890,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1704,7 +1968,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1716,9 +1979,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1781,7 +2057,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1793,9 +2068,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1858,7 +2146,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1870,9 +2157,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -1935,7 +2235,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -1947,9 +2246,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2006,7 +2318,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2018,9 +2329,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2082,7 +2406,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2094,9 +2417,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2156,7 +2492,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2168,9 +2503,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2233,7 +2581,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2245,9 +2592,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2310,7 +2670,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2322,9 +2681,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2387,7 +2759,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2399,9 +2770,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2463,7 +2847,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2475,9 +2858,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2539,7 +2935,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2551,9 +2946,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2616,7 +3024,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2628,9 +3035,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2693,7 +3113,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2705,9 +3124,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2760,7 +3192,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2772,9 +3203,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2824,7 +3268,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2836,9 +3279,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2888,7 +3344,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2900,9 +3355,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -2952,7 +3420,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -2964,9 +3431,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3016,7 +3496,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3028,9 +3507,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3080,7 +3572,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3092,9 +3583,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3142,7 +3646,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3154,9 +3657,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3204,7 +3720,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3216,9 +3731,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3268,7 +3796,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3280,9 +3807,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3332,7 +3872,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3344,9 +3883,22 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
               ]
             }
-          ]
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
@@ -3396,7 +3948,6 @@
           "questions": [
             {
               "id": "q1",
-              "text": "Question",
               "options": [
                 {
                   "id": "a1",
@@ -3408,9 +3959,1505 @@
                   "text": "ي",
                   "isCorrect": false
                 }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
               ]
             }
           ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "decoding",
+          "level": 1
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-and-explanation-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-context",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "ب"
+                    ],
+                    "style": "arabic"
+                  }
+                }
+              ],
+              "explanation": [
+                {
+                  "id": "q1-explanation",
+                  "kind": "block",
+                  "list": {
+                    "texts": [
+                      "Rule",
+                      "Example"
+                    ],
+                    "style": "ordered"
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-rich-shared-block-valid",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  },
+                  "vTable": [
+                    {
+                      "head": "Example",
+                      "rows": [
+                        "ب",
+                        "ت"
+                      ]
+                    }
+                  ],
+                  "rule": [
+                    "Rule"
+                  ]
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-category-topic-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "historical"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-missing",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-null",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical",
+          "level": null
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-reading-level-out-of-range",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "reading",
+          "topic": "historical",
+          "level": 4
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-rules-level-not-allowed",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet",
+          "level": 1
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-prompt-empty",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": []
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-null",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": null
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-explanation-empty",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "explanation": []
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-context-chapter-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-chapter",
+                  "kind": "chapter",
+                  "title": "Not a quiz block",
+                  "contents": [
+                    {
+                      "id": "q1-context",
+                      "kind": "block",
+                      "text": {
+                        "texts": [
+                          "Text"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-reveal-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  },
+                  "reveal": "answer",
+                  "revealFor": "b1"
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-duplicate-id-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Context"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-block-duplicate-book-id-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ],
+              "context": [
+                {
+                  "id": "b1",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Context"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quiz-invisible-prompt-invalid",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "‏"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
         }
       ]
     },
