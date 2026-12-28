@@ -1,4 +1,4 @@
-name: Reader post-review exact check
+name: Reader post-review merged dev check
 on:
   push:
     branches: [verify/reader-post-review-pinned]
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="7670ba52c8ba47f86a6895ec979bdf066fd55cee"
+          app_sha="a097543526c0f8d179800de065ae508e2f79af13"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Pinned reader commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
