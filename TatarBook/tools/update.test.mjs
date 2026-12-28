@@ -107,7 +107,7 @@ test('one visible sibling owner per reveal, with explicit binding and visible pa
   const secondOwner = b('b3', { text: { texts: ['Another question'] } });
   const data = {
     book: { content: [{ id: 'l1', kind: 'chapter', title: 'Lesson', contents: [owner, secondOwner, helper] }], links: [] },
-    test: { content: [{ id: 't1', name: 'Test', questions: [{ id: 'q1', text: 'Question', options: [{ id: 'a1', text: 'Right', isCorrect: true }, { id: 'a2', text: 'Wrong', isCorrect: false }] }] }] },
+    test: { content: [{ id: 't1', name: 'Test', category: 'rules', topic: 'alphabet', questions: [{ id: 'q1', prompt: [{ id: 'q1-prompt', kind: 'block', text: { texts: ['Question'] } }], options: [{ id: 'a1', text: 'Right', isCorrect: true }, { id: 'a2', text: 'Wrong', isCorrect: false }] }] }] },
     dictionary: { content: [{ id: 'w1', tatar: 'сүз', oldTatar: 'سوز' }] },
   };
   validate(data);
@@ -139,7 +139,7 @@ test('reject invisible/duplicate quiz choices and invisible dictionary spellings
     mutate(copy, copy.test.content[0].questions[0]);
     assert.throws(() => validate(copy), error);
   };
-  bad((_, q) => q.text = '\u200f', /пустой вопрос/);
+  bad((_, q) => q.prompt[0].text.texts = ['\u200f'], /неверный контент/);
   bad((_, q) => q.options[0].text = '\u0000', /пустой вариант/);
   bad((_, q) => q.options[0].text = q.options[1].text + '\u200f', /совпадающие/);
   bad(d => d.dictionary.content[0].oldTatar = ' \t', /пустое написание/);
