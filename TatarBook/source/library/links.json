@@ -237,5 +237,22 @@
   {"from":"lib-tukay-altyn-etach-p034","to":"w02643","kind":"word","surface":"ذوقلانغاچ","anchor":{"paragraph":0,"token":11}},
   {"from":"lib-tukay-altyn-etach-p036","to":"w04627","kind":"word","surface":"تعجب","anchor":{"paragraph":0,"token":22}},
   {"from":"lib-tukay-altyn-etach-p040","to":"w00329","kind":"word","surface":"حدڭدن","anchor":{"paragraph":0,"token":13}},
-  {"from":"lib-tukay-altyn-etach-p048","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":10}}
+  {"from":"lib-tukay-altyn-etach-p048","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-kamal-uyanu-p003","to":"w02926","kind":"word","surface":"التفات","anchor":{"paragraph":0,"token":22}},
+  {"from":"lib-kamal-uyanu-p004","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":56}},
+  {"from":"lib-kamal-uyanu-p006","to":"w04847","kind":"word","surface":"راضى","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-kamal-uyanu-p009","to":"w02643","kind":"word","surface":"ذوقلانغان","anchor":{"paragraph":0,"token":31}},
+  {"from":"lib-kamal-uyanu-p018","to":"w02577","kind":"word","surface":"صدف","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-kamal-uyanu-p020","to":"w00082","kind":"word","surface":"دقتن","anchor":{"paragraph":0,"token":19}},
+  {"from":"lib-kamal-uyanu-p024","to":"w00356","kind":"word","surface":"ذوق","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-kamal-uyanu-p024","to":"w00925","kind":"word","surface":"سعادت","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-kamal-uyanu-p028","to":"w04321","kind":"word","surface":"فقيرلانگانلكن","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-kamal-uyanu-p030","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-kamal-uyanu-p035","to":"w03450","kind":"word","surface":"خاصيتلرن","anchor":{"paragraph":0,"token":65}},
+  {"from":"lib-kamal-uyanu-p037","to":"w05865","kind":"word","surface":"ضعيفكنه","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-kamal-uyanu-p044","to":"w04326","kind":"word","surface":"ربطسز","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-kamal-uyanu-p049","to":"w00249","kind":"word","surface":"استهزا","anchor":{"paragraph":0,"token":55}},
+  {"from":"lib-kamal-uyanu-p059","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-kamal-uyanu-p072","to":"w01419","kind":"word","surface":"چاقرملر","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-kamal-uyanu-p073","to":"w01827","kind":"word","surface":"شفاخانه‌سنده‌غى","anchor":{"paragraph":0,"token":1}}
 ]
