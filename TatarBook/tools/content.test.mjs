@@ -219,7 +219,13 @@ test('numbered questions have one ordered answer item per question', async () =>
   for (const answer of nodes.values()) {
     if (answer.reveal !== 'answer' && answer.role !== 'answer') continue;
     const question = nodes.get(answer.revealFor);
-    if (question?.list?.style !== 'ordered') continue;
+    // Worked writing examples are not self-check questions: the source
+    // contains several error sentences, with one explanatory sample.
+    if (answer.kind === 'block' && answer.text?.title === 'Җавап үрнәге') {
+      assert.ok(question?.text && !question.list);
+      continue;
+    }
+    assert.equal(question?.list?.style, 'ordered', `Question must be numbered: ${answer.revealFor}`);
     const blocks = answer.kind === 'chapter' ? answer.contents : [answer];
     const rows = blocks.filter(block => block.list?.style === 'ordered');
     assert.equal(rows.length, 1, `Expected one ordered answer list for ${question.id}`);
@@ -253,4 +259,42 @@ test('quiz catalog explicitly validates topic and reading level, independently o
     await writeFile(filename, bad);
     await assert.rejects(testsFromVault(dir));
   }
+});
+
+test('reading reveals align Cyrillic paragraphs and lines with each original passage', async () => {
+  const book = await bookFromVault(new URL('../source/book/', import.meta.url));
+  let readings = 0;
+  let unresolvedTokens = 0;
+  const unresolved = "\u2067ايدهنمز\u2069";
+  const visit = entries => {
+    for (const chapter of entries) {
+      if (chapter.role === 'reading') {
+        const original = chapter.contents.filter(node => node.text?.style === 'arabic');
+        const reading = chapter.contents.filter(node => node.reveal === 'translation');
+        assert.equal(original.length, 1, chapter.id);
+        assert.equal(reading.length, 1, chapter.id);
+        const [arabic] = original;
+        const [cyrillic] = reading;
+        assert.equal(cyrillic.revealFor, arabic.id);
+        assert.equal(cyrillic.text.title, 'Укылышы');
+        const paragraphShape = value => value.text.texts.map(paragraph =>
+          paragraph.split('\n').map(line => line.length > 0));
+        assert.deepEqual(paragraphShape(cyrillic), paragraphShape(arabic), chapter.id);
+        for (const paragraph of cyrillic.text.texts) {
+          assert.match(paragraph, /\p{Script=Cyrillic}/u);
+          const plain = chapter.id === "l090" ? paragraph.replace(unresolved, "") : paragraph;
+          if (plain !== paragraph) {
+            assert.ok(arabic.text.texts.some(value => value.includes("ايدهنمز")));
+            unresolvedTokens++;
+          }
+          assert.doesNotMatch(plain, /[\p{Script=Arabic}\p{Cf}]/u);
+        }
+        readings++;
+      }
+      visit(chapter.contents ?? []);
+    }
+  };
+  visit(book);
+  assert.ok(readings > 0);
+  assert.equal(unresolvedTokens, 1);
 });
