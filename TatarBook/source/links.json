@@ -50,5 +50,9 @@
   {"from":"b0220","to":"w00037","kind":"word","surface":"شاكردلر","anchor":{"paragraph":1,"token":0}},
   {"from":"b0220","to":"w05864","kind":"word","surface":"كرسيلرگه","anchor":{"paragraph":1,"token":3}},
   {"from":"b0220","to":"w05870","kind":"word","surface":"خلفهنڭ","anchor":{"paragraph":2,"token":0}},
-  {"from":"b0202","to":"w00877","kind":"word","surface":"صحرالر","anchor":{"paragraph":1,"token":4}}
+  {"from":"b0202","to":"w00877","kind":"word","surface":"صحرالر","anchor":{"paragraph":1,"token":4}},
+  {"from":"b0224","to":"w00313","kind":"word","surface":"جهان","anchor":{"paragraph":0,"token":1}},
+  {"from":"b0224","to":"w05953","kind":"word","surface":"بولاقلار","anchor":{"paragraph":1,"token":5}},
+  {"from":"b0224","to":"w00313","kind":"word","surface":"جهان","anchor":{"paragraph":2,"token":8}},
+  {"from":"b0208","to":"w00156","kind":"word","surface":"حقى","anchor":{"paragraph":1,"token":0}}
 ]
