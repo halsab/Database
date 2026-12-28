@@ -28,5 +28,11 @@
   {"from":"lib-tukay-ana-dogasy-p01","to":"w02232","kind":"word","surface":"فقط","anchor":{"paragraph":0,"token":44}},
   {"from":"lib-tukay-ana-dogasy-p01","to":"w00313","kind":"word","surface":"جهاندن","anchor":{"paragraph":0,"token":60}},
   {"from":"lib-tukay-ana-dogasy-p01","to":"w00926","kind":"word","surface":"اوغلن","anchor":{"paragraph":0,"token":70}},
-  {"from":"lib-tukay-ana-dogasy-p01","to":"w00926","kind":"word","surface":"اوغلم","anchor":{"paragraph":0,"token":77}}
+  {"from":"lib-tukay-ana-dogasy-p01","to":"w00926","kind":"word","surface":"اوغلم","anchor":{"paragraph":0,"token":77}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w03724","kind":"word","surface":"روايتلرده","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00877","kind":"word","surface":"صحراده","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":50}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":72}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00196","kind":"word","surface":"قهرى","anchor":{"paragraph":0,"token":88}},
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00926","kind":"word","surface":"اوغل","anchor":{"paragraph":0,"token":93}}
 ]
