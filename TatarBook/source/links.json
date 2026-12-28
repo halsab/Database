@@ -54,5 +54,10 @@
   {"from":"b0224","to":"w00313","kind":"word","surface":"جهان","anchor":{"paragraph":0,"token":1}},
   {"from":"b0224","to":"w05953","kind":"word","surface":"بولاقلار","anchor":{"paragraph":1,"token":5}},
   {"from":"b0224","to":"w00313","kind":"word","surface":"جهان","anchor":{"paragraph":2,"token":8}},
-  {"from":"b0208","to":"w00156","kind":"word","surface":"حقى","anchor":{"paragraph":1,"token":0}}
+  {"from":"b0208","to":"w00156","kind":"word","surface":"حقى","anchor":{"paragraph":1,"token":0}},
+  {"from":"b0218","to":"w00204","kind":"word","surface":"مقدارى","anchor":{"paragraph":0,"token":4}},
+  {"from":"b0218","to":"w05868","kind":"word","surface":"مشورت","anchor":{"paragraph":0,"token":10}},
+  {"from":"b0218","to":"w00855","kind":"word","surface":"استادنى","anchor":{"paragraph":0,"token":14}},
+  {"from":"b0218","to":"w03346","kind":"word","surface":"اختيار","anchor":{"paragraph":0,"token":15}},
+  {"from":"b0218","to":"w01874","kind":"word","surface":"مناسب","anchor":{"paragraph":0,"token":18}}
 ]
