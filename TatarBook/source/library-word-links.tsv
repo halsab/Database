@@ -179,3 +179,36 @@ lib-kamal-koyash-karap-tora-ide	lib-kamal-koyash-karap-tora-ide-s1-p34	0	29	خر
 lib-kamal-koyash-karap-tora-ide	lib-kamal-koyash-karap-tora-ide-s1-p34	0	35	خرابه	w05056	b4ef9498072a859c3dc5b9a6bd9d726118cb7525eecc2dff9477b619c5897888	Хәрабә — развалины, руины разрушенных деревень и городов; самостоятельное существительное.
 lib-kamal-koyash-karap-tora-ide	lib-kamal-koyash-karap-tora-ide-s1-p36	0	20	صحرالرغه	w00877	a5d9dfbd298ee939a7840d7fe231b971d193a29b1f81922b44a607713f118c2a	Сахраларга — в далёкие степи/поля; точная основа صحرا, словарная форма сәхра.
 lib-kamal-koyash-karap-tora-ide	lib-kamal-koyash-karap-tora-ide-s1-p38	0	2	شرقدن	w01832	158761d84cc67b1054d0f4fc04cbaf15e873c4d1d6aecaec42fb9142e3bccdd2	Шәрыкътан — с востока; историческое книжное название стороны света.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p001	0	5	ياد	w04428	c11679651fffaeaef823b5e0c326aa3c94578312bb58cccd3d5221ca3e26b53b	Яд идәрләр — вспомнят; историческое персидское слово в книжном обороте.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p010	0	9	سوداگر	w00375	63f908334be37466087447e2c3accff8e0bf346dddf483cc4ccad228619ec36f	Сәүдәгәр — купец, историческое персидское слово.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p020	0	6	شهيد	w03482	2d56e601f63c88d51ee199f440f98a94b898eede3c16eee3730565991bfa6506	Шәһид — погибший за веру, именно так характеризуется голова.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p023	0	4	زارى	w00368	a65b8a6c98adf418e6f7f0214b9cf8a90401d4ea8f22a1c0df31ce19bb885052	Зари кыйлды — громко рыдал; точное значение, первое из трёх повторений.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p024	0	9	مسكيننڭ	w00108	3c361a0de41c6c9d3e1188ab3c0c534e9060f6e57f97014bc20cd88d400a0597	Мискиннең — несчастного, беспомощного; старое фонетическое чтение.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p032	0	1	طواف	w05018	fd0a8d9d3498061ab12731cd2715dae2d9ca454ca6c190212c18dcd91952f030	Тәваф итдем — совершал обход, религиозный обряд паломничества.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p032	0	4	صحراسىنى	w00877	fd0a8d9d3498061ab12731cd2715dae2d9ca454ca6c190212c18dcd91952f030	Сәхрасыни — пустыню Хиджаза, историческая форма окончания.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p033	0	8	سنه	w03650	0fdd4b9fe5982647f7f0733ad55f6973b074906998abb452080574f483d021a7	Сәнә — год, в контексте десять лет службы.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p035	0	5	ختم	w00340	6f7deefc2593449793ebc95f8dc832e2c5f2d9b49ad963890b2c1a5b8bac770f	Хәтем — полное завершение чтения Корана; словарное завершение.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p041	0	7	يوم	w03387	b2aa32c1e9a2cadb4c1dc6a714c0bcde7b15e27f84f850df60439ac2c011b70c	Яүме — день в книжном сочетании яүме мәхшәр.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p051	0	11	ندا	w00476	d66041df741bb4c54f4c1dadda7f6901aeb12df28dbb43f0e48925057bc6b0d5	Нида — возглас, призыв; буквальная словарная основа.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p055	0	6	مثقال	w02865	64b94b91ef21f0daab0cc6ffccfc2541e39a2967f441a4ed0d1f7b070703a12f	Мыскал — историческая единица массы, образ ничтожного смещения.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p060	0	9	تعصب	w05359	9c441b0df7cb6d30a8169fb85380b2f8e86b664c9c5ab7320ac33ec4d0586d3d	Тәгассыб — фанатизм, ключевое сатирическое слово.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p067	0	7	ظالم	w05866	c6213ec42a2c72094419a57984ac24bf5665d6494500869cf22f28270fdaf10a	Залим — жестокий угнетатель, здесь о Дию.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p072	0	3	البت	w04960	1ffd420d4f62038f27b440edded483f7c558b7048143d8ea95ac08c27453dfc0	Әлбәт — непременно, в уверении пойду.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p073	0	1	عهددن	w00398	a77bc115c7fa42c6b4e5572806d2384291bb6b247684b333d445d84d8a4dea37	Гаһедтән — после клятвы, обещания.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p075	0	7	بس	w00272	5ee803f16ebffddd896b6a2c3782ecf012f440b81af597355f6ffa95031904c0	Бәс — итак, следовательно; не омограф иней.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p078	0	4	مدد	w01615	9ac49e5ff1ccbba16196459a2427104e09a8eebe5d2ff70e4056801955c167ab	Мәдәт — помощь; молитвенная просьба о поддержке.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p087	0	4	خانه‌سى	w05418	39a9a0c6f2c197b03416541ea52c6863aaa6f53d16a124ca31e15b172ac934e4	Ханәсе — помещение, дом; старое персидское слово в названии книжного магазина.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p089	0	5	ناگهان	w04093	9320b77ab8488bdfd3fd7da267e29ee9dcf1641baba2848e328b4d3605c47d89	Нагаһан — внезапно; исторический вариант произношения.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p095	0	5	بيان	w00276	87679039072ad840cf429b30f3275314b43e807429f9ed547fa80b9735749fe2	Бәян итәм — излагаю, поясняю; точная словарная основа.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p104	0	8	طالبـلرى	w00959	3569165df68d808f0a77713d358e6e51692b366bddeaed7a9473707061c15fca	Талибләре — учащиеся медресе, книжный арабизм.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p118	0	3	لوحه	w02870	cccaf0e99fb48015e8393848c2bc78294e1c8357f78e4662d3f0c83f56bd34e7	Ләүхә — табличка или панно над воротами.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p119	0	1	ساكن	w05748	db657788c2d282a94b70b550cc79177d18880ce8cc2f1c9d02652018da887ced	Сакин — обитатель, книжный термин на вывеске.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p119	0	3	فرقه	w03469	db657788c2d282a94b70b550cc79177d18880ce8cc2f1c9d02652018da887ced	Фирка — группа; элемент сатирической надписи.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p119	0	6	مذهب	w02001	db657788c2d282a94b70b550cc79177d18880ce8cc2f1c9d02652018da887ced	Мәзһәб — религиозное течение, здесь сатирическое обозначение.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p136	0	9	عاصى	w00399	4312e19ad83fa56cdf72acf73a0e794aa47b01227cd5654225dd3aa61a81a9c0	Гасый — грешник, неповинующийся; об Дию.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p144	0	3	رسمه	w03416	f536ba5f00854c00da7d293d5acb9fa7801dc4f9e70d672edff94cae64da6502	Рәсмә — каким образом; старое книжное наречное употребление.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p156	0	8	انتظار	w02220	9fd94bd2993b1f7c9717387a0c1f1642a0b5e639aaa6803039092834c774f5c8	Интизар — томительное ожидание прибытия пассажиров.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p163	0	7	صور	w04976	19136b4936d24dbf2779a7c7e19b8675ecb94c0454da26fd0bcb5890bcb058d7	Сур — рог, труба Судного дня, не слово соры.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p169	0	8	قهرينه	w00196	13900876f0eb4413fe2f70347503bcfc07326054a6c505fda0c36226cb8fba41	Каһренә — гневу, проклятию Божьему.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p185	0	5	تقوانى	w05515	a74163b94c9248d721358a80dd7660978886a60ea1d88df1d1eee83ebbcee66b	Тәкъва — благочестие, в сатирическом контексте; печатный вариант تقوا основы تقوى.
+lib-tukay-pechan-bazary	lib-tukay-pechan-bazary-p194	0	8	شاد	w05725	54ed087ce5a50215492794718534158c844fa62f7ec279ab48400d062d31510b	Шад — радостный, весёлый; персидское старое слово в финале.
