@@ -38,7 +38,13 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
+          # Coordinated app PR #30 is independently reviewed before dev merge.
+          # Remove this temporary exact-head pin once its dev merge is verified.
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            app_sha="c7b01ac196fbac64be1c4ed63d1b1e6283a5aea6"
+          else
+            app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
+          fi
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader dev commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
