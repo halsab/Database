@@ -33,7 +33,7 @@ jobs:
       - run: node TatarBook/tools/generate.mjs --check
       - run: node --test TatarBook/tools/*.test.mjs
       - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py
-      - name: Validate with the actual dev reader
+      - name: Validate with the exact coordinated reader
         if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
         shell: bash
         run: |
@@ -41,12 +41,12 @@ jobs:
           # Coordinated app PR #30 is independently reviewed before dev merge.
           # Remove this temporary exact-head pin once its dev merge is verified.
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            app_sha="c7b01ac196fbac64be1c4ed63d1b1e6283a5aea6"
+            app_sha="052b4b23f432eee8bbef3aafbfc82d3288c6ba73"
           else
             app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
           fi
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
-          echo "Reader dev commit: $app_sha"
+          echo "Reader candidate commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
           git init -q "$app"
           git -C "$app" fetch --no-tags --depth=1 "$app_url" "$app_sha"
