@@ -1,24 +1,30 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.12",
+  "version": "0.0.23",
   "files": [
     {
       "name": "book",
-      "path": "book.json",
-      "version": "0.1.76",
-      "sha256": "322fdb8061c510a42d83ad02d528705902768683c6be85b8d7d3a54a335c6929"
+      "path": "content/book/e1bbe9aa82f2c2c92fb05a334890000fecaf0d0f3d0594d66597c1a57f958da8.json",
+      "version": "0.1.77",
+      "sha256": "e1bbe9aa82f2c2c92fb05a334890000fecaf0d0f3d0594d66597c1a57f958da8"
     },
     {
       "name": "test",
-      "path": "test.json",
-      "version": "0.0.60",
-      "sha256": "bd5c718c4df0d12da47866a3b9cafe4709af2e3e3f657aca8d683951bd5360e7"
+      "path": "content/test/880213a504246bf9c8b4368e9e002e9aa6a3d5c84d21d7a1114222363cb6bdf3.json",
+      "version": "0.0.61",
+      "sha256": "880213a504246bf9c8b4368e9e002e9aa6a3d5c84d21d7a1114222363cb6bdf3"
     },
     {
       "name": "dictionary",
-      "path": "dictionary.json",
+      "path": "content/dictionary/9bc4706d434c235aece83289706814940df765ca621325c992700c0437d9c889.json",
       "version": "0.6.11",
       "sha256": "9bc4706d434c235aece83289706814940df765ca621325c992700c0437d9c889"
+    },
+    {
+      "name": "library",
+      "path": "content/library/bb7397ab148458f271ae759fa99a680ba4feefbe4611cd26d9ed50578cc31684.json",
+      "version": "0.0.9",
+      "sha256": "bb7397ab148458f271ae759fa99a680ba4feefbe4611cd26d9ed50578cc31684"
     }
   ]
 }

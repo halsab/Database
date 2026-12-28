@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import { readPublished } from './publication.mjs';
+const publishedRoot = fileURLToPath(new URL('../', import.meta.url));
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { lexicalTokens, validateWordAnchor } from './word-anchors.mjs';
@@ -31,8 +34,15 @@ test('anchors reject reveal content and non-verbatim text blocks', () => {
 test('all published reading anchors are backed by exact editorial review rows', async () => {
   const { readFile } = await import('node:fs/promises');
   const read = path => readFile(new URL(path, import.meta.url), 'utf8');
-  const book = JSON.parse(await read('../book.json'));
-  const published = book.links.filter(link => link.anchor !== undefined);
+  const book = JSON.parse(await readPublished(publishedRoot, 'book'));
+  function* walk(nodes) {
+    for (const node of nodes) {
+      yield node;
+      yield* walk(node.contents ?? []);
+    }
+  }
+  const bookIDs = new Set([...walk(book.content)].map(node => node.id));
+  const published = book.links.filter(link => link.anchor !== undefined && bookIDs.has(link.from));
   const audit = (await read('../source/reading-word-links.tsv')).trimEnd().split('\n').slice(1)
     .map(line => line.split('\t'));
   const key = (from, to, surface, paragraph, token) => JSON.stringify([from,to,surface,paragraph,token]);
@@ -43,12 +53,6 @@ test('all published reading anchors are backed by exact editorial review rows', 
   assert.equal(new Set(reviewed).size, reviewed.length);
   assert.deepEqual(published.map(link => key(link.from, link.to, link.surface, link.anchor.paragraph, link.anchor.token)).sort(), reviewed.sort());
 
-  function* walk(nodes) {
-    for (const node of nodes) {
-      yield node;
-      yield* walk(node.contents ?? []);
-    }
-  }
   const reading = [...walk(book.content)].find(node => node.id === 'l101');
   assert(reading);
   const oldScript = [...walk([reading])].filter(node => node.kind === 'block' && node.text?.style === 'arabic');
@@ -59,10 +63,21 @@ test('all published reading anchors are backed by exact editorial review rows', 
   }
   const blockIDs = new Set(oldScript.map(node => node.id));
   assert(published.every(link => blockIDs.has(link.from)));
-  const dictionary = JSON.parse(await read('../dictionary.json'));
+  const dictionary = JSON.parse(await readPublished(publishedRoot, 'dictionary'));
   const frost = dictionary.content.find(word => word.id === 'w06020');
   assert(frost?.ru.includes('иней'), 'Missing verified frost sense');
   assert(published.some(link => link.surface === 'بس' && link.to === 'w06020'));
   assert(!published.some(link => link.surface === 'بس' && link.to === 'w00272'), 'Conjunction cannot be linked as frost');
   assert(!published.some(link => link.from === 'b0206' && link.surface === 'قامش'), 'Common reed technical relation must remain unrendered');
+});
+
+test('paragraph token cache is exact-byte scoped and preserves anchor validation on edits', () => {
+  const cache = new Map();
+  validateWordAnchor(link('نَوبتنده',0),source,cache);
+  validateWordAnchor(link('نَوبتنده',4),source,cache);
+  assert.equal(cache.size,1);
+  const changed = structuredClone(source);
+  changed.item.text.texts[0] = paragraph.replace('نَوبتنده','نوبتنده');
+  assert.throws(() => validateWordAnchor(link('نَوبتنده',0),changed,cache));
+  assert.equal(cache.size,2);
 });

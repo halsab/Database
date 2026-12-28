@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { inspectPublication } from './publication.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { changes, output, warnings } = await inspectPublication(root);
+const { changes, output, componentFiles, workFiles, warnings } = await inspectPublication(root);
 for (const warning of warnings) console.warn(warning);
 
 const [mode, dir, ...extra] = process.argv.slice(2);
@@ -20,8 +20,10 @@ if (mode === '--check' && !dir && !extra.length) {
   };
   assert.ok(!inside(root, destination), 'Нужна новая папка вне TatarBook/');
   await mkdir(destination, { mode: 0o700 });
-  for (const [name, data] of Object.entries(output)) {
-    await writeFile(resolve(destination, name + '.json'), data, { flag: 'wx' });
+  for (const [name, data] of Object.entries({ manifest: output.manifest, ...componentFiles, ...workFiles })) {
+    const file=resolve(destination,name+'.json');
+    await mkdir(dirname(file),{recursive:true});
+    await writeFile(file,data,{flag:'wx'});
   }
   console.log('Пробный пакет в ' + destination + '. опубликованные файлы не изменены.');
 } else {

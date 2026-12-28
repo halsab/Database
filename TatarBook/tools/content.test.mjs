@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { bookFromVault, dictionaryFromTsv, dictionaryHeader, testsFromVault } from './content.mjs';
 
-const original = async (name) =>
-  JSON.parse(await readFile(new URL('../' + name + '.json', import.meta.url), 'utf8'));
+import { readPublished, publishedPath } from './publication.mjs';
+const publishedRoot = fileURLToPath(new URL('../', import.meta.url));
+const original = async (name) => JSON.parse(await readPublished(publishedRoot, name));
 
 test('migrated chapters preserve every nested entry, optional field, Unicode string and order', async () => {
   const decoded = await bookFromVault(new URL('../source/book/', import.meta.url));
@@ -54,13 +55,14 @@ test('generator preview emits the same data but never updates active distributio
   t.after(() => import('node:fs/promises').then(({ rm }) => rm(dir, { recursive: true, force: true })));
   const out = join(dir, 'preview');
   const cli = new URL('./generate.mjs', import.meta.url);
-  const liveNames = ['book', 'dictionary', 'manifest', 'test'];
-  const live = (name) => readFile(new URL('../' + name + '.json', import.meta.url));
+  const liveNames = ['book', 'dictionary', 'manifest', 'test', 'library'];
+  const live = async (name) => readFile(await publishedPath(publishedRoot, name));
   const before = await Promise.all(liveNames.map(live));
   execFileSync(process.execPath, [fileURLToPath(cli), '--out', out]);
   for (const [i, name] of liveNames.entries()) assert.deepEqual(await live(name), before[i]);
-  for (const name of ['book', 'dictionary', 'test', 'manifest']) {
-    assert.deepEqual(JSON.parse(await readFile(join(out, name + '.json'), 'utf8')), await original(name));
+  for (const name of liveNames) {
+    assert.deepEqual(await readFile(await publishedPath(out, name)), await live(name));
+    assert.deepEqual(JSON.parse(await readPublished(out, name)), await original(name));
   }
   assert.throws(() => execFileSync(process.execPath, [fileURLToPath(cli), '--out', out], { stdio: 'pipe' }));
 });
