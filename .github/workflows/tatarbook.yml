@@ -70,3 +70,41 @@ jobs:
             "$app/TatarBook/Views/TabBar/Test/Content/TestGameViewModel.swift" \
             "$app/scripts/test-grading.swift" -o "$RUNNER_TEMP/tatarbook-check-quiz"
           "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/test.json"
+      - name: Validate cold start, bounded network recovery and cache (Linux)
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        shell: bash
+        run: |
+          set -o pipefail
+          app="$RUNNER_TEMP/tatarbook-reader"
+          shim="$RUNNER_TEMP/tatarbook-linux-crypto"
+          mkdir -p "$shim"
+          # Apple CryptoKit is absent on Ubuntu. The CI-only module computes
+          # SHA-256 with system OpenSSL; the archive and loader are app sources.
+          swiftc -emit-module -emit-library -module-name CryptoKit \
+            "$app/scripts/linux/CryptoKit.swift" -emit-module-path "$shim/CryptoKit.swiftmodule" \
+            -o "$shim/libCryptoKit.so"
+          export LD_LIBRARY_PATH="$shim${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          sources=("$app/scripts/linux/ApplicationSupportDirectory.swift" "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" "${models[@]}" \
+            "$app/TatarBook/Services/DataManager.swift" "$app/TatarBook/Services/NetworkManager.swift")
+          for mode in debug release; do
+            flags=()
+            if [ "$mode" = debug ]; then flags+=(-D DEBUG); fi
+            swiftc -swift-version 5 "${flags[@]}" -I "$shim" -L "$shim" -lCryptoKit \
+              "${sources[@]}" "$app/scripts/test-loader.swift" \
+              -o "$RUNNER_TEMP/tatarbook-check-loader-$mode"
+            "$RUNNER_TEMP/tatarbook-check-loader-$mode" "$GITHUB_WORKSPACE/TatarBook" | tee "$RUNNER_TEMP/loader-$mode.log"
+            swiftc -swift-version 5 "${flags[@]}" -I "$shim" -L "$shim" -lCryptoKit \
+              "${sources[@]}" "$app/TatarBook/Services/AppManager.swift" "$app/scripts/test-app-lifecycle.swift" \
+              -o "$RUNNER_TEMP/tatarbook-check-lifecycle-$mode"
+            "$RUNNER_TEMP/tatarbook-check-lifecycle-$mode" "$GITHUB_WORKSPACE/TatarBook" | tee "$RUNNER_TEMP/lifecycle-$mode.log"
+          done
+          grep -q '^\[network\].*attempt=3/3' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[decode\].*decoded' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[cache\].*atomic write complete' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[app\].*cold launch source=' "$RUNNER_TEMP/lifecycle-debug.log"
+          if grep -Eq '^\[(network|course|cache|decode|validate|app)\]' "$RUNNER_TEMP/loader-release.log" "$RUNNER_TEMP/lifecycle-release.log"; then
+            echo 'Unexpected Debug diagnostics in Release' >&2
+            exit 1
+          fi
