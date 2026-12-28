@@ -59,5 +59,16 @@
   {"from":"b0218","to":"w05868","kind":"word","surface":"مشورت","anchor":{"paragraph":0,"token":10}},
   {"from":"b0218","to":"w00855","kind":"word","surface":"استادنى","anchor":{"paragraph":0,"token":14}},
   {"from":"b0218","to":"w03346","kind":"word","surface":"اختيار","anchor":{"paragraph":0,"token":15}},
-  {"from":"b0218","to":"w01874","kind":"word","surface":"مناسب","anchor":{"paragraph":0,"token":18}}
+  {"from":"b0218","to":"w01874","kind":"word","surface":"مناسب","anchor":{"paragraph":0,"token":18}},
+  {"from":"b0216","to":"w05872","kind":"word","surface":"خفيف","anchor":{"paragraph":0,"token":2}},
+  {"from":"b0216","to":"w00192","kind":"word","surface":"لازم","anchor":{"paragraph":0,"token":8}},
+  {"from":"b0216","to":"w05858","kind":"word","surface":"چاماشير","anchor":{"paragraph":0,"token":12}},
+  {"from":"b0216","to":"w05863","kind":"word","surface":"كافى","anchor":{"paragraph":0,"token":13}},
+  {"from":"b0216","to":"w05859","kind":"word","surface":"البسه","anchor":{"paragraph":0,"token":16}},
+  {"from":"b0216","to":"w03925","kind":"word","surface":"فضله","anchor":{"paragraph":0,"token":18}},
+  {"from":"b0216","to":"w05860","kind":"word","surface":"اثوابه","anchor":{"paragraph":0,"token":19}},
+  {"from":"b0216","to":"w05861","kind":"word","surface":"لزوم","anchor":{"paragraph":0,"token":20}},
+  {"from":"b0216","to":"w05862","kind":"word","surface":"اسباب","anchor":{"paragraph":1,"token":0}},
+  {"from":"b0216","to":"w03753","kind":"word","surface":"حمال","anchor":{"paragraph":1,"token":5}},
+  {"from":"b0216","to":"w03638","kind":"word","surface":"اجرت","anchor":{"paragraph":1,"token":16}}
 ]
