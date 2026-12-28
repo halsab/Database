@@ -12,6 +12,23 @@ const heading = /^(#{2,6}) (.+)$/;
 export const hasArabic = value => /(?=\p{L})\p{Script=Arabic}/u.test(value);
 export const hasCyrillic = value => /(?=\p{L})\p{Script=Cyrillic}/u.test(value);
 
+// Permit exact, authored inline quotations, but require an Arabic-script work.
+export function hasArabicMajority(sections) {
+  let arabic = 0, letters = 0;
+  function visit(items) {
+    for (const section of items) {
+      for (const paragraph of section.paragraphs) {
+        const text = paragraph.original.text.texts[0];
+        arabic += (text.match(/(?=\p{L})\p{Script=Arabic}/gu) ?? []).length;
+        letters += (text.match(/\p{L}/gu) ?? []).length;
+      }
+      if (section.sections) visit(section.sections);
+    }
+  }
+  visit(sections);
+  return arabic > letters - arabic;
+}
+
 // Each work preserves one pair per logical paragraph/stanza. Delimiter blank
 // lines belong to Markdown; line breaks, marks and spaces inside text remain
 // exact. Source notes are editorial and never enter the distributed model.
@@ -63,12 +80,13 @@ export function libraryWorkFromMarkdown(raw, filename) {
     const original = textBefore(value => value === cyrillicMarker || boundary(value));
     assert.equal(lines[i++], cyrillicMarker, paragraphID + ': нужна кириллическая запись того же абзаца');
     const readingTt = textBefore(boundary);
-    assert(visibleString(original) && hasArabic(original) && !hasCyrillic(original), paragraphID + ': нужен буквальный арабографический текст');
+    assert(visibleString(original) && hasArabic(original), paragraphID + ': нужен буквальный арабографический текст');
     assert(visibleString(readingTt) && hasCyrillic(readingTt) && !hasArabic(readingTt), paragraphID + ': нужна полная буквальная кириллическая запись');
     assert(!original.includes('<!--') && !readingTt.includes('<!--'), paragraphID + ': неожиданный служебный маркер');
     stack.at(-1).paragraphs.push({ original: { id: paragraphID, kind: 'block', text: { style: 'arabic', texts: [original] } }, readingTt });
   }
   assert(sections.length, id + ': нет разделов');
+  assert(hasArabicMajority(sections), id + ': оригинал должен быть преимущественно арабографическим');
   return { id, title, author, kind, level, sections };
 }
 
