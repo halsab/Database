@@ -32,6 +32,8 @@ test('library authoring preserves exact marks, isolates, joiners, whitespace and
 test('library authoring rejects missing provenance, script, partner, and skipped section hierarchy', () => {
   for (const bad of [
     source.replace('<!-- source: Synthetic parser fixture only, p. 1 -->\n',''),
+    source.replace('Synthetic parser fixture only, p. 1', 'unknown'),
+    source.replace('⁧تكبرله‌نب.⁩  ', '⁧تكبرله‌نب.⁩  \n<!-- source: do not show -->'),
     source.replace('<!-- library:author Author -->\n',''),
     source.replace('<!-- library:level 2 -->','<!-- library:level 9 -->'),
     source.replace('### Nested section','#### Skipped section'),

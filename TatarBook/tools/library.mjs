@@ -9,9 +9,8 @@ const sourceMarker = /^<!-- source: (.+) -->$/;
 const arabicMarker = '<!-- library:arabic -->';
 const cyrillicMarker = '<!-- library:cyrillic -->';
 const heading = /^(#{2,6}) (.+)$/;
-const hasLetterIn = (value, script) => Array.from(value).some(ch => /\p{L}/u.test(ch) && script.test(ch));
-export const hasArabic = value => hasLetterIn(value, /\p{Script=Arabic}/u);
-export const hasCyrillic = value => hasLetterIn(value, /\p{Script=Cyrillic}/u);
+export const hasArabic = value => /(?=\p{L})\p{Script=Arabic}/u.test(value);
+export const hasCyrillic = value => /(?=\p{L})\p{Script=Cyrillic}/u.test(value);
 
 // Each work preserves one pair per logical paragraph/stanza. Delimiter blank
 // lines belong to Markdown; line breaks, marks and spaces inside text remain
@@ -32,7 +31,7 @@ export function libraryWorkFromMarkdown(raw, filename) {
   const level = Number(expect(/^<!-- library:level ([123]) -->$/, 'неверный уровень'));
   const sources = [];
   while (sourceMarker.test(lines[i] ?? '')) sources.push(expect(sourceMarker, 'нужен источник'));
-  assert(sources.length && sources.every(s => visibleString(s) && !/^(?:todo|draft|placeholder|укажите)/iu.test(s)), id + ': нужен проверяемый источник/локатор');
+  assert(sources.length && sources.every(s => visibleString(s) && !/^(?:todo|tbd|draft|placeholder|unknown|укажите|нет источника|неизвестно)(?:\s|$)/iu.test(s) && !/^(?:source|источник)$/iu.test(s)), id + ': нужен проверяемый источник/локатор');
   const sections = [], stack = [];
   const blank = () => { while (lines[i] === '') i++; };
   const textBefore = (stop) => {
@@ -66,7 +65,7 @@ export function libraryWorkFromMarkdown(raw, filename) {
     const readingTt = textBefore(boundary);
     assert(visibleString(original) && hasArabic(original) && !hasCyrillic(original), paragraphID + ': нужен буквальный арабографический текст');
     assert(visibleString(readingTt) && hasCyrillic(readingTt) && !hasArabic(readingTt), paragraphID + ': нужна полная буквальная кириллическая запись');
-    assert(!original.includes('<!-- library:') && !readingTt.includes('<!-- library:') && !readingTt.includes('<!-- source:'), paragraphID + ': неожиданный служебный маркер');
+    assert(!original.includes('<!--') && !readingTt.includes('<!--'), paragraphID + ': неожиданный служебный маркер');
     stack.at(-1).paragraphs.push({ original: { id: paragraphID, kind: 'block', text: { style: 'arabic', texts: [original] } }, readingTt });
   }
   assert(sections.length, id + ': нет разделов');
