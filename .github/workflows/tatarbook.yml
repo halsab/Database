@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="6695b367fe68d932d97ef0716b58fe249ca5a46b"
+          app_sha="$(git ls-remote --exit-code "$app_url" refs/heads/dev | cut -f1)"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader dev commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
