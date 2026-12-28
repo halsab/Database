@@ -88,5 +88,11 @@
   {"from":"b0210","to":"w05637","kind":"word","surface":"فراستين","anchor":{"paragraph":0,"token":1}},
   {"from":"b0210","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":1,"token":5}},
   {"from":"b0210","to":"w02030","kind":"word","surface":"عجيبلنوب","anchor":{"paragraph":2,"token":2}},
-  {"from":"b0210","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":4,"token":8}}
+  {"from":"b0210","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":4,"token":8}},
+  {"from":"b0222","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":1,"token":22}},
+  {"from":"b0222","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":2,"token":10}},
+  {"from":"b0222","to":"w05865","kind":"word","surface":"ضعيف","anchor":{"paragraph":2,"token":33}},
+  {"from":"b0222","to":"w04847","kind":"word","surface":"راضى","anchor":{"paragraph":2,"token":28}},
+  {"from":"b0230","to":"w00479","kind":"word","surface":"نوبتنده","anchor":{"paragraph":0,"token":46}},
+  {"from":"b0230","to":"w00107","kind":"word","surface":"مظلوم","anchor":{"paragraph":0,"token":71}}
 ]
