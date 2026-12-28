@@ -55,6 +55,7 @@ function visibleBlock(node) {
 
 export function validate({ book, test, dictionary }) {
   const ids = new Map();
+  const visibleArabicBlocks = new Set();
   function add(item, kind, scope = ids) {
     assert.match(item.id, /^[a-z0-9][a-z0-9-]*$/);
     assert(!scope.has(item.id), 'Повтор ID: ' + item.id);
@@ -87,6 +88,7 @@ export function validate({ book, test, dictionary }) {
         visit(node.contents, withinReveal || reveal);
       } else {
         assert(node.kind === 'block' && visibleBlock(node), node.id + ': нет видимого текста блока');
+        if (!withinReveal && !reveal && node.text?.style === 'arabic') visibleArabicBlocks.add(node.id);
       }
     }
   }
@@ -133,6 +135,7 @@ export function validate({ book, test, dictionary }) {
     assert(!seen.has(key), 'Повтор ссылки: ' + key);
     seen.add(key);
     if (link.anchor !== undefined) {
+      assert(visibleArabicBlocks.has(link.from), 'Ссылка в скрытом блоке: ' + key);
       validateWordAnchor(link, source);
     } else if (link.surface !== undefined) {
       assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
