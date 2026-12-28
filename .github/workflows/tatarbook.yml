@@ -42,7 +42,7 @@ jobs:
           app_url=https://github.com/halsab/TatarBook.git
           target="$TARGET_BRANCH"
           case "$target" in main|dev) ;; *) exit 1 ;; esac
-          app_sha="2b46aa92e3a9b7c8cbb3fc368dd498943bffd305"
+          app_sha="1f0b1dc541e0ffcccfd401b3c8e6704c8774b15b"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader $target commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
