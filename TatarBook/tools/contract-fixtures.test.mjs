@@ -14,8 +14,11 @@ import json, sys
 from jsonschema import Draft202012Validator
 with open(sys.argv[1]) as f: schema = json.load(f)
 package = Draft202012Validator(schema)
-manifest={"schemaVersion":1,"version":"1.0.0","files":[{"name":n,"path":n+".json","version":"1.0.0","sha256":"0"*64} for n in ("book","test","dictionary")]}
-print(json.dumps([package.is_valid(dict(manifest=manifest, **{n:x[n] for n in ("book","test","dictionary")})) for x in json.load(sys.stdin)]))
+def package_for(x):
+    names = ["book","test","dictionary"] + (["library"] if "library" in x else [])
+    manifest={"schemaVersion":1,"version":"1.0.0","files":[{"name":n,"path":n+".json","version":"1.0.0","sha256":"0"*64} for n in names]}
+    return dict(manifest=manifest, **{n:x[n] for n in names})
+print(json.dumps([package.is_valid(package_for(x)) for x in json.load(sys.stdin)]))
 `, schemaFile], { input: JSON.stringify(fixtures), encoding: 'utf8' }));
 for (const [i, fixture] of fixtures.entries()) {
   test('shared contract: ' + fixture.id, () => {
