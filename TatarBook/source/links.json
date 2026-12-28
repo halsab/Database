@@ -45,5 +45,10 @@
   {"from":"l081","to":"t040","kind":"test"},
   {"from":"l084","to":"t041","kind":"test"},
   {"from":"l097","to":"t049","kind":"test"},
-  {"from":"l-c39","to":"t009","kind":"test"}
+  {"from":"l-c39","to":"t009","kind":"test"},
+  {"from":"b0220","to":"w05870","kind":"word","surface":"خلفه","anchor":{"paragraph":0,"token":0}},
+  {"from":"b0220","to":"w00037","kind":"word","surface":"شاكردلر","anchor":{"paragraph":1,"token":0}},
+  {"from":"b0220","to":"w05864","kind":"word","surface":"كرسيلرگه","anchor":{"paragraph":1,"token":3}},
+  {"from":"b0220","to":"w05870","kind":"word","surface":"خلفهنڭ","anchor":{"paragraph":2,"token":0}},
+  {"from":"b0202","to":"w00877","kind":"word","surface":"صحرالر","anchor":{"paragraph":1,"token":4}}
 ]
