@@ -192,6 +192,86 @@ function tableBlock(lines, hint) {
   });
 }
 
+// The same block parser serves textbook entries and quiz passages/prompts.
+function contentBlock(fields, blockID, hint, reveal, revealFor) {
+  requireContent(blockID && fields.size, hint + ': отсутствует ID или содержимое блока');
+  const result = { id: blockID, kind: 'block', ...(reveal ? { reveal, revealFor } : {}) };
+  for (const [kind, field] of fields) {
+    const lines = body(field);
+    if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
+    else if (kind === 'rule') {
+      requireContent(lines.some(line => line.trim()), hint + ': пустое правило');
+      result[kind] = paragraphs(lines, hint);
+    } else result[kind] = tableBlock(lines, hint);
+  }
+  return result;
+}
+
+const quizCatalog = {
+  rules: ['alphabet', 'vowels', 'consonants', 'orthography', 'affixes', 'loanwords'],
+  reading: ['decoding', 'comprehension', 'historical'],
+};
+
+export function validQuizCatalog(quiz) {
+  return Object.hasOwn(quizCatalog, quiz.category) &&
+    quizCatalog[quiz.category].includes(quiz.topic) &&
+    (quiz.category === 'reading' ? [1, 2, 3].includes(quiz.level) : quiz.level === undefined);
+}
+
+function quizBlocks(lines, hint) {
+  const entries = [];
+  let fields, part;
+  for (const line of lines) {
+    const entry = /^<!-- tatarbook:entry ([a-z0-9][a-z0-9-]*) -->$/.exec(line);
+    if (entry) {
+      fields = new Map();
+      entries.push([entry[1], fields]);
+      part = undefined;
+      continue;
+    }
+    const kind = kinds.find(k => k !== 'child' && marker(k) === line);
+    if (kind) {
+      requireContent(fields && !fields.has(kind), hint + ': блок вне записи или повтор вида ' + kind);
+      part = [];
+      fields.set(kind, part);
+      continue;
+    }
+    requireContent((part || line === '') && !/^<!-- tatarbook:(?:entry|reveal|child)/.test(line),
+      hint + ': неверный блок задания');
+    part?.push(line);
+  }
+  requireContent(entries.length, hint + ': пустой раздел задания');
+  return entries.map(([id, fields]) => contentBlock(fields, id, hint));
+}
+
+function quizQuestion(section, file) {
+  const id = /^([a-z0-9][a-z0-9-]*)\n\n/.exec(section);
+  requireContent(id, file + ': неверный вопрос');
+  const hint = file + ': ' + id[1];
+  const sections = section.slice(id[0].length).split(/^<!-- quiz:(context|prompt|explanation|options) -->\n/m);
+  requireContent(sections[0] === '' && sections.length % 2 === 1, hint + ': неверный раздел вопроса');
+  const parts = new Map();
+  for (let i = 1; i < sections.length; i += 2) {
+    const name = sections[i];
+    requireContent(!parts.has(name), hint + ': повтор раздела ' + name);
+    parts.set(name, sections[i + 1].trimEnd());
+  }
+  const expected = [...(parts.has('context') ? ['context'] : []), 'prompt',
+    ...(parts.has('explanation') ? ['explanation'] : []), 'options'];
+  requireContent(expected.join(',') === [...parts.keys()].join(','), hint + ': неверный порядок разделов вопроса');
+  const options = parts.get('options').split(/\n(?=- )/).map(line => {
+    const option = /^- \[([ x])\] <!-- ([a-z0-9-]+) --> (.+(?:\n  .*)*)$/.exec(line);
+    requireContent(option && !/^\s+[-*+]\s+\[[^\]\n]*\]/m.test(option[3]), hint + ': неверный ответ');
+    return { id: option[2], text: option[3].replaceAll('\n  ', '\n'), isCorrect: option[1] === 'x' };
+  });
+  const result = { id: id[1] };
+  for (const name of ['context', 'prompt', 'explanation']) {
+    if (parts.has(name)) result[name] = quizBlocks(normalizedLines(parts.get(name)), hint + ': ' + name);
+  }
+  result.options = options;
+  return result;
+}
+
 export async function bookFromVault(folder, captured) {
   const base = captured ? absoluteFolder(folder) : await realpath(folder);
   const seen = new Set();
@@ -275,16 +355,7 @@ export async function bookFromVault(folder, captured) {
       }
       requireContent(blockID, hint + ': отсутствует ID блока');
       requireContent(Boolean(reveal) === Boolean(revealFor), hint + ': reveal требует явный reveal-for');
-      const result = { id: blockID, kind: 'block', ...(reveal ? { reveal, revealFor } : {}) };
-      for (const [kind, field] of fields) {
-        const lines = body(field);
-        if (kind === 'text' || kind === 'list') result[kind] = textBlock(lines, kind, hint);
-        else if (kind === 'rule') {
-          requireContent(lines.some(line => line.trim()), hint + ': пустое правило');
-          result[kind] = paragraphs(lines, hint);
-        } else result[kind] = tableBlock(lines, hint);
-      }
-      contents.push(result);
+      contents.push(contentBlock(fields, blockID, hint, reveal, revealFor));
     }
     if (role && ['lesson', 'practice', 'reading'].includes(role)) {
       requireContent(contents.some(item => item.kind === 'block' && !item.reveal), hint + ': у урока нет материала');
@@ -322,19 +393,14 @@ export async function testsFromVault(folder, captured) {
   return Promise.all(names.map(async file => {
     const path = resolve(base, file);
     requireContent(captured || await realpath(path) === path, file + ': ссылка');
-    const [header, ...sections] = (captured ? captured.get(path) : await readUtf8(path)).replaceAll('\r\n', '\n').trimEnd().split('\n\n## ');
-    const title = /^# (.+)\n<!-- test ([a-z0-9-]+) -->$/.exec(header);
+    const [header, ...sections] = (captured ? captured.get(path) : await readUtf8(path))
+      .replaceAll('\r\n', '\n').trimEnd().split(/\n\n## (?=[a-z0-9][a-z0-9-]*\n\n<!-- quiz:)/);
+    const title = /^# (.+)\n<!-- test ([a-z0-9-]+) -->\n<!-- quiz:catalog (rules|reading) ([a-z]+)(?: ([123]))? -->$/.exec(header);
     requireContent(title && sections.length, file + ': заголовок теста или вопросы');
-    const questions = sections.map(section => {
-      const match = /^([a-z0-9-]+)\n\n([\s\S]+?)\n\n(- \[[ x]\] [\s\S]+)$/.exec(section);
-      requireContent(match && !/^\s*(?:## |[-*+]\s+\[[^\]\n]*\])/m.test(match[2]), file + ': неверный вопрос');
-      const options = match[3].split(/\n(?=- )/).map(line => {
-        const option = /^- \[([ x])\] <!-- ([a-z0-9-]+) --> (.+(?:\n  .*)*)$/.exec(line);
-        requireContent(option && !/^\s+[-*+]\s+\[[^\]\n]*\]/m.test(option[3]), file + ': неверный ответ в ' + match[1]);
-        return { id: option[2], text: option[3].replaceAll('\n  ', '\n'), isCorrect: option[1] === 'x' };
-      });
-      return { id: match[1], text: match[2], options };
-    });
-    return { id: title[2], name: title[1], questions };
+    const quiz = { id: title[2], name: title[1], category: title[3], topic: title[4],
+      ...(title[5] ? { level: Number(title[5]) } : {}) };
+    requireContent(validQuizCatalog(quiz), file + ': неверная категория, тема или уровень');
+    quiz.questions = sections.map(section => quizQuestion(section, file));
+    return quiz;
   }));
 }
