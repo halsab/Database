@@ -82,5 +82,11 @@
   {"from":"b0214","to":"w05890","kind":"word","surface":"سجده","anchor":{"paragraph":3,"token":6}},
   {"from":"b0214","to":"w02941","kind":"word","surface":"احتمالى","anchor":{"paragraph":3,"token":9}},
   {"from":"b0212","to":"w05894","kind":"word","surface":"اوبقن","anchor":{"paragraph":10,"token":2}},
-  {"from":"b0238","to":"w03167","kind":"word","surface":"تكبرله‌نب","anchor":{"paragraph":1,"token":10}}
+  {"from":"b0238","to":"w03167","kind":"word","surface":"تكبرله‌نب","anchor":{"paragraph":1,"token":10}},
+  {"from":"b0228","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":1,"token":13}},
+  {"from":"b0210","to":"w04364","kind":"word","surface":"وفهم","anchor":{"paragraph":0,"token":0}},
+  {"from":"b0210","to":"w05637","kind":"word","surface":"فراستين","anchor":{"paragraph":0,"token":1}},
+  {"from":"b0210","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":1,"token":5}},
+  {"from":"b0210","to":"w02030","kind":"word","surface":"عجيبلنوب","anchor":{"paragraph":2,"token":2}},
+  {"from":"b0210","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":4,"token":8}}
 ]
