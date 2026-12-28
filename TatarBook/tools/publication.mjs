@@ -210,6 +210,8 @@ export async function captureSource(root) {
     snapshot: digest(JSON.stringify(entries.map(([path, sha]) => [relative(source, path), sha]))),
     book: section('book'),
     tests: section('tests'),
+    library: section('library'),
+    libraryLinks: filesByPath.get(join(source, 'library/links.json')),
     tsv: filesByPath.get(join(source, 'dictionary.tsv')),
     links: filesByPath.get(join(source, 'links.json')),
   };
