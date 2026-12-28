@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.8",
+  "version": "0.0.9",
   "files": [
     {
       "name": "book",
       "path": "book.json",
-      "version": "0.1.72",
-      "sha256": "8624822619e57a5bfe6d48cea275e85a273e7ffe5010212054189768caa0e359"
+      "version": "0.1.73",
+      "sha256": "6cc34d8deb396e10068f5356cce8ac36d400a1110f2066a4bd75bea82daf6c84"
     },
     {
       "name": "test",
       "path": "test.json",
-      "version": "0.0.59",
-      "sha256": "6f99a7c9a5c0fc8d9063a7047846e02ed441b9ec4e443f2330d2ab0cdf125b45"
+      "version": "0.0.60",
+      "sha256": "bd5c718c4df0d12da47866a3b9cafe4709af2e3e3f657aca8d683951bd5360e7"
     },
     {
       "name": "dictionary",

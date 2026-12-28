@@ -165,7 +165,7 @@ test('test sets must not silently disappear into subdirectories', async t => {
 test('reject malformed or indented option markers rather than silently publishing them as prose', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'tatarbook-quiz-markers-'));
   t.after(() => import('node:fs/promises').then(({rm}) => rm(dir, {recursive:true, force:true})));
-  const prefix = '# Test\n<!-- test t1 -->\n\n## q1\n\nQuestion\n\n';
+  const prefix = '# Test\n<!-- test t1 -->\n<!-- quiz:catalog rules alphabet -->\n\n## q1\n\n<!-- quiz:prompt -->\n<!-- tatarbook:entry q1-prompt -->\n<!-- tatarbook:text -->\nQuestion\n\n<!-- quiz:options -->\n';
   for (const body of [
     '- [X] <!-- a0 --> Invalid\n\n- [ ] <!-- a1 --> No\n- [x] <!-- a2 --> Yes\n',
     '- [ ] <!-- a1 --> No\n  - [x] <!-- a3 --> Another right\n- [x] <!-- a2 --> Yes\n',
@@ -227,4 +227,30 @@ test('numbered questions have one ordered answer item per question', async () =>
     pairs++;
   }
   assert.ok(pairs > 0);
+});
+
+test('quiz catalog explicitly validates topic and reading level, independently of names', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'tatarbook-quiz-catalog-'));
+  t.after(() => import('node:fs/promises').then(({rm}) => rm(dir, {recursive:true, force:true})));
+  const filename = join(dir, 'quiz.md');
+  const source = (catalog) => '# An unrelated title\n<!-- test t1 -->\n<!-- quiz:catalog ' + catalog + ' -->\n\n## q1\n\n<!-- quiz:context -->\n<!-- tatarbook:entry q-context -->\n<!-- tatarbook:text -->\n<!-- tatarbook:style-arabic -->\nب\n\n<!-- quiz:prompt -->\n<!-- tatarbook:entry q-prompt -->\n<!-- tatarbook:list -->\n1. First\n2. Second\n\n<!-- quiz:explanation -->\n<!-- tatarbook:entry q-explain -->\n<!-- tatarbook:rule -->\nRule\n\n<!-- quiz:options -->\n- [x] <!-- a1 --> Yes\n- [ ] <!-- a2 --> No\n';
+  await writeFile(filename, source('reading comprehension 2'));
+  const [quiz] = await testsFromVault(dir);
+  assert.equal(quiz.category, 'reading');
+  assert.equal(quiz.level, 2);
+  assert.deepEqual(quiz.questions[0].context, [{id:'q-context',kind:'block',text:{style:'arabic',texts:['ب']}}]);
+  assert.deepEqual(quiz.questions[0].prompt, [{id:'q-prompt',kind:'block',list:{style:'ordered',texts:['First','Second']}}]);
+  assert.deepEqual(quiz.questions[0].explanation, [{id:'q-explain',kind:'block',rule:['Rule']}]);
+  for (const bad of ['reading alphabet 1','reading decoding','rules alphabet 1','rules nonsense']) {
+    await writeFile(filename, source(bad));
+    await assert.rejects(testsFromVault(dir), /категория/);
+  }
+  for (const bad of [
+    source('rules alphabet').replace('<!-- quiz:prompt -->', '<!-- quiz:context -->'),
+    source('rules alphabet').replace('<!-- tatarbook:rule -->', '<!-- tatarbook:child -->'),
+    source('rules alphabet').replace('<!-- quiz:options -->', '<!-- quiz:unknown -->')
+  ]) {
+    await writeFile(filename, bad);
+    await assert.rejects(testsFromVault(dir));
+  }
 });

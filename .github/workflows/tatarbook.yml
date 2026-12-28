@@ -57,3 +57,16 @@ jobs:
           "$RUNNER_TEMP/tatarbook-check-contract" \
             "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
             "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate learning and exam session logic (Linux)
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/dev') || (github.event_name == 'pull_request' && github.base_ref == 'dev')
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/TatarBook/Views/TabBar/Test/Content/TestGameViewModel.swift" \
+            "$app/scripts/test-grading.swift" -o "$RUNNER_TEMP/tatarbook-check-quiz"
+          "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/test.json"
