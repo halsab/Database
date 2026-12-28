@@ -141,5 +141,9 @@
   {"from":"lib-ibrahimov-yaz-bashy-p130","to":"w00281","kind":"word","surface":"پرى","anchor":{"paragraph":0,"token":65}},
   {"from":"lib-ibrahimov-yaz-bashy-p131","to":"w01961","kind":"word","surface":"مومين","anchor":{"paragraph":0,"token":109}},
   {"from":"lib-ibrahimov-yaz-bashy-p133","to":"w00276","kind":"word","surface":"بيان","anchor":{"paragraph":0,"token":16}},
-  {"from":"lib-ibrahimov-yaz-bashy-p145","to":"w03650","kind":"word","surface":"سنه","anchor":{"paragraph":0,"token":4}}
+  {"from":"lib-ibrahimov-yaz-bashy-p145","to":"w03650","kind":"word","surface":"سنه","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-su-anasy-p02","to":"w00218","kind":"word","surface":"شايد","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-tukay-su-anasy-p13","to":"w05956","kind":"word","surface":"ايچماسام","anchor":{"paragraph":0,"token":16}},
+  {"from":"lib-tukay-su-anasy-p18","to":"w00830","kind":"word","surface":"قصه‌نى","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-su-anasy-p23","to":"w00926","kind":"word","surface":"اوغلڭ","anchor":{"paragraph":0,"token":15}}
 ]
