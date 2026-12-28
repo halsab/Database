@@ -60,5 +60,6 @@
   {"from":"lib-dardemand-bellu-p03","to":"w02174","kind":"word","surface":"سنبلكايم","anchor":{"paragraph":0,"token":14}},
   {"from":"lib-dardemand-kyitga-1908-03-p01","to":"w00073","kind":"word","surface":"زارن","anchor":{"paragraph":0,"token":12}},
   {"from":"lib-dardemand-kyitga-1908-03-p01","to":"w05307","kind":"word","surface":"خام","anchor":{"paragraph":0,"token":15}},
-  {"from":"lib-dardemand-kyitga-1908-03-p01","to":"w05307","kind":"word","surface":"خام","anchor":{"paragraph":0,"token":20}}
+  {"from":"lib-dardemand-kyitga-1908-03-p01","to":"w05307","kind":"word","surface":"خام","anchor":{"paragraph":0,"token":20}},
+  {"from":"lib-dardemand-igtizar-p01","to":"w03511","kind":"word","surface":"طبعا","anchor":{"paragraph":0,"token":3}}
 ]
