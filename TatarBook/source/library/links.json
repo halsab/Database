@@ -44,5 +44,14 @@
   {"from":"lib-nasiri-patshah-osta-p01","to":"w00272","kind":"word","surface":"بس","anchor":{"paragraph":0,"token":73}},
   {"from":"lib-nasiri-patshah-osta-p01","to":"w00185","kind":"word","surface":"امر","anchor":{"paragraph":0,"token":91}},
   {"from":"lib-nasiri-patshah-osta-p01","to":"w05725","kind":"word","surface":"شاد","anchor":{"paragraph":0,"token":146}},
-  {"from":"lib-nasiri-patshah-osta-p01","to":"w05642","kind":"word","surface":"خلعت","anchor":{"paragraph":0,"token":158}}
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w05642","kind":"word","surface":"خلعت","anchor":{"paragraph":0,"token":158}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w05911","kind":"word","surface":"قديمده","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w01963","kind":"word","surface":"ميزانن","anchor":{"paragraph":0,"token":24}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00102","kind":"word","surface":"مرادى","anchor":{"paragraph":0,"token":31}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00272","kind":"word","surface":"بس","anchor":{"paragraph":0,"token":74}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w02141","kind":"word","surface":"اجلى","anchor":{"paragraph":0,"token":87}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":127}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00104","kind":"word","surface":"محتاج","anchor":{"paragraph":0,"token":129}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00090","kind":"word","surface":"عاجز","anchor":{"paragraph":0,"token":139}},
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w01958","kind":"word","surface":"مقبوللردن","anchor":{"paragraph":0,"token":156}}
 ]
