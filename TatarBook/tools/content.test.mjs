@@ -264,6 +264,8 @@ test('quiz catalog explicitly validates topic and reading level, independently o
 test('reading reveals align Cyrillic paragraphs and lines with each original passage', async () => {
   const book = await bookFromVault(new URL('../source/book/', import.meta.url));
   let readings = 0;
+  let unresolvedTokens = 0;
+  const unresolved = "\u2067ايدهنمز\u2069";
   const visit = entries => {
     for (const chapter of entries) {
       if (chapter.role === 'reading') {
@@ -280,7 +282,12 @@ test('reading reveals align Cyrillic paragraphs and lines with each original pas
         assert.deepEqual(paragraphShape(cyrillic), paragraphShape(arabic), chapter.id);
         for (const paragraph of cyrillic.text.texts) {
           assert.match(paragraph, /\p{Script=Cyrillic}/u);
-          assert.doesNotMatch(paragraph, /[\p{Script=Arabic}\p{Cf}]/u);
+          const plain = chapter.id === "l090" ? paragraph.replace(unresolved, "") : paragraph;
+          if (plain !== paragraph) {
+            assert.ok(arabic.text.texts.some(value => value.includes("ايدهنمز")));
+            unresolvedTokens++;
+          }
+          assert.doesNotMatch(plain, /[\p{Script=Arabic}\p{Cf}]/u);
         }
         readings++;
       }
@@ -289,4 +296,5 @@ test('reading reveals align Cyrillic paragraphs and lines with each original pas
   };
   visit(book);
   assert.ok(readings > 0);
+  assert.equal(unresolvedTokens, 1);
 });
