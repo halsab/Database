@@ -29,6 +29,13 @@ test('library authoring preserves exact marks, isolates, joiners, whitespace and
   assert(!JSON.stringify(work).includes('Synthetic parser fixture only'));
 });
 
+test('library authoring keeps exact Cyrillic and Latin quotations within an Arabic original', () => {
+  const mixed = source.replace('⁧تكبرله‌نب.⁩  ', '⁧تكبرله‌نب «ABC» «Абв».⁩  ');
+  const work = libraryWorkFromMarkdown(mixed, 'lib-example.md');
+  assert.equal(work.sections[0].paragraphs[0].original.text.texts[0], '⁧نَوبتنده، ٧–١٠⁩\n⁧تكبرله‌نب «ABC» «Абв».⁩  ');
+  assert.throws(() => libraryWorkFromMarkdown(mixed.replace('⁧تكبرله‌نب «ABC» «Абв».⁩  ', '⁧تكبرله‌نب «ABCDEFGHIJKLMNOPQRSTUVWXYZ» «Абв».⁩  '), 'lib-example.md'), /преимущественно/);
+});
+
 test('library authoring rejects missing provenance, script, partner, and skipped section hierarchy', () => {
   for (const bad of [
     source.replace('<!-- source: Synthetic parser fixture only, p. 1 -->\n',''),

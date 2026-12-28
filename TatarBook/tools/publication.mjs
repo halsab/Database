@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
 import { validateWordAnchor } from './word-anchors.mjs';
-import { libraryFromVault, hasArabic, hasCyrillic } from './library.mjs';
+import { libraryFromVault, hasArabic, hasCyrillic, hasArabicMajority } from './library.mjs';
 
 const requiredNames = ['book', 'test', 'dictionary'];
 const names = [...requiredNames, 'library'];
@@ -174,7 +174,7 @@ export function validate({ book, test, dictionary, library }) {
             block.list === undefined && block.hTable === undefined && block.vTable === undefined && block.rule === undefined &&
             block.text?.style === 'arabic' && block.text.title === undefined && block.text.footer === undefined &&
             Array.isArray(block.text.texts) && block.text.texts.length === 1 &&
-            visibleString(block.text.texts[0]) && hasArabic(block.text.texts[0]) && !hasCyrillic(block.text.texts[0]) &&
+            visibleString(block.text.texts[0]) && hasArabic(block.text.texts[0]) &&
             visibleString(paragraph.readingTt) && hasCyrillic(paragraph.readingTt) && !hasArabic(paragraph.readingTt),
             section.id + ': нужна выровненная пара оригинала и кириллического прочтения');
           addLibrary(block, 'block');
@@ -190,6 +190,7 @@ export function validate({ book, test, dictionary, library }) {
         work.id + ': неверные метаданные произведения');
       addLibrary(work, 'chapter');
       visitLibrary(work.sections);
+      assert(hasArabicMajority(work.sections), work.id + ': оригинал должен быть преимущественно арабографическим');
     }
   }
   const seen = new Set();
