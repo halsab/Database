@@ -85,5 +85,21 @@
   {"from":"lib-nasiri-misyr-patshah-shihabeddin-p23","to":"w02926","kind":"word","surface":"التفات","anchor":{"paragraph":0,"token":12}},
   {"from":"lib-nasiri-misyr-patshah-shihabeddin-p23","to":"w00087","kind":"word","surface":"عذر","anchor":{"paragraph":0,"token":32}},
   {"from":"lib-nasiri-misyr-patshah-shihabeddin-p24","to":"w00356","kind":"word","surface":"ذوقنه","anchor":{"paragraph":0,"token":16}},
-  {"from":"lib-nasiri-misyr-patshah-shihabeddin-p24","to":"w00379","kind":"word","surface":"صحبت","anchor":{"paragraph":0,"token":24}}
+  {"from":"lib-nasiri-misyr-patshah-shihabeddin-p24","to":"w00379","kind":"word","surface":"صحبت","anchor":{"paragraph":0,"token":24}},
+  {"from":"lib-tukay-shurale-p02","to":"w02928","kind":"word","surface":"گرچه","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-tukay-shurale-p07","to":"w01513","kind":"word","surface":"عسكر","anchor":{"paragraph":0,"token":5}},
+  {"from":"lib-tukay-shurale-p08","to":"w01250","kind":"word","surface":"جوكه","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-tukay-shurale-p14","to":"w05625","kind":"word","surface":"ناملرى","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-shurale-p14","to":"w05603","kind":"word","surface":"صولتلرى","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-tukay-shurale-p19","to":"w00954","kind":"word","surface":"عقلمدن","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-tukay-shurale-p20","to":"w00313","kind":"word","surface":"جهان","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-tukay-shurale-p22","to":"w00281","kind":"word","surface":"په‌ريلر","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-tukay-shurale-p35","to":"w01266","kind":"word","surface":"آرشندن","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-tukay-shurale-p37","to":"w00927","kind":"word","surface":"اوغرى","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-tukay-shurale-p44","to":"w02127","kind":"word","surface":"اوشبو","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-tukay-shurale-p45","to":"w00985","kind":"word","surface":"جارغى","anchor":{"paragraph":0,"token":5}},
+  {"from":"lib-tukay-shurale-p47","to":"w01279","kind":"word","surface":"آغزن","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-shurale-p49","to":"w00969","kind":"word","surface":"انسان","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-tukay-shurale-p53","to":"w00926","kind":"word","surface":"اوغلڭگه","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-tukay-shurale-p56","to":"w00954","kind":"word","surface":"عقلندن","anchor":{"paragraph":0,"token":3}}
 ]
