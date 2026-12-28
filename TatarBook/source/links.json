@@ -110,5 +110,21 @@
   {"from":"l057","to":"t039","kind":"test"},
   {"from":"l076","to":"t019","kind":"test"},
   {"from":"l076","to":"t032","kind":"test"},
-  {"from":"l097","to":"t035","kind":"test"}
+  {"from":"l097","to":"t035","kind":"test"},
+  {"from":"t019-q02-context-1","to":"w05864","kind":"word","surface":"كرسيلرگه","anchor":{"paragraph":0,"token":6}},
+  {"from":"t026-q02-context-1","to":"w05858","kind":"word","surface":"چاماشير","anchor":{"paragraph":0,"token":2}},
+  {"from":"t030-q01-context-2","to":"w05875","kind":"word","surface":"تسبيح","anchor":{"paragraph":0,"token":21}},
+  {"from":"t030-q04-context-2","to":"w05875","kind":"word","surface":"تسبيح","anchor":{"paragraph":0,"token":5}},
+  {"from":"t030-q04-context-3","to":"w05876","kind":"word","surface":"درويشلگنده","anchor":{"paragraph":0,"token":5}},
+  {"from":"t030-q05-context-2","to":"w05875","kind":"word","surface":"تسبيح","anchor":{"paragraph":0,"token":5}},
+  {"from":"t030-q05-context-3","to":"w05876","kind":"word","surface":"درويشلگنده","anchor":{"paragraph":0,"token":5}},
+  {"from":"t028-q05-context-3","to":"w04847","kind":"word","surface":"راضى","anchor":{"paragraph":0,"token":1}},
+  {"from":"t029-q01-context-2","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":1}},
+  {"from":"t029-q02-context-2","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":1}},
+  {"from":"t029-q04-context-2","to":"w05928","kind":"word","surface":"فقيرچيلكندن","anchor":{"paragraph":0,"token":3}},
+  {"from":"t041-q01-context-1","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":0,"token":17}},
+  {"from":"t041-q02-context-1","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":0,"token":17}},
+  {"from":"t041-q03-context-1","to":"w02030","kind":"word","surface":"عجيبلنوب","anchor":{"paragraph":0,"token":2}},
+  {"from":"t041-q05-context-1","to":"w05877","kind":"word","surface":"طاباق","anchor":{"paragraph":0,"token":20}},
+  {"from":"t047-q04-context-1","to":"w05882","kind":"word","surface":"معصوملنم","anchor":{"paragraph":0,"token":1}}
 ]
