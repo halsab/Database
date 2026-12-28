@@ -53,5 +53,9 @@
   {"from":"lib-nasiri-jomard-bakkal-p01","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":127}},
   {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00104","kind":"word","surface":"محتاج","anchor":{"paragraph":0,"token":129}},
   {"from":"lib-nasiri-jomard-bakkal-p01","to":"w00090","kind":"word","surface":"عاجز","anchor":{"paragraph":0,"token":139}},
-  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w01958","kind":"word","surface":"مقبوللردن","anchor":{"paragraph":0,"token":156}}
+  {"from":"lib-nasiri-jomard-bakkal-p01","to":"w01958","kind":"word","surface":"مقبوللردن","anchor":{"paragraph":0,"token":156}},
+  {"from":"lib-dardemand-bellu-p02","to":"w03748","kind":"word","surface":"خوبلار","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-dardemand-bellu-p02","to":"w03748","kind":"word","surface":"خوبى","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-dardemand-bellu-p03","to":"w02174","kind":"word","surface":"سنبللرنى","anchor":{"paragraph":0,"token":9}},
+  {"from":"lib-dardemand-bellu-p03","to":"w02174","kind":"word","surface":"سنبلكايم","anchor":{"paragraph":0,"token":14}}
 ]
