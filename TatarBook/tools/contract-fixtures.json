@@ -12407,5 +12407,546 @@
         }
       ]
     }
+  },
+  {
+    "id": "library-null-title",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": null,
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ],
+              "sections": [
+                {
+                  "id": "lib-s2",
+                  "title": "Бүлекчә",
+                  "paragraphs": [
+                    {
+                      "original": {
+                        "id": "lib-p2",
+                        "kind": "block",
+                        "text": {
+                          "style": "arabic",
+                          "texts": [
+                            "⁧سوز\nسوز⁩"
+                          ]
+                        }
+                      },
+                      "readingTt": "Сүз\nсүз"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-null-children",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ],
+              "sections": null
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-null-payload",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": null
+  },
+  {
+    "id": "library-empty-children",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ],
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 0
+          }
+        },
+        {
+          "from": "lib-p1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "سوز",
+          "anchor": {
+            "paragraph": 0,
+            "token": 3
+          }
+        }
+      ]
+    }
   }
 ]
