@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.14",
+  "version": "0.0.15",
   "files": [
     {
       "name": "book",
@@ -23,8 +23,8 @@
     {
       "name": "library",
       "path": "library.json",
-      "version": "0.0.1",
-      "sha256": "5f9c41da60f99ea3ddb00d0ff1ec34c4acc374e47645569421890af984b3c97f"
+      "version": "0.0.2",
+      "sha256": "801618200fb158a663988d7374f5a81102ea9656124d2e448adaae36db4ee6b3"
     }
   ]
 }
