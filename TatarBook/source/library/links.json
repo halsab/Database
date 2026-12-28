@@ -286,5 +286,14 @@
   {"from":"lib-kamal-avyl-mogallime-p031","to":"w00254","kind":"word","surface":"اذنى","anchor":{"paragraph":0,"token":37}},
   {"from":"lib-kamal-avyl-mogallime-p031","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":45}},
   {"from":"lib-kamal-avyl-mogallime-p034","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":24}},
-  {"from":"lib-kamal-avyl-mogallime-p035","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":47}}
+  {"from":"lib-kamal-avyl-mogallime-p035","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":47}},
+  {"from":"lib-tukay-yapun-hikayase-p002","to":"w02584","kind":"word","surface":"رزقلانغان","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-tukay-yapun-hikayase-p004","to":"w04321","kind":"word","surface":"فقير","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-yapun-hikayase-p008","to":"w00856","kind":"word","surface":"تختم","anchor":{"paragraph":0,"token":22}},
+  {"from":"lib-tukay-yapun-hikayase-p011","to":"w00090","kind":"word","surface":"عاجز","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-tukay-yapun-hikayase-p014","to":"w00313","kind":"word","surface":"جهانغه","anchor":{"paragraph":0,"token":18}},
+  {"from":"lib-tukay-yapun-hikayase-p016","to":"w00877","kind":"word","surface":"صحرا","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-tukay-yapun-hikayase-p021","to":"w00969","kind":"word","surface":"انسان","anchor":{"paragraph":0,"token":5}},
+  {"from":"lib-tukay-yapun-hikayase-p023","to":"w02810","kind":"word","surface":"اجتهادلى","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-tukay-yapun-hikayase-p023","to":"w00093","kind":"word","surface":"قدرت","anchor":{"paragraph":0,"token":10}}
 ]
