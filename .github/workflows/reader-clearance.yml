@@ -1,4 +1,4 @@
-name: Reader clearance exact check
+name: Reader clearance merged dev check
 on:
   push:
     branches: [verify/reader-clearance-pinned]
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="b34c32dde13198fc45d43706085af2c6c5cdacf1"
+          app_sha="6487403aff8d2112a0850b9832fdce4d9a2b12b6"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Pinned reader commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
