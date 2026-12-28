@@ -277,5 +277,14 @@
   {"from":"lib-kamal-sukbay-p029","to":"w02933","kind":"word","surface":"جفالارغه","anchor":{"paragraph":0,"token":26}},
   {"from":"lib-kamal-sukbay-p030","to":"w02653","kind":"word","surface":"جاوچى","anchor":{"paragraph":0,"token":27}},
   {"from":"lib-kamal-sukbay-p030","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":94}},
-  {"from":"lib-kamal-sukbay-p030","to":"w04360","kind":"word","surface":"الحاصل","anchor":{"paragraph":0,"token":108}}
+  {"from":"lib-kamal-sukbay-p030","to":"w04360","kind":"word","surface":"الحاصل","anchor":{"paragraph":0,"token":108}},
+  {"from":"lib-kamal-avyl-mogallime-p010","to":"w05870","kind":"word","surface":"خلفه‌مزده","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-kamal-avyl-mogallime-p020","to":"w05710","kind":"word","surface":"شاگرد","anchor":{"paragraph":0,"token":13}},
+  {"from":"lib-kamal-avyl-mogallime-p020","to":"w03368","kind":"word","surface":"مقدس","anchor":{"paragraph":0,"token":66}},
+  {"from":"lib-kamal-avyl-mogallime-p022","to":"w00966","kind":"word","surface":"مركز","anchor":{"paragraph":0,"token":87}},
+  {"from":"lib-kamal-avyl-mogallime-p023","to":"w04660","kind":"word","surface":"شهادتنامه‌لرڭز","anchor":{"paragraph":0,"token":91}},
+  {"from":"lib-kamal-avyl-mogallime-p031","to":"w00254","kind":"word","surface":"اذنى","anchor":{"paragraph":0,"token":37}},
+  {"from":"lib-kamal-avyl-mogallime-p031","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":45}},
+  {"from":"lib-kamal-avyl-mogallime-p034","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":24}},
+  {"from":"lib-kamal-avyl-mogallime-p035","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":47}}
 ]
