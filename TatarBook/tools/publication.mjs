@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, rename, mkdir, rm, writeFile, realpath, lstat } from 'node:fs/promises';
-import { join, relative, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
@@ -236,9 +236,77 @@ async function assertUnlocked(root) {
   throw new Error('Обнаружен .publication-lock: проверьте, завершился ли другой prepare. После аварии восстановите согласованный пакет из Git, затем удалите каталог блокировки (см. README).');
 }
 
-function validateSchema(root, output) {
+const workPath = (id, hash) => `library/works/${id}/${hash}.json`;
+function validDescriptor(descriptor) {
+  assert(/^[a-z0-9][a-z0-9-]*$/.test(descriptor.id) && /^[0-9a-f]{64}$/.test(descriptor.sha256) &&
+    descriptor.path === workPath(descriptor.id, descriptor.sha256), 'Недопустимый адрес литературного текста');
+  validateVersion(descriptor.version);
+}
+async function readImmutable(root, name) {
+  const path = join(root, name + '.json');
+  let stat;
+  try { stat = await lstat(path); }
+  catch (error) { if (error.code === 'ENOENT') return undefined; throw error; }
+  assert(stat.isFile() && await realpath(path) === path, path + ': нужен обычный неизменяемый файл');
+  return read(root, name);
+}
+async function checkWorkDirectories(root, id) {
+  for (const dir of [join(root,'library'), join(root,'library/works'), join(root,'library/works',id)]) {
+    try { assert((await lstat(dir)).isDirectory() && await realpath(dir) === dir, dir + ': нужна обычная папка'); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+}
+
+// The full source graph has already passed global validation. Package only
+// lightweight metadata in library.json, and each exact work at a hash path.
+async function splitLibrary(root, source, prior, originals) {
+  const priorByID = new Map(), workFiles = {}, newWorkNames = [];
+  for (const descriptor of prior?.works ?? []) {
+    validDescriptor(descriptor);
+    assert(!priorByID.has(descriptor.id), 'Повтор ID произведения');
+    const name=descriptor.path.slice(0,-5), bytes=await readImmutable(root,name);
+    assert(bytes !== undefined && digest(bytes) === descriptor.sha256, 'Повреждён литературный текст ' + descriptor.id);
+    const payload=JSON.parse(bytes);
+    assert(payload.id === descriptor.id && payload.version === descriptor.version, 'Несовпадение ID/версии литературного текста');
+    originals[name]=bytes;
+    priorByID.set(descriptor.id,{descriptor,bytes});
+  }
+  function* paragraphs(sections) {
+    for (const section of sections) {
+      yield* section.paragraphs;
+      yield* paragraphs(section.sections ?? []);
+    }
+  }
+  const works=[];
+  for (const work of source.works) {
+    await checkWorkDirectories(root,work.id);
+    const ids=new Set([...paragraphs(work.sections)].map(p=>p.original.id));
+    const links=source.links.filter(link=>ids.has(link.from));
+    const old=priorByID.get(work.id);
+    let version=old?.descriptor.version ?? '0.0.1';
+    let bytes=encode({id:work.id,version,sections:work.sections,links});
+    if (old && bytes !== old.bytes) {
+      version=nextVersion(version);
+      bytes=encode({id:work.id,version,sections:work.sections,links});
+    }
+    const sha256=digest(bytes), path=workPath(work.id,sha256), name=path.slice(0,-5);
+    const existing=await readImmutable(root,name);
+    if (existing === undefined) newWorkNames.push(name);
+    else {
+      assert.equal(existing,bytes,'Нельзя перезаписать неизменяемый литературный текст ' + path);
+      originals[name]=existing;
+    }
+    workFiles[name]=bytes;
+    const {id,title,author,kind,level}=work;
+    works.push({id,title,author,kind,level,version,path,sha256});
+  }
+  return {works,workFiles,newWorkNames};
+}
+
+function validateSchema(root, output, workFiles = {}) {
   const python = process.env.TATARBOOK_SCHEMA_PYTHON || 'python3';
   const data = Object.fromEntries(Object.entries(output).map(([name, value]) => [name, JSON.parse(value)]));
+  if (data.library) data.libraryWorks = Object.values(workFiles).map(JSON.parse);
   execFileSync(python, [join(root, 'tools/schema.py'), '--stdin'], { input: JSON.stringify(data), stdio: ['pipe', 'pipe', 'inherit'] });
 }
 
@@ -270,61 +338,71 @@ export async function inspectPublication(root) {
   const changes = [];
   const originals = { manifest: old };
   const output = {};
+  let workFiles={}, newWorkNames=[];
   for (const name of names) {
     const path = name + '.json';
     const entry = previous.files.find(f => f.name === name);
+    let version;
     if (!entry && name === 'library') {
-      await assertAbsent(join(root, path));
-      const data = { version: '0.0.1', ...draft[name] };
-      output[name] = encode(data);
-      changes.push(name);
-      files.push({ name, path, version: data.version, sha256: digest(output[name]) });
-      continue;
+      await assertAbsent(join(root,path));
+      version='0.0.1';
+    } else {
+      assert(entry && entry.path === path && /^[0-9a-f]{64}$/.test(entry.sha256), 'Некорректная запись: ' + path);
+      version=validateVersion(entry.version);
+      originals[name]=await read(root,name);
+      assert.equal(digest(originals[name]),entry.sha256,'Повреждён пакет ' + path);
+      assert.equal(JSON.parse(originals[name]).version,version,'Несовпадение версии ' + path);
     }
-    assert(entry && entry.path === path && /^[0-9a-f]{64}$/.test(entry.sha256), 'Некорректная запись: ' + path);
-    const version = validateVersion(entry.version);
-    originals[name] = await read(root, name);
-    assert.equal(digest(originals[name]), entry.sha256, 'Повреждён пакет ' + path);
-    assert.equal(JSON.parse(originals[name]).version, version, 'Несовпадение версии ' + path);
-    const changed = encode({ version, ...draft[name] }) !== originals[name];
+    let body=draft[name];
+    if (name==='library') {
+      const split=await splitLibrary(root,draft.library,entry ? JSON.parse(originals[name]) : undefined,originals);
+      body={works:split.works};workFiles=split.workFiles;newWorkNames=split.newWorkNames;
+    }
+    const changed=!entry || encode({version,...body})!==originals[name];
     if (changed) changes.push(name);
-    const data = { version: changed ? nextVersion(version) : version, ...draft[name] };
-    output[name] = encode(data);
-    files.push({ name, path, version: data.version, sha256: digest(output[name]) });
+    const data={version:changed && entry ? nextVersion(version) : version,...body};
+    output[name]=encode(data);
+    files.push({name,path,version:data.version,sha256:digest(output[name])});
   }
   const version = changes.length ? nextVersion(previous.version) : previous.version;
   output.manifest = JSON.stringify({ schemaVersion: 1, version, files }, null, 2) + '\n';
   if (!changes.length) assert.equal(output.manifest, old, 'Неверный манифест');
-  validateSchema(root, output);
-  return { changes, originals, output, version, snapshot, warnings };
+  validateSchema(root, output, workFiles);
+  return { changes, originals, output, workFiles, newWorkNames, version, snapshot, warnings };
 }
 
 export function preview({ changes, version, warnings = [] }) {
   return ['Версия ' + version + ' · ' + (changes.join(', ') || 'без изменений'), ...warnings].join('\n');
 }
 
-export async function preparePublication(root, { changes, originals, output, snapshot }) {
+export async function preparePublication(root, { changes, originals, output, workFiles = {}, newWorkNames = [], snapshot }) {
   root = await realpath(root);
   await assertUnlocked(root);
   assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
   if (!changes.length) return [];
-  validateSchema(root, output);
+  validateSchema(root, output, workFiles);
   const stage = join(root, '.publication-lock');
   try { await mkdir(stage, { mode: 0o700 }); }
   catch (error) {
     if (error.code === 'EEXIST') await assertUnlocked(root);
     throw error;
   }
-  const keys = [...changes, 'manifest'];
+  const keys = [...newWorkNames, ...changes, 'manifest'];
   try {
-    for (const k of keys) await writeFile(join(stage, k), output[k]);
+    for (const k of keys) {
+      const stagedPath=join(stage,k);
+      await mkdir(dirname(stagedPath), {recursive:true});
+      await writeFile(stagedPath, workFiles[k] ?? output[k]);
+    }
     for (const [k, text] of Object.entries(originals)) assert.equal(await read(root, k), text, 'Изменён ' + k);
     for (const k of keys) if (!(k in originals)) await assertAbsent(join(root, k + '.json'));
     assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
     const written = [];
     try {
       for (const k of keys) {
-        await rename(join(stage, k), join(root, k + '.json'));
+        const path=join(root,k+'.json');
+        await mkdir(dirname(path),{recursive:true});
+        await rename(join(stage,k),path);
         written.push(k);
       }
       assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время записи');
