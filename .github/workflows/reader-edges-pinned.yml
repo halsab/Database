@@ -1,0 +1,152 @@
+name: Reader edges exact main check
+on:
+  push:
+    branches: [verify/main-reader-edges-candidate]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install jsonschema==4.23.0
+          echo "TATARBOOK_SCHEMA_PYTHON=$RUNNER_TEMP/schema/bin/python" >> "$GITHUB_ENV"
+      - name: Check chapter provenance
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node TatarBook/tools/chapter-sources.mjs "$BASE_SHA"
+          fi
+      - name: Check immutable artifact history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node TatarBook/tools/immutable-history.mjs "$BASE_SHA"
+          else
+            node TatarBook/tools/immutable-history.mjs
+          fi
+      - run: node TatarBook/tools/generate.mjs --check
+      - run: node --test TatarBook/tools/*.test.mjs
+      - run: $TATARBOOK_SCHEMA_PYTHON TatarBook/tools/schema.py
+      - name: Validate with the actual reader on the target branch
+        shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.base_ref || github.ref_name }}
+        run: |
+          app_url=https://github.com/halsab/TatarBook.git
+          target=main
+          app_sha="486ee78f7602b0204073c16ad6650c451ea0aedf"
+          [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "Pinned main reader commit: $app_sha"
+          app="$RUNNER_TEMP/tatarbook-reader"
+          git init -q "$app"
+          git -C "$app" fetch --no-tags --depth=1 "$app_url" "$app_sha"
+          git -C "$app" checkout --detach FETCH_HEAD
+          test "$(git -C "$app" rev-parse HEAD)" = "$app_sha"
+          swiftc --version
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/scripts/test-contract.swift" \
+            -o "$RUNNER_TEMP/tatarbook-check-contract"
+          "$RUNNER_TEMP/tatarbook-check-contract" \
+            "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
+            "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate book navigation and deferred search indexing (Linux)
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 6 -O \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/TatarBook/Services/AppLog.swift" \
+            "$app/scripts/linux/BookMarkdown.swift" \
+            "$app/TatarBook/Views/TabBar/Book/BookViewModel.swift" \
+            "$app/scripts/test-book-search.swift" \
+            -o "$RUNNER_TEMP/tatarbook-check-book-search"
+          "$RUNNER_TEMP/tatarbook-check-book-search" "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate library reading state and anchors (Linux)
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/scripts/test-library-reading.swift" -o "$RUNNER_TEMP/tatarbook-check-library-reading"
+          "$RUNNER_TEMP/tatarbook-check-library-reading" "$GITHUB_WORKSPACE/TatarBook"
+      - name: Validate learning and exam session logic (Linux)
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/tatarbook-reader"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          swiftc -swift-version 5 \
+            "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" \
+            "${models[@]}" \
+            "$app/TatarBook/Views/TabBar/Test/Content/TestGameViewModel.swift" \
+            "$app/scripts/test-grading.swift" -o "$RUNNER_TEMP/tatarbook-check-quiz"
+          test_path="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const m=JSON.parse(readFileSync("TatarBook/manifest.json","utf8")); process.stdout.write(m.files.find(x=>x.name==="test").path)')"
+          "$RUNNER_TEMP/tatarbook-check-quiz" "$GITHUB_WORKSPACE/TatarBook/$test_path"
+      - name: Validate cold start, bounded network recovery and cache (Linux)
+        shell: bash
+        run: |
+          set -o pipefail
+          app="$RUNNER_TEMP/tatarbook-reader"
+          shim="$RUNNER_TEMP/tatarbook-linux-crypto"
+          mkdir -p "$shim"
+          # Apple CryptoKit is absent on Ubuntu. The CI-only module computes
+          # SHA-256 with system OpenSSL; the archive and loader are app sources.
+          swiftc -emit-module -emit-library -module-name CryptoKit \
+            "$app/scripts/linux/CryptoKit.swift" -emit-module-path "$shim/CryptoKit.swiftmodule" \
+            -o "$shim/libCryptoKit.so"
+          export LD_LIBRARY_PATH="$shim${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          mapfile -d '' models < <(find "$app/TatarBook/Models" -type f -name '*.swift' -print0 | sort -z)
+          mapfile -d '' services < <(find "$app/TatarBook/Services" -maxdepth 1 -type f -name '*.swift' ! -name AppManager.swift -print0 | sort -z)
+          sources=("$app/scripts/linux/ApplicationSupportDirectory.swift" "$app/TatarBook/Protocols/Serializable.swift" \
+            "$app/TatarBook/Helpers/SearchNormalization.swift" "${models[@]}" "${services[@]}")
+          for mode in debug release; do
+            flags=(-Onone -D DEBUG)
+            if [ "$mode" = release ]; then flags=(-O); fi
+            echo "Linux core $mode compiler flags: ${flags[*]}"
+            swiftc -swift-version 5 "${flags[@]}" -I "$shim" -L "$shim" -lCryptoKit \
+              "${sources[@]}" "$app/scripts/test-loader.swift" \
+              -o "$RUNNER_TEMP/tatarbook-check-loader-$mode"
+            "$RUNNER_TEMP/tatarbook-check-loader-$mode" "$GITHUB_WORKSPACE/TatarBook" | tee "$RUNNER_TEMP/loader-$mode.log"
+            swiftc -swift-version 5 "${flags[@]}" -I "$shim" -L "$shim" -lCryptoKit \
+              "${sources[@]}" "$app/TatarBook/Services/AppManager.swift" "$app/scripts/test-app-lifecycle.swift" \
+              -o "$RUNNER_TEMP/tatarbook-check-lifecycle-$mode"
+            "$RUNNER_TEMP/tatarbook-check-lifecycle-$mode" "$GITHUB_WORKSPACE/TatarBook" | tee "$RUNNER_TEMP/lifecycle-$mode.log"
+            swiftc -swift-version 5 "${flags[@]}" -I "$shim" -L "$shim" -lCryptoKit \
+              "${sources[@]}" "$app/scripts/test-cache-store.swift" \
+              -o "$RUNNER_TEMP/tatarbook-check-cache-store-$mode"
+            echo "Linux $mode component timings (actual fixture; OpenSSL CryptoKit shim; not iPhone)"
+            "$RUNNER_TEMP/tatarbook-check-cache-store-$mode" "$GITHUB_WORKSPACE/TatarBook" --benchmark | tee "$RUNNER_TEMP/cache-store-$mode.log"
+            grep -q '^PASS: component cache migration' "$RUNNER_TEMP/cache-store-$mode.log"
+            grep -q '^BENCH decode and validate all verified bytes ' "$RUNNER_TEMP/cache-store-$mode.log"
+            grep -q '^BENCH unchanged verified snapshot reuse ' "$RUNNER_TEMP/cache-store-$mode.log"
+          done
+          grep -q '^\[network\].*attempt=3/3' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[decode\].*decoded' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[cache\].*atomic write complete' "$RUNNER_TEMP/loader-debug.log"
+          grep -q '^\[app\].*cold launch source=' "$RUNNER_TEMP/lifecycle-debug.log"
+          if grep -Eq '^\[(network|course|cache|decode|validate|app)\]' "$RUNNER_TEMP/loader-release.log" "$RUNNER_TEMP/lifecycle-release.log" "$RUNNER_TEMP/cache-store-release.log"; then
+            echo 'Unexpected Debug diagnostics in Release' >&2
+            exit 1
+          fi
