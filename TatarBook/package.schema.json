@@ -487,10 +487,21 @@
         "anchor": {
           "type": "object",
           "properties": {
-            "paragraph": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
-            "token": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+            "paragraph": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "token": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
           },
-          "required": ["paragraph", "token"],
+          "required": [
+            "paragraph",
+            "token"
+          ],
           "additionalProperties": false
         }
       },
@@ -532,6 +543,152 @@
           }
         ]
       }
+    },
+    "libraryParagraph": {
+      "type": "object",
+      "properties": {
+        "original": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "kind": {
+              "const": "block"
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "const": "arabic"
+                },
+                "texts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "maxItems": 1
+                }
+              },
+              "required": [
+                "style",
+                "texts"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "readingTt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "original",
+        "readingTt"
+      ],
+      "additionalProperties": false
+    },
+    "librarySection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/libraryParagraph"
+          },
+          "minItems": 0
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/librarySection"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "paragraphs"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "paragraphs": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "sections"
+          ]
+        }
+      ]
+    },
+    "libraryWork": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "poem",
+            "prose"
+          ]
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/librarySection"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author",
+        "kind",
+        "level",
+        "sections"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -555,14 +712,16 @@
                 "enum": [
                   "book",
                   "test",
-                  "dictionary"
+                  "dictionary",
+                  "library"
                 ]
               },
               "path": {
                 "enum": [
                   "book.json",
                   "test.json",
-                  "dictionary.json"
+                  "dictionary.json",
+                  "library.json"
                 ]
               },
               "version": {
@@ -580,10 +739,134 @@
               "version",
               "sha256"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "name": {
+                      "const": "book"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "const": "book.json"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "name": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "const": "test.json"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "name": {
+                      "const": "dictionary"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "const": "dictionary.json"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "name": {
+                      "const": "library"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "const": "library.json"
+                    }
+                  }
+                }
+              }
+            ]
           },
           "minItems": 3,
-          "maxItems": 3
+          "maxItems": 4,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "book"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "test"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "dictionary"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "name": {
+                    "const": "library"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          ]
         }
       },
       "required": [
@@ -668,6 +951,44 @@
         "content"
       ],
       "additionalProperties": false
+    },
+    "library": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "works": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/libraryWork"
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link",
+            "properties": {
+              "kind": {
+                "const": "word"
+              }
+            },
+            "required": [
+              "surface",
+              "anchor"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "version",
+        "works",
+        "links"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -676,5 +997,41 @@
     "test",
     "dictionary"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "manifest": {
+            "properties": {
+              "files": {
+                "contains": {
+                  "properties": {
+                    "name": {
+                      "const": "library"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "library"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "library"
+          ]
+        }
+      }
+    }
+  ]
 }
