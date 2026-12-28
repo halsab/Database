@@ -644,7 +644,7 @@
         }
       ]
     },
-    "libraryWork": {
+    "libraryWorkDescriptor": {
       "type": "object",
       "properties": {
         "id": {
@@ -672,12 +672,17 @@
             3
           ]
         },
-        "sections": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/librarySection"
-          },
-          "minItems": 1
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^library/works/[a-z0-9][a-z0-9-]*/[0-9a-f]{64}\\.json$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "required": [
@@ -686,7 +691,52 @@
         "author",
         "kind",
         "level",
-        "sections"
+        "version",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "libraryWorkPayload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/librarySection"
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link",
+            "properties": {
+              "kind": {
+                "const": "word"
+              }
+            },
+            "required": [
+              "surface",
+              "anchor"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sections",
+        "links"
       ],
       "additionalProperties": false
     }
@@ -962,33 +1012,23 @@
         "works": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/libraryWork"
+            "$ref": "#/$defs/libraryWorkDescriptor"
           },
           "minItems": 1
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/link",
-            "properties": {
-              "kind": {
-                "const": "word"
-              }
-            },
-            "required": [
-              "surface",
-              "anchor"
-            ]
-          },
-          "minItems": 0
         }
       },
       "required": [
         "version",
-        "works",
-        "links"
+        "works"
       ],
       "additionalProperties": false
+    },
+    "libraryWorks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/libraryWorkPayload"
+      },
+      "minItems": 1
     }
   },
   "required": [
@@ -1022,13 +1062,23 @@
       },
       "then": {
         "required": [
-          "library"
+          "library",
+          "libraryWorks"
         ]
       },
       "else": {
         "not": {
-          "required": [
-            "library"
+          "anyOf": [
+            {
+              "required": [
+                "library"
+              ]
+            },
+            {
+              "required": [
+                "libraryWorks"
+              ]
+            }
           ]
         }
       }
