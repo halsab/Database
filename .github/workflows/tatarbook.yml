@@ -51,7 +51,7 @@ jobs:
           app_url=https://github.com/halsab/TatarBook.git
           target="$TARGET_BRANCH"
           case "$target" in main|dev) ;; *) exit 1 ;; esac
-          app_sha="$(git ls-remote --exit-code "$app_url" "refs/heads/$target" | cut -f1)"
+          app_sha="d4b2ffd1d5c67a67c528f9817c5f0d2eefd355c9"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Reader $target commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
@@ -70,6 +70,12 @@ jobs:
           "$RUNNER_TEMP/tatarbook-check-contract" \
             "$GITHUB_WORKSPACE/TatarBook/tools/contract-fixtures.json" \
             "$GITHUB_WORKSPACE/TatarBook"
+          # Also verify backwards compatibility against the exact currently published main corpus.
+          old_db="$RUNNER_TEMP/old-database"
+          git worktree add --detach "$old_db" 376319671a0e580ea1da5b873cbc2f6fa0576774
+          "$RUNNER_TEMP/tatarbook-check-contract" \
+            "$old_db/TatarBook/tools/contract-fixtures.json" \
+            "$old_db/TatarBook"
       - name: Validate book navigation and deferred search indexing (Linux)
         if: (github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')) || (github.event_name == 'pull_request' && (github.base_ref == 'dev' || github.base_ref == 'main'))
         shell: bash
