@@ -767,12 +767,8 @@
                 ]
               },
               "path": {
-                "enum": [
-                  "book.json",
-                  "test.json",
-                  "dictionary.json",
-                  "library.json"
-                ]
+                "type": "string",
+                "pattern": "^content/(book|test|dictionary|library)/[0-9a-f]{64}\\.json$"
               },
               "version": {
                 "type": "string",
@@ -802,7 +798,7 @@
                 "then": {
                   "properties": {
                     "path": {
-                      "const": "book.json"
+                      "pattern": "^content/book/[0-9a-f]{64}\\.json$"
                     }
                   }
                 }
@@ -818,7 +814,7 @@
                 "then": {
                   "properties": {
                     "path": {
-                      "const": "test.json"
+                      "pattern": "^content/test/[0-9a-f]{64}\\.json$"
                     }
                   }
                 }
@@ -834,7 +830,7 @@
                 "then": {
                   "properties": {
                     "path": {
-                      "const": "dictionary.json"
+                      "pattern": "^content/dictionary/[0-9a-f]{64}\\.json$"
                     }
                   }
                 }
@@ -850,7 +846,7 @@
                 "then": {
                   "properties": {
                     "path": {
-                      "const": "library.json"
+                      "pattern": "^content/library/[0-9a-f]{64}\\.json$"
                     }
                   }
                 }

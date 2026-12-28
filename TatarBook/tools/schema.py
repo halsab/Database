@@ -19,21 +19,41 @@ def expected_path(descriptor):
     return expected
 
 
+def expected_component_path(entry):
+    name, sha = entry["name"], entry["sha256"]
+    assert name in ("book", "test", "dictionary", "library") and re.fullmatch(r"[0-9a-f]{64}", sha)
+    expected = f"content/{name}/{sha}.json"
+    assert entry["path"] == expected, "Invalid immutable component path"
+    return expected
+
+
+def verified_bytes(path, sha):
+    assert path.is_file() and path.resolve() == path, "Immutable payload must be a regular file, not a symlink"
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == sha, "Immutable payload checksum mismatch"
+    return raw
+
+
 if sys.argv[1:] == ["--stdin"]:
     data = json.load(sys.stdin)
 else:
-    data = {name: json.loads((root / (name + ".json")).read_text(encoding="utf-8"))
-            for name in schema["required"]}
-    if (root / "library.json").exists():
-        data["library"] = json.loads((root / "library.json").read_text(encoding="utf-8"))
+    manifest_path = root / "manifest.json"
+    assert manifest_path.is_file() and manifest_path.resolve() == manifest_path, "Manifest must be a regular file"
+    manifest = json.loads(manifest_path.read_bytes())
+    data = {"manifest": manifest}
+    for entry in manifest["files"]:
+        raw = verified_bytes(root / expected_component_path(entry), entry["sha256"])
+        assert entry["name"] not in data, "Duplicate component"
+        data[entry["name"]] = json.loads(raw)
+    if "library" in data:
         data["libraryWorks"] = []
         for descriptor in data["library"]["works"]:
-            path = root / expected_path(descriptor)
-            assert path.resolve() == path, "Immutable work must be a regular file, not a symlink"
-            raw = path.read_bytes()
-            assert hashlib.sha256(raw).hexdigest() == descriptor["sha256"], "Immutable work checksum mismatch"
+            raw = verified_bytes(root / expected_path(descriptor), descriptor["sha256"])
             data["libraryWorks"].append(json.loads(raw))
 Draft202012Validator(schema, format_checker=None).validate(data)
+for entry in data["manifest"]["files"]:
+    expected_component_path(entry)
+    assert data[entry["name"]]["version"] == entry["version"], "Component version mismatch"
 if "library" in data:
     descriptors = {d["id"]: d for d in data["library"]["works"]}
     bodies = {b["id"]: b for b in data["libraryWorks"]}

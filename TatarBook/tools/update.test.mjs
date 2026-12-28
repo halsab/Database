@@ -15,12 +15,12 @@ async function copyFixture(t) {
   const dir = join(parent, 'TatarBook');
   await cp(root, dir, { recursive: true });
   const invoke = (...args) => execFileSync(process.execPath, [join(dir, 'tools/update.mjs'), ...args], { encoding: 'utf8', stdio: 'pipe' });
-  const raw = (name) => readFile(join(dir, name + '.json'), 'utf8');
+  const raw = (name) => readPublished(dir, name);
   const data = async (name) => JSON.parse(await raw(name));
   return { dir, invoke, raw, data };
 }
 
-import { validate, inspectPublication, preparePublication, validateVersion, nextVersion, captureSource } from './publication.mjs';
+import { validate, inspectPublication, preparePublication, validateVersion, nextVersion, captureSource, readPublished, publishedPath } from './publication.mjs';
 
 test('single-file versions, draft guard, idempotency, independent dictionary', async t => {
   const f = await copyFixture(t);
@@ -49,14 +49,14 @@ test('reject stale publication and damaged checksums', async t => {
   const f = await copyFixture(t);
   f.invoke('add-word', 'fixture', 'fixture');
   const plan = await inspectPublication(f.dir);
-  await writeFile(join(f.dir,'dictionary.json'), '{}');
+  await writeFile(await publishedPath(f.dir,'dictionary'), '{}');
   await assert.rejects(preparePublication(f.dir, plan), /Изменён/);
   await assert.rejects(inspectPublication(f.dir), /Повреждён/);
 });
 
 test('reject duplicate IDs, missing targets, invalid word spans and ambiguous grading', async () => {
   const data = {};
-  for (const k of ['book','test','dictionary']) data[k] = JSON.parse(await readFile(join(root,k+'.json')));
+  for (const k of ['book','test','dictionary']) data[k] = JSON.parse(await readPublished(root,k));
   validate(data);
   const broken = mutate => {
     const copy = structuredClone(data);
@@ -133,7 +133,7 @@ test('one visible sibling owner per reveal, with explicit binding and visible pa
 });
 
 test('reject invisible/duplicate quiz choices and invisible dictionary spellings', async () => {
-  const data = Object.fromEntries(await Promise.all(['book','test','dictionary'].map(async k => [k, JSON.parse(await readFile(join(root,k+'.json')))])));
+  const data = Object.fromEntries(await Promise.all(['book','test','dictionary'].map(async k => [k, JSON.parse(await readPublished(root,k))])));
   const bad = (mutate, error) => {
     const copy = structuredClone(data);
     mutate(copy, copy.test.content[0].questions[0]);
@@ -209,8 +209,80 @@ test('parse the captured source bytes even if an editor temporarily replaces a f
 test('interrupted publication gives recovery guidance before checksum errors', async t => {
   const f = await copyFixture(t);
   await mkdir(join(f.dir, '.publication-lock'));
-  await writeFile(join(f.dir, 'test.json'), '{}');
+  await writeFile(await publishedPath(f.dir,'test'), '{}');
   await assert.rejects(inspectPublication(f.dir), /publication-lock.*восстановите согласованный пакет/);
   assert.throws(() => f.invoke('prepare'), /publication-lock.*восстановите согласованный пакет/);
   assert.equal(await f.raw('test'), '{}');
+});
+
+test('legacy path migration retains component versions and bytes, and bumps only the package', async t => {
+  const f = await copyFixture(t);
+  const manifest = await f.data('manifest');
+  const expected = new Map();
+  for (const entry of manifest.files) {
+    const bytes = await readFile(join(f.dir,entry.path));
+    expected.set(entry.name, bytes);
+    await writeFile(join(f.dir,entry.name + '.json'),bytes);
+  }
+  await rm(join(f.dir,'content'), {recursive:true,force:true});
+  const legacy = {...manifest, files:manifest.files.map(entry=>({...entry,path:entry.name+'.json'}))};
+  await writeFile(join(f.dir,'manifest.json'), JSON.stringify(legacy,null,2)+'\n');
+  const plan=await inspectPublication(f.dir);
+  assert.deepEqual(plan.changes,['book','test','dictionary','library']);
+  assert.equal(plan.newComponentNames.length,4);
+  assert.equal(plan.newWorkNames.length,0);
+  const written=await preparePublication(f.dir,plan);
+  assert.equal(written.at(-1),'manifest.json');
+  const next=await f.data('manifest');
+  assert.equal(next.version,nextVersion(legacy.version));
+  for (const entry of next.files) {
+    const before = legacy.files.find(file=>file.name===entry.name);
+    assert.equal(entry.version,before.version);
+    assert.equal(entry.sha256,before.sha256);
+    assert.equal(entry.path,`content/${entry.name}/${entry.sha256}.json`);
+    assert.deepEqual(await readFile(join(f.dir,entry.path)), expected.get(entry.name));
+    await assert.rejects(readFile(join(f.dir,entry.name+'.json')), {code:'ENOENT'});
+  }
+  assert.deepEqual((await inspectPublication(f.dir)).changes, []);
+});
+
+test('one changed component publishes one immutable object and preserves the exact prior snapshot', async t => {
+  const f=await copyFixture(t);
+  const prior=await f.data('manifest');
+  const bytes=new Map(await Promise.all(prior.files.map(async entry=>[entry.path,await readFile(join(f.dir,entry.path))])));
+  const source=join(f.dir,'source/tests/001-t001.md');
+  await writeFile(source,(await readFile(source,'utf8')).replace(/^# .+/,'# Fixture immutable'));
+  const plan=await inspectPublication(f.dir);
+  assert.deepEqual(plan.changes,['test']);
+  assert.equal(plan.newComponentNames.length,1);
+  assert.deepEqual(plan.newWorkNames,[]);
+  await preparePublication(f.dir,plan);
+  const next=await f.data('manifest');
+  assert.equal(next.version,nextVersion(prior.version));
+  for(const entry of prior.files) {
+    assert.deepEqual(await readFile(join(f.dir,entry.path)),bytes.get(entry.path));
+    const revised=next.files.find(x=>x.name===entry.name);
+    if(entry.name==='test') {
+      assert.notEqual(revised.path,entry.path);
+      assert.equal(revised.version,nextVersion(entry.version));
+    } else assert.deepEqual(revised,entry);
+  }
+  assert.deepEqual((await inspectPublication(f.dir)).changes,[]);
+});
+
+test('a wrong component SHA path or a symlink is rejected before any source publication', async t => {
+  const f=await copyFixture(t);
+  const prior=await f.data('manifest');
+  const manifest=structuredClone(prior);
+  manifest.files[0].path=`content/book/${'0'.repeat(64)}.json`;
+  await writeFile(join(f.dir,'manifest.json'),JSON.stringify(manifest));
+  await assert.rejects(inspectPublication(f.dir),/Некорректная запись/);
+  await writeFile(join(f.dir,'manifest.json'),JSON.stringify(prior,null,2)+'\n');
+  const {symlink}=await import('node:fs/promises');
+  const path=join(f.dir,prior.files[0].path);
+  const bytes=await readFile(path);
+  await rm(path);
+  await writeFile(path+'.external',bytes);
+  await symlink(path+'.external',path);
+  await assert.rejects(inspectPublication(f.dir),/обычный неизменяемый файл/);
 });

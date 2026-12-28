@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import { readPublished } from './publication.mjs';
+const publishedRoot = fileURLToPath(new URL('../', import.meta.url));
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -14,10 +17,10 @@ function* passages(sections) {
 }
 
 test('all published library vocabulary links resolve to exactly reviewed original passages and dictionary meanings', async () => {
-  const catalogue = JSON.parse(await read('../library.json'));
+  const catalogue = JSON.parse(await readPublished(publishedRoot, 'library'));
   const works = await Promise.all(catalogue.works.map(async descriptor => ({ ...descriptor, ...JSON.parse(await read('../' + descriptor.path)) })));
   const library = { works, links: works.flatMap(work => work.links) };
-  const dictionary = JSON.parse(await read('../dictionary.json'));
+  const dictionary = JSON.parse(await readPublished(publishedRoot, 'dictionary'));
   const owners = new Map(library.works.flatMap(work => [...passages(work.sections)].map(p => [p.original.id, { work, passage:p }])));
   const entries = new Set(dictionary.content.map(word=>word.id));
   const audit = (await read('../source/library-word-links.tsv')).trimEnd().split('\n').slice(1).map(line=>line.split('\t'));
