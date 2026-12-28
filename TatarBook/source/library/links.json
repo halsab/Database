@@ -254,5 +254,16 @@
   {"from":"lib-kamal-uyanu-p049","to":"w00249","kind":"word","surface":"استهزا","anchor":{"paragraph":0,"token":55}},
   {"from":"lib-kamal-uyanu-p059","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":10}},
   {"from":"lib-kamal-uyanu-p072","to":"w01419","kind":"word","surface":"چاقرملر","anchor":{"paragraph":0,"token":4}},
-  {"from":"lib-kamal-uyanu-p073","to":"w01827","kind":"word","surface":"شفاخانه‌سنده‌غى","anchor":{"paragraph":0,"token":1}}
+  {"from":"lib-kamal-uyanu-p073","to":"w01827","kind":"word","surface":"شفاخانه‌سنده‌غى","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-kamal-auval-auval-zamanda-p001","to":"w01754","kind":"word","surface":"كيمه‌چى","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-kamal-auval-auval-zamanda-p008","to":"w01850","kind":"word","surface":"وصيتى","anchor":{"paragraph":0,"token":16}},
+  {"from":"lib-kamal-auval-auval-zamanda-p008","to":"w00090","kind":"word","surface":"عاجز","anchor":{"paragraph":0,"token":39}},
+  {"from":"lib-kamal-auval-auval-zamanda-p008","to":"w04099","kind":"word","surface":"سرگردان","anchor":{"paragraph":0,"token":41}},
+  {"from":"lib-kamal-auval-auval-zamanda-p008","to":"w05876","kind":"word","surface":"درويش","anchor":{"paragraph":0,"token":63}},
+  {"from":"lib-kamal-auval-auval-zamanda-p015","to":"w01527","kind":"word","surface":"قبرستان","anchor":{"paragraph":0,"token":17}},
+  {"from":"lib-kamal-auval-auval-zamanda-p015","to":"w04560","kind":"word","surface":"تكبير","anchor":{"paragraph":0,"token":58}},
+  {"from":"lib-kamal-auval-auval-zamanda-p015","to":"w01895","kind":"word","surface":"منبر","anchor":{"paragraph":0,"token":70}},
+  {"from":"lib-kamal-auval-auval-zamanda-p015","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":107}},
+  {"from":"lib-kamal-auval-auval-zamanda-p019","to":"w02232","kind":"word","surface":"فقط","anchor":{"paragraph":0,"token":23}},
+  {"from":"lib-kamal-auval-auval-zamanda-p020","to":"w02037","kind":"word","surface":"قهقهه‌لر","anchor":{"paragraph":0,"token":3}}
 ]
