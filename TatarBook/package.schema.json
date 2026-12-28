@@ -303,9 +303,14 @@
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]*$"
         },
-        "text": {
-          "type": "string",
-          "minLength": 1
+        "context": {
+          "$ref": "#/$defs/quizBlocks"
+        },
+        "prompt": {
+          "$ref": "#/$defs/quizBlocks"
+        },
+        "explanation": {
+          "$ref": "#/$defs/quizBlocks"
         },
         "options": {
           "type": "array",
@@ -317,7 +322,7 @@
       },
       "required": [
         "id",
-        "text",
+        "prompt",
         "options"
       ],
       "additionalProperties": false
@@ -333,6 +338,32 @@
           "type": "string",
           "minLength": 1
         },
+        "category": {
+          "enum": [
+            "rules",
+            "reading"
+          ]
+        },
+        "topic": {
+          "enum": [
+            "alphabet",
+            "vowels",
+            "consonants",
+            "orthography",
+            "affixes",
+            "loanwords",
+            "decoding",
+            "comprehension",
+            "historical"
+          ]
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
         "questions": {
           "type": "array",
           "items": {
@@ -344,9 +375,51 @@
       "required": [
         "id",
         "name",
+        "category",
+        "topic",
         "questions"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "category": {
+            "const": "reading"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "level"
+        ],
+        "properties": {
+          "topic": {
+            "enum": [
+              "decoding",
+              "comprehension",
+              "historical"
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "level"
+          ]
+        },
+        "properties": {
+          "topic": {
+            "enum": [
+              "alphabet",
+              "vowels",
+              "consonants",
+              "orthography",
+              "affixes",
+              "loanwords"
+            ]
+          }
+        }
+      }
     },
     "word": {
       "type": "object",
@@ -418,6 +491,38 @@
         "kind"
       ],
       "additionalProperties": false
+    },
+    "quizBlocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/node"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "block"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reveal"
+                  ]
+                },
+                {
+                  "required": [
+                    "revealFor"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "type": "object",
