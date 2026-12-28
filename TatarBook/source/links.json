@@ -70,5 +70,15 @@
   {"from":"b0216","to":"w05861","kind":"word","surface":"لزوم","anchor":{"paragraph":0,"token":20}},
   {"from":"b0216","to":"w05862","kind":"word","surface":"اسباب","anchor":{"paragraph":1,"token":0}},
   {"from":"b0216","to":"w03753","kind":"word","surface":"حمال","anchor":{"paragraph":1,"token":5}},
-  {"from":"b0216","to":"w03638","kind":"word","surface":"اجرت","anchor":{"paragraph":1,"token":16}}
+  {"from":"b0216","to":"w03638","kind":"word","surface":"اجرت","anchor":{"paragraph":1,"token":16}},
+  {"from":"b0214","to":"w05857","kind":"word","surface":"اجاره","anchor":{"paragraph":0,"token":0}},
+  {"from":"b0214","to":"w05896","kind":"word","surface":"ايله","anchor":{"paragraph":0,"token":1}},
+  {"from":"b0214","to":"w05463","kind":"word","surface":"تعمير","anchor":{"paragraph":0,"token":11}},
+  {"from":"b0214","to":"w05875","kind":"word","surface":"تسبيح","anchor":{"paragraph":1,"token":6}},
+  {"from":"b0214","to":"w05876","kind":"word","surface":"درويشلگنده","anchor":{"paragraph":2,"token":5}},
+  {"from":"b0214","to":"w00062","kind":"word","surface":"شبهه","anchor":{"paragraph":2,"token":6}},
+  {"from":"b0214","to":"w02232","kind":"word","surface":"فقط","anchor":{"paragraph":3,"token":0}},
+  {"from":"b0214","to":"w05891","kind":"word","surface":"بعض","anchor":{"paragraph":3,"token":1}},
+  {"from":"b0214","to":"w05890","kind":"word","surface":"سجده","anchor":{"paragraph":3,"token":6}},
+  {"from":"b0214","to":"w02941","kind":"word","surface":"احتمالى","anchor":{"paragraph":3,"token":9}}
 ]
