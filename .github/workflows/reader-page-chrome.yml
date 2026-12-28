@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           app_url=https://github.com/halsab/TatarBook.git
-          app_sha="823c2d20e3fe2292624f31aa296f8973e358da7f"
+          app_sha="e284d0d0da4052f318e79d094d5d975f938462cb"
           [[ "$app_sha" =~ ^[0-9a-f]{40}$ ]]
           echo "Pinned reader commit: $app_sha"
           app="$RUNNER_TEMP/tatarbook-reader"
