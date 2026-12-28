@@ -6,8 +6,10 @@ import { execFileSync } from 'node:child_process';
 import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
 import { validateWordAnchor } from './word-anchors.mjs';
+import { libraryFromVault, hasArabic, hasCyrillic } from './library.mjs';
 
-const names = ['book', 'test', 'dictionary'];
+const requiredNames = ['book', 'test', 'dictionary'];
+const names = [...requiredNames, 'library'];
 const encode = value => JSON.stringify(value) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
 const read = (root, name) => readUtf8(join(root, name + '.json'));
@@ -53,9 +55,11 @@ function visibleBlock(node) {
   return values.length > 0;
 }
 
-export function validate({ book, test, dictionary }) {
+export function validate({ book, test, dictionary, library }) {
   const ids = new Map();
   const visibleArabicBlocks = new Set();
+  const libraryIDs = new Set();
+  const libraryParagraphIDs = new Set();
   function add(item, kind, scope = ids) {
     assert.match(item.id, /^[a-z0-9][a-z0-9-]*$/);
     assert(!scope.has(item.id), 'Повтор ID: ' + item.id);
@@ -128,8 +132,48 @@ export function validate({ book, test, dictionary }) {
       assert(options.size >= 2 && q.options.filter(o => o.isCorrect).length === 1, q.id + ': нужен один правильный ответ');
     }
   }
+  if (library !== undefined) {
+    function addLibrary(item, kind) {
+      add(item, kind);
+      libraryIDs.add(item.id);
+    }
+    function visitLibrary(sections, root = true) {
+      assert(Array.isArray(sections) && sections.length, 'Библиотека: нет разделов');
+      for (const section of sections) {
+        assert(section.title !== undefined ? visibleString(section.title) : root && sections.length === 1,
+          section.id + ': заголовок обязателен для вложенных или нескольких разделов');
+        assert(Array.isArray(section.paragraphs) && (section.paragraphs.length || section.sections?.length),
+          section.id + ': пустой раздел');
+        addLibrary(section, 'chapter');
+        for (const paragraph of section.paragraphs) {
+          const block = paragraph.original;
+          assert(block?.kind === 'block' && block.role === undefined && block.title === undefined &&
+            block.contents === undefined && block.reveal === undefined && block.revealFor === undefined &&
+            block.list === undefined && block.hTable === undefined && block.vTable === undefined && block.rule === undefined &&
+            block.text?.style === 'arabic' && block.text.title === undefined && block.text.footer === undefined &&
+            Array.isArray(block.text.texts) && block.text.texts.length === 1 &&
+            visibleString(block.text.texts[0]) && hasArabic(block.text.texts[0]) && !hasCyrillic(block.text.texts[0]) &&
+            visibleString(paragraph.readingTt) && hasCyrillic(paragraph.readingTt) && !hasArabic(paragraph.readingTt),
+            section.id + ': нужна выровненная пара оригинала и кириллического прочтения');
+          addLibrary(block, 'block');
+          libraryParagraphIDs.add(block.id);
+          visibleArabicBlocks.add(block.id);
+        }
+        if (section.sections !== undefined) visitLibrary(section.sections, false);
+      }
+    }
+    assert(Array.isArray(library.works) && library.works.length && Array.isArray(library.links), 'Пустая библиотека');
+    for (const work of library.works) {
+      assert(visibleString(work.title) && visibleString(work.author) && ['poem','prose'].includes(work.kind) && [1,2,3].includes(work.level),
+        work.id + ': неверные метаданные произведения');
+      addLibrary(work, 'chapter');
+      visitLibrary(work.sections);
+    }
+  }
   const seen = new Set();
-  for (const link of book.links) {
+  for (const [links, libraryLinks] of [[book.links, false], [library?.links ?? [], true]]) for (const link of links) {
+    assert(libraryLinks ? libraryParagraphIDs.has(link.from) && link.kind === 'word' && link.anchor !== undefined :
+      !libraryIDs.has(link.from) && !libraryIDs.has(link.to), 'Неверная область ссылки: ' + JSON.stringify(link));
     const source = ids.get(link.from);
     assert(source && ids.has(link.to) && ids.get(link.to).kind === link.kind && link.from !== link.to, 'Ссылка: ' + JSON.stringify(link));
     const key = JSON.stringify([link.from, link.to, link.anchor === undefined ? link.surface : [link.anchor?.paragraph, link.anchor?.token]]);
@@ -148,8 +192,8 @@ export function validate({ book, test, dictionary }) {
 // reopened files (an A -> B -> A edit during parsing must never publish B).
 export async function captureSource(root) {
   const source = resolve(root, 'source');
-  const files = ['dictionary.tsv', 'links.json'].map(name => join(source, name));
-  for (const section of ['book', 'tests']) {
+  const files = ['dictionary.tsv', 'links.json', 'library/links.json'].map(name => join(source, name));
+  for (const section of ['book', 'tests', 'library']) {
     const dir = join(source, section);
     for (const item of await readdir(dir, { recursive: true, withFileTypes: true })) {
       if (item.name.endsWith('.md')) files.push(join(item.parentPath, item.name));
@@ -172,6 +216,12 @@ export async function captureSource(root) {
 }
 
 async function fingerprint(root) { return (await captureSource(root)).snapshot; }
+
+async function assertAbsent(path) {
+  try { await lstat(path); }
+  catch (error) { if (error.code === 'ENOENT') return; throw error; }
+  throw new Error('Файл без записи в манифесте: ' + path);
+}
 
 async function assertUnlocked(root) {
   const stage = join(root, '.publication-lock');
@@ -200,6 +250,7 @@ export async function inspectPublication(root) {
     book: { content: await bookFromVault(join(source, 'book'), captured.book), links: JSON.parse(captured.links) },
     test: { content: await testsFromVault(join(source, 'tests'), captured.tests) },
     dictionary: { content: dictionaryFromTsv(tsv) },
+    library: { works: await libraryFromVault(join(source, 'library'), captured.library), links: JSON.parse(captured.libraryLinks) },
   };
   validate(draft);
   assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время чтения');
@@ -208,8 +259,10 @@ export async function inspectPublication(root) {
     .map(item => item.id + ': смешение кириллицы и арабской графики в tatar; проверьте источник');
   const old = await read(root, 'manifest');
   const previous = JSON.parse(old);
-  assert(previous.schemaVersion === 1 && Array.isArray(previous.files) && previous.files.length === names.length,
-    'Некорректный манифест');
+  assert(previous.schemaVersion === 1 && Array.isArray(previous.files) &&
+    new Set(previous.files.map(f => f.name)).size === previous.files.length &&
+    requiredNames.every(name => previous.files.some(f => f.name === name)) &&
+    previous.files.every(f => names.includes(f.name)), 'Некорректный манифест');
   validateVersion(previous.version);
   const files = [];
   const changes = [];
@@ -218,6 +271,14 @@ export async function inspectPublication(root) {
   for (const name of names) {
     const path = name + '.json';
     const entry = previous.files.find(f => f.name === name);
+    if (!entry && name === 'library') {
+      await assertAbsent(join(root, path));
+      const data = { version: '0.0.1', ...draft[name] };
+      output[name] = encode(data);
+      changes.push(name);
+      files.push({ name, path, version: data.version, sha256: digest(output[name]) });
+      continue;
+    }
     assert(entry && entry.path === path && /^[0-9a-f]{64}$/.test(entry.sha256), 'Некорректная запись: ' + path);
     const version = validateVersion(entry.version);
     originals[name] = await read(root, name);
@@ -256,6 +317,7 @@ export async function preparePublication(root, { changes, originals, output, sna
   try {
     for (const k of keys) await writeFile(join(stage, k), output[k]);
     for (const [k, text] of Object.entries(originals)) assert.equal(await read(root, k), text, 'Изменён ' + k);
+    for (const k of keys) if (!(k in originals)) await assertAbsent(join(root, k + '.json'));
     assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
     const written = [];
     try {
@@ -265,7 +327,10 @@ export async function preparePublication(root, { changes, originals, output, sna
       }
       assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время записи');
     } catch (error) {
-      for (const k of written) await writeFile(join(root, k + '.json'), originals[k]);
+      for (const k of written) {
+        if (k in originals) await writeFile(join(root, k + '.json'), originals[k]);
+        else await rm(join(root, k + '.json'), { force: true });
+      }
       throw error;
     }
   } finally { await rm(stage, { recursive: true, force: true }); }
