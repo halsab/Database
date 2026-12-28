@@ -390,7 +390,7 @@ export async function preparePublication(root, { changes, originals, output, wor
   const keys = [...newWorkNames, ...changes, 'manifest'];
   try {
     for (const k of keys) {
-      const stagedPath=join(stage,k);
+      const stagedPath=join(stage,k+'.json');
       await mkdir(dirname(stagedPath), {recursive:true});
       await writeFile(stagedPath, workFiles[k] ?? output[k]);
     }
@@ -402,7 +402,7 @@ export async function preparePublication(root, { changes, originals, output, wor
       for (const k of keys) {
         const path=join(root,k+'.json');
         await mkdir(dirname(path),{recursive:true});
-        await rename(join(stage,k),path);
+        await rename(join(stage,k+'.json'),path);
         written.push(k);
       }
       assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время записи');
