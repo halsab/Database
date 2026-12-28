@@ -1,8 +1,8 @@
-import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lexicalTokens } from './word-anchors.mjs';
 import { libraryFromVault } from './library.mjs';
+import { readPublished } from './publication.mjs';
 
 // Authoring suggestions only. Normalization never enters the published
 // addresses. The suffix inventory follows lessons 31–39 and is deliberately
@@ -23,8 +23,8 @@ export function candidateIndex(words) {
   const keys = new Map();
   for (const word of words) {
     // Don't infer individual nouns from a multiword dictionary gloss.
-    if (lexicalTokens(word.oldTatar).map(t => t.surface).join('') !== word.oldTatar ||
-        lexicalTokens(word.oldTatar).length !== 1) continue;
+    const tokens = lexicalTokens(word.oldTatar);
+    if (tokens.length !== 1 || tokens[0].surface !== word.oldTatar) continue;
     const key = candidateKey(word.oldTatar);
     if (!key) continue;
     if (!keys.has(key)) keys.set(key, []);
@@ -65,8 +65,8 @@ export function wordCandidates(surface, keys) {
 
 async function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const book = JSON.parse(await readFile(resolve(root, 'book.json'), 'utf8'));
-  const dictionary = JSON.parse(await readFile(resolve(root, 'dictionary.json'), 'utf8'));
+  const book = JSON.parse(await readPublished(root, 'book'));
+  const dictionary = JSON.parse(await readPublished(root, 'dictionary'));
   const index = candidateIndex(dictionary.content);
   const argument = process.argv[2] ?? 'l101';
   const quizContext = argument === '--quiz-context';
@@ -80,7 +80,7 @@ async function main() {
   }
   let blocks;
   if (quizContext) {
-    const test = JSON.parse(await readFile(resolve(root, 'test.json'), 'utf8'));
+    const test = JSON.parse(await readPublished(root, 'test'));
     blocks = test.content.flatMap(quiz => quiz.questions.flatMap(question =>
       (question.context ?? []).filter(block => !requested || [quiz.id, question.id, block.id].includes(requested))
         .map(block => ({ block, question: question.id }))));

@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import { readPublished } from './publication.mjs';
+const publishedRoot = fileURLToPath(new URL('../', import.meta.url));
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -9,8 +12,8 @@ const key = (from, to, surface, paragraph, token) => JSON.stringify([from, to, s
 const digest = question => createHash('sha256').update(JSON.stringify(question)).digest('hex');
 
 test('all quiz dictionary links have exact non-answer editorial review for their current questions', async () => {
-  const book = JSON.parse(await read('../book.json'));
-  const tests = JSON.parse(await read('../test.json'));
+  const book = JSON.parse(await readPublished(publishedRoot, 'book'));
+  const tests = JSON.parse(await readPublished(publishedRoot, 'test'));
   const questions = tests.content.flatMap(quiz => quiz.questions);
   const owners = new Map(questions.flatMap(question => (question.context ?? []).map(block => [block.id, question])));
   const published = book.links.filter(link => link.anchor !== undefined && owners.has(link.from));

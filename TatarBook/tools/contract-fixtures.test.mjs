@@ -16,7 +16,7 @@ with open(sys.argv[1]) as f: schema = json.load(f)
 package = Draft202012Validator(schema)
 def package_for(x):
     names = ["book","test","dictionary"] + (["library"] if "library" in x else [])
-    manifest={"schemaVersion":1,"version":"1.0.0","files":[{"name":n,"path":n+".json","version":"1.0.0","sha256":"0"*64} for n in names]}
+    manifest={"schemaVersion":1,"version":"1.0.0","files":[{"name":n,"path":"content/"+n+"/"+"0"*64+".json","version":"1.0.0","sha256":"0"*64} for n in names]}
     result=dict(manifest=manifest, **{n:x[n] for n in names if n != "library"})
     if "library" in x:
         lib=x["library"]

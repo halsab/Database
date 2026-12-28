@@ -9,7 +9,9 @@ export function lexicalTokens(paragraph) {
     .map(match => ({ surface: match[0], start: match.index, end: match.index + match[0].length }));
 }
 
-export function validateWordAnchor(link, source) {
+const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' });
+
+export function validateWordAnchor(link, source, paragraphCache = new Map()) {
   const anchor = link.anchor;
   const key = JSON.stringify(link);
   assert(link.kind === 'word' && anchor && typeof anchor === 'object' &&
@@ -20,11 +22,18 @@ export function validateWordAnchor(link, source) {
     /\p{L}/u.test(link.surface.replaceAll('\u0640', '')), 'Нужен обычный старотатарский текст: ' + key);
   const paragraph = source.item.text.texts?.[anchor.paragraph];
   assert(typeof paragraph === 'string', 'Нет абзаца: ' + key);
-  const found = lexicalTokens(paragraph)[anchor.token];
+  // Scope the cache to a single validated publication; exact paragraph bytes
+  // are the key, so edits or other source positions cannot reuse a stale token.
+  let parsed = paragraphCache.get(paragraph);
+  if (!parsed) {
+    parsed = {tokens: lexicalTokens(paragraph), boundaries: new Set([paragraph.length,
+      ...Array.from(graphemes.segment(paragraph), part => part.index)])};
+    paragraphCache.set(paragraph, parsed);
+  }
+  const found = parsed.tokens[anchor.token];
   assert(found?.surface === link.surface, 'Не совпадает целое слово: ' + key);
   // Don't split an extended grapheme even if malformed input would make a
   // scalar-token boundary land inside it (e.g. a joiner after punctuation).
-  const boundaries = new Set([paragraph.length,
-    ...Array.from(new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(paragraph), part => part.index)]);
+  const { boundaries } = parsed;
   assert(boundaries.has(found.start) && boundaries.has(found.end), 'Нарушена граница графемы: ' + key);
 }

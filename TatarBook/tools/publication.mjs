@@ -14,6 +14,28 @@ const encode = value => JSON.stringify(value) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
 const read = (root, name) => readUtf8(join(root, name + '.json'));
 
+// Only the manifest is mutable. All component and work payloads are content-addressed.
+export function componentPath(name, sha256) {
+  assert(names.includes(name) && typeof sha256 === 'string' && sha256.length === 64 && /^[0-9a-f]{64}$/.test(sha256), 'Недопустимый адрес части курса');
+  return `content/${name}/${sha256}.json`;
+}
+function componentName(entry, allowLegacy = false) {
+  const path = componentPath(entry.name, entry.sha256);
+  assert(entry.path === path || (allowLegacy && entry.path === entry.name + '.json'),
+    'Некорректная запись: ' + entry.path);
+  return entry.path.slice(0, -5);
+}
+export async function publishedPath(root, name) {
+  if (name === 'manifest') return join(root, 'manifest.json');
+  const manifest = JSON.parse(await read(root, 'manifest'));
+  const entry = manifest.files.find(file => file.name === name);
+  assert(entry, 'Нет записи в манифесте: ' + name);
+  return join(root, componentName(entry) + '.json');
+}
+export async function readPublished(root, name) {
+  return readUtf8(await publishedPath(root, name));
+}
+
 const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
 export function validateVersion(value) {
   assert(typeof value === 'string' && versionPattern.exec(value)?.[0] === value &&
@@ -171,6 +193,7 @@ export function validate({ book, test, dictionary, library }) {
     }
   }
   const seen = new Set();
+  const paragraphCache = new Map();
   for (const [links, libraryLinks] of [[book.links, false], [library?.links ?? [], true]]) for (const link of links) {
     assert(libraryLinks ? libraryParagraphIDs.has(link.from) && link.kind === 'word' && link.anchor !== undefined :
       !libraryIDs.has(link.from) && !libraryIDs.has(link.to), 'Неверная область ссылки: ' + JSON.stringify(link));
@@ -181,7 +204,7 @@ export function validate({ book, test, dictionary, library }) {
     seen.add(key);
     if (link.anchor !== undefined) {
       assert(visibleArabicBlocks.has(link.from), 'Интерактивная ссылка вне обычного текста книги или контекста вопроса: ' + key);
-      validateWordAnchor(link, source);
+      validateWordAnchor(link, source, paragraphCache);
     } else if (link.surface !== undefined) {
       assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
     }
@@ -250,15 +273,17 @@ async function readImmutable(root, name) {
   assert(stat.isFile() && await realpath(path) === path, path + ': нужен обычный неизменяемый файл');
   return read(root, name);
 }
-async function checkWorkDirectories(root, id) {
-  for (const dir of [join(root,'library'), join(root,'library/works'), join(root,'library/works',id)]) {
+async function checkDirectories(...directories) {
+  for (const dir of directories) {
     try { assert((await lstat(dir)).isDirectory() && await realpath(dir) === dir, dir + ': нужна обычная папка'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
 }
+const checkWorkDirectories = (root, id) => checkDirectories(join(root,'library'), join(root,'library/works'), join(root,'library/works',id));
+const checkComponentDirectories = (root, name) => checkDirectories(join(root,'content'), join(root,'content',name));
 
 // The full source graph has already passed global validation. Package only
-// lightweight metadata in library.json, and each exact work at a hash path.
+// lightweight metadata in the catalog component, and each exact work at a hash path.
 async function splitLibrary(root, source, prior, originals) {
   const priorByID = new Map(), workFiles = {}, newWorkNames = [];
   if (prior !== undefined) assert(Array.isArray(prior.works) && prior.works.length, 'Пустой предыдущий каталог');
@@ -339,44 +364,57 @@ export async function inspectPublication(root) {
   const changes = [];
   const originals = { manifest: old };
   const output = {};
+  const componentFiles = {}, newComponentNames = [], legacyNames = [];
   let workFiles={}, newWorkNames=[];
   for (const name of names) {
-    const path = name + '.json';
+    await checkComponentDirectories(root, name);
     const entry = previous.files.find(f => f.name === name);
-    let version;
+    let version, oldBytes;
     if (!entry && name === 'library') {
-      await assertAbsent(join(root,path));
+      await assertAbsent(join(root, 'library.json'));
+      await assertAbsent(join(root, 'content/library'));
       version='0.0.1';
     } else {
-      assert(entry && entry.path === path && /^[0-9a-f]{64}$/.test(entry.sha256), 'Некорректная запись: ' + path);
+      assert(entry, 'Нет записи в манифесте: ' + name);
+      const priorName=componentName(entry, true);
       version=validateVersion(entry.version);
-      originals[name]=await read(root,name);
-      assert.equal(digest(originals[name]),entry.sha256,'Повреждён пакет ' + path);
-      assert.equal(JSON.parse(originals[name]).version,version,'Несовпадение версии ' + path);
+      oldBytes=await readImmutable(root, priorName);
+      assert(oldBytes !== undefined && digest(oldBytes) === entry.sha256, 'Повреждён пакет ' + entry.path);
+      assert.equal(JSON.parse(oldBytes).version,version,'Несовпадение версии ' + entry.path);
+      originals[priorName]=oldBytes;
+      if (entry.path === name + '.json') legacyNames.push(priorName);
     }
     let body=draft[name];
     if (name==='library') {
-      const split=await splitLibrary(root,draft.library,entry ? JSON.parse(originals[name]) : undefined,originals);
+      const split=await splitLibrary(root,draft.library,entry ? JSON.parse(oldBytes) : undefined,originals);
       body={works:split.works};workFiles=split.workFiles;newWorkNames=split.newWorkNames;
     }
-    const changed=!entry || encode({version,...body})!==originals[name];
-    if (changed) changes.push(name);
-    const data={version:changed && entry ? nextVersion(version) : version,...body};
-    output[name]=encode(data);
-    files.push({name,path,version:data.version,sha256:digest(output[name])});
+    const contentChanged=!entry || encode({version,...body})!==oldBytes;
+    const data={version:contentChanged && entry ? nextVersion(version) : version,...body};
+    const bytes=encode(data), sha256=digest(bytes), path=componentPath(name, sha256), immutableName=path.slice(0,-5);
+    if (contentChanged || entry.path !== path) changes.push(name);
+    const existing=await readImmutable(root, immutableName);
+    if (existing === undefined) newComponentNames.push(immutableName);
+    else {
+      assert.equal(existing, bytes, 'Нельзя перезаписать неизменяемую часть курса ' + path);
+      originals[immutableName]=existing;
+    }
+    output[name]=bytes;
+    componentFiles[immutableName]=bytes;
+    files.push({name,path,version:data.version,sha256});
   }
   const version = changes.length ? nextVersion(previous.version) : previous.version;
   output.manifest = JSON.stringify({ schemaVersion: 1, version, files }, null, 2) + '\n';
   if (!changes.length) assert.equal(output.manifest, old, 'Неверный манифест');
   validateSchema(root, output, workFiles);
-  return { changes, originals, output, workFiles, newWorkNames, version, snapshot, warnings };
+  return { changes, originals, output, componentFiles, newComponentNames, legacyNames, workFiles, newWorkNames, version, snapshot, warnings };
 }
 
 export function preview({ changes, version, warnings = [] }) {
   return ['Версия ' + version + ' · ' + (changes.join(', ') || 'без изменений'), ...warnings].join('\n');
 }
 
-export async function preparePublication(root, { changes, originals, output, workFiles = {}, newWorkNames = [], snapshot }) {
+export async function preparePublication(root, { changes, originals, output, componentFiles, newComponentNames, legacyNames, workFiles = {}, newWorkNames = [], snapshot }) {
   root = await realpath(root);
   await assertUnlocked(root);
   assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
@@ -388,17 +426,19 @@ export async function preparePublication(root, { changes, originals, output, wor
     if (error.code === 'EEXIST') await assertUnlocked(root);
     throw error;
   }
-  const keys = [...newWorkNames, ...changes, 'manifest'];
+  const keys = [...newWorkNames, ...newComponentNames, 'manifest'];
   try {
     for (const k of keys) {
       const stagedPath=join(stage,k+'.json');
       await mkdir(dirname(stagedPath), {recursive:true});
-      await writeFile(stagedPath, workFiles[k] ?? output[k]);
+      await writeFile(stagedPath, workFiles[k] ?? componentFiles[k] ?? output[k]);
     }
-    for (const [k, text] of Object.entries(originals)) assert.equal(await read(root, k), text, 'Изменён ' + k);
+    for (const name of names) await checkComponentDirectories(root, name);
+    for (const k of newWorkNames) await checkWorkDirectories(root, k.split('/')[2]);
+    for (const [k, text] of Object.entries(originals)) assert.equal(await readImmutable(root, k), text, 'Изменён ' + k);
     for (const k of keys) if (!(k in originals)) await assertAbsent(join(root, k + '.json'));
     assert.equal(await fingerprint(root), snapshot, 'Исходники изменились после расчёта плана');
-    const written = [];
+    const written = [], removedLegacy = [];
     try {
       for (const k of keys) {
         const path=join(root,k+'.json');
@@ -407,10 +447,23 @@ export async function preparePublication(root, { changes, originals, output, wor
         written.push(k);
       }
       assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время записи');
+      // Fixed-name legacy files are only consumed during the one-time migration.
+      // Remove them after the manifest points exclusively at immutable paths.
+      for (const name of legacyNames) {
+        await rm(join(root, name + '.json'));
+        removedLegacy.push(name);
+      }
     } catch (error) {
-      for (const k of written) {
-        if (k in originals) await writeFile(join(root, k + '.json'), originals[k]);
-        else await rm(join(root, k + '.json'), { force: true });
+      // Restore legacy targets before rolling the manifest back. Old immutable
+      // paths never enter the write set. Only unpublished staged files may be removed.
+      for (const k of removedLegacy) await writeFile(join(root, k + '.json'), originals[k]);
+      for (const k of written.reverse()) {
+        if (k in originals) {
+          const restored=join(stage, 'restore-'+k+'.json');
+          await mkdir(dirname(restored), {recursive:true});
+          await writeFile(restored, originals[k]);
+          await rename(restored, join(root, k + '.json'));
+        } else await rm(join(root, k + '.json'), { force: true });
       }
       throw error;
     }

@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import { readPublished } from './publication.mjs';
+const publishedRoot = fileURLToPath(new URL('../', import.meta.url));
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { lexicalTokens, validateWordAnchor } from './word-anchors.mjs';
@@ -31,7 +34,7 @@ test('anchors reject reveal content and non-verbatim text blocks', () => {
 test('all published reading anchors are backed by exact editorial review rows', async () => {
   const { readFile } = await import('node:fs/promises');
   const read = path => readFile(new URL(path, import.meta.url), 'utf8');
-  const book = JSON.parse(await read('../book.json'));
+  const book = JSON.parse(await readPublished(publishedRoot, 'book'));
   function* walk(nodes) {
     for (const node of nodes) {
       yield node;
@@ -60,10 +63,21 @@ test('all published reading anchors are backed by exact editorial review rows', 
   }
   const blockIDs = new Set(oldScript.map(node => node.id));
   assert(published.every(link => blockIDs.has(link.from)));
-  const dictionary = JSON.parse(await read('../dictionary.json'));
+  const dictionary = JSON.parse(await readPublished(publishedRoot, 'dictionary'));
   const frost = dictionary.content.find(word => word.id === 'w06020');
   assert(frost?.ru.includes('иней'), 'Missing verified frost sense');
   assert(published.some(link => link.surface === 'بس' && link.to === 'w06020'));
   assert(!published.some(link => link.surface === 'بس' && link.to === 'w00272'), 'Conjunction cannot be linked as frost');
   assert(!published.some(link => link.from === 'b0206' && link.surface === 'قامش'), 'Common reed technical relation must remain unrendered');
+});
+
+test('paragraph token cache is exact-byte scoped and preserves anchor validation on edits', () => {
+  const cache = new Map();
+  validateWordAnchor(link('نَوبتنده',0),source,cache);
+  validateWordAnchor(link('نَوبتنده',4),source,cache);
+  assert.equal(cache.size,1);
+  const changed = structuredClone(source);
+  changed.item.text.texts[0] = paragraph.replace('نَوبتنده','نوبتنده');
+  assert.throws(() => validateWordAnchor(link('نَوبتنده',0),changed,cache));
+  assert.equal(cache.size,2);
 });

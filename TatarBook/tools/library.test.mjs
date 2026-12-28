@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { libraryWorkFromMarkdown } from './library.mjs';
-import { inspectPublication, preparePublication, nextVersion, captureSource } from './publication.mjs';
+import { inspectPublication, preparePublication, nextVersion, captureSource, readPublished, componentPath } from './publication.mjs';
 
 const source = [
   '# Fixture', '<!-- library:work lib-example -->', '<!-- library:author Author -->',
@@ -51,12 +51,12 @@ async function copied(t) {
   await cp(root, join(folder, 'TatarBook'), { recursive: true });
   return join(folder, 'TatarBook');
 }
-const raw = (folder, name) => readFile(join(folder, name + '.json'), 'utf8');
+const raw = (folder, name) => readPublished(folder, name);
 
 test('schema requires exact descriptor/payload parity and unique required files', async () => {
   const fixtures = JSON.parse(await readFile(join(root,'tools/contract-fixtures.json'),'utf8'));
   const fixture = fixtures.find(f => f.id === 'library-valid-nested-links');
-  const files = ['book','test','dictionary','library'].map(name => ({ name, path: name + '.json', version:'1.0.0', sha256:'0'.repeat(64) }));
+  const files = ['book','test','dictionary','library'].map(name => ({ name, path: componentPath(name, '0'.repeat(64)), version:'1.0.0', sha256:'0'.repeat(64) }));
   const work=fixture.library.works[0]; const {sections,...metadata}=work;
   const descriptor={...metadata,version:'1.0.0',path:`library/works/${work.id}/${'0'.repeat(64)}.json`,sha256:'0'.repeat(64)};
   const body={id:work.id,version:'1.0.0',sections,links:fixture.library.links};
@@ -68,6 +68,9 @@ test('schema requires exact descriptor/payload parity and unique required files'
     p => p.manifest.files.push(p.manifest.files.at(-1)),
     p => p.manifest.files = p.manifest.files.filter(f=>f.name!=='book'),
     p => p.manifest.files.at(-1).path = 'book.json',
+    p => p.manifest.files.at(-1).path = 'content/library/'+'1'.repeat(64)+'.json',
+    p => p.manifest.files.at(-1).path = 'content/book/'+'0'.repeat(64)+'.json',
+    p => p.manifest.files.at(-1).version = '1.0.1',
     p => delete p.library,
     p => delete p.libraryWorks,
     p => p.library.works[0].path='library/works/lib-other/'+ '0'.repeat(64)+'.json',
@@ -82,13 +85,13 @@ test('initial library descriptor installs without rewriting core payloads; later
   // Simulate the deliberate absence of library on a publication source.
   const core = { ...prior, files: prior.files.filter(f => f.name !== 'library') };
   await writeFile(join(dir, 'manifest.json'), JSON.stringify(core, null, 2) + '\n');
-  await rm(join(dir, 'library.json'), { force: true });
+  await rm(join(dir, 'content/library'), { recursive: true, force: true });
   await rm(join(dir, 'library'), { recursive: true, force: true });
   const before = await Promise.all(['book','test','dictionary'].map(name => raw(dir,name)));
   const first = await inspectPublication(dir);
   assert.deepEqual(first.changes, ['library']);
   assert(first.newWorkNames.length > 0, 'Initial publication must stage actual immutable bodies');
-  assert.deepEqual(await preparePublication(dir, first), [...first.newWorkNames.map(name=>name+'.json'),'library.json','manifest.json']);
+  assert.deepEqual(await preparePublication(dir, first), [...first.newWorkNames.map(name=>name+'.json'), ...first.newComponentNames.map(name=>name+'.json'),'manifest.json']);
   const initial = JSON.parse(await raw(dir, 'manifest'));
   assert.equal(initial.version, nextVersion(core.version));
   assert.deepEqual(initial.files.filter(x => x.name !== 'library'), core.files);
