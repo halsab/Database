@@ -113,6 +113,7 @@ export function validate({ book, test, dictionary }) {
           assert(block.kind === 'block' && !isReveal(block) && block.revealFor === undefined &&
             visibleBlock(block), q.id + ': неверный контент ' + field);
           add(block, 'block');
+          if (field === 'context' && block.text?.style === 'arabic') visibleArabicBlocks.add(block.id);
         }
       }
       const options = new Map();
@@ -135,7 +136,7 @@ export function validate({ book, test, dictionary }) {
     assert(!seen.has(key), 'Повтор ссылки: ' + key);
     seen.add(key);
     if (link.anchor !== undefined) {
-      assert(visibleArabicBlocks.has(link.from), 'Интерактивная ссылка вне обычного текста книги: ' + key);
+      assert(visibleArabicBlocks.has(link.from), 'Интерактивная ссылка вне обычного текста книги или контекста вопроса: ' + key);
       validateWordAnchor(link, source);
     } else if (link.surface !== undefined) {
       assert(link.kind === 'word' && visibleString(link.surface) && source.item.text?.texts?.some(s => s.includes(link.surface)), key);
