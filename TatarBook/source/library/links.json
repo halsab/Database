@@ -34,5 +34,15 @@
   {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":50}},
   {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":72}},
   {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00196","kind":"word","surface":"قهرى","anchor":{"paragraph":0,"token":88}},
-  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00926","kind":"word","surface":"اوغل","anchor":{"paragraph":0,"token":93}}
+  {"from":"lib-nasiri-shaytan-yuldash-p01","to":"w00926","kind":"word","surface":"اوغل","anchor":{"paragraph":0,"token":93}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w05911","kind":"word","surface":"قديمده","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w00272","kind":"word","surface":"بس","anchor":{"paragraph":0,"token":25}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w02906","kind":"word","surface":"اجتهادن","anchor":{"paragraph":0,"token":28}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w04337","kind":"word","surface":"ياقوتدان","anchor":{"paragraph":0,"token":33}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w01067","kind":"word","surface":"خاص","anchor":{"paragraph":0,"token":44}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w01999","kind":"word","surface":"مجلسنه","anchor":{"paragraph":0,"token":45}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w00272","kind":"word","surface":"بس","anchor":{"paragraph":0,"token":73}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w00185","kind":"word","surface":"امر","anchor":{"paragraph":0,"token":91}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w05725","kind":"word","surface":"شاد","anchor":{"paragraph":0,"token":146}},
+  {"from":"lib-nasiri-patshah-osta-p01","to":"w05642","kind":"word","surface":"خلعت","anchor":{"paragraph":0,"token":158}}
 ]
