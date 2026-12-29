@@ -335,5 +335,19 @@
   {"from":"lib-nasiri-hindstanda-musafir-p07","to":"w04941","kind":"word","surface":"هلاكتدن","anchor":{"paragraph":0,"token":11}},
   {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w00378","kind":"word","surface":"شقاوت","anchor":{"paragraph":0,"token":23}},
   {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w04511","kind":"word","surface":"وحله","anchor":{"paragraph":0,"token":73}},
-  {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w00449","kind":"word","surface":"مغفرتنه","anchor":{"paragraph":0,"token":78}}
+  {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w00449","kind":"word","surface":"مغفرتنه","anchor":{"paragraph":0,"token":78}},
+  {"from":"lib-nasiri-ike-kaz-baka-p01","to":"w05911","kind":"word","surface":"قديمده","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-nasiri-ike-kaz-baka-p01","to":"w00814","kind":"word","surface":"ولايتده","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-nasiri-ike-kaz-baka-p01","to":"w05450","kind":"word","surface":"فراق","anchor":{"paragraph":0,"token":67}},
+  {"from":"lib-nasiri-ike-kaz-baka-p04","to":"w00398","kind":"word","surface":"عهد","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-nasiri-ike-kaz-baka-p05","to":"w00398","kind":"word","surface":"عهد","anchor":{"paragraph":0,"token":23}},
+  {"from":"lib-nasiri-ike-kaz-baka-p06","to":"w00398","kind":"word","surface":"عهد","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-nasiri-ike-kaz-baka-p07","to":"w04627","kind":"word","surface":"تعجبنه","anchor":{"paragraph":0,"token":28}},
+  {"from":"lib-nasiri-ike-kaz-baka-p08","to":"w00449","kind":"word","surface":"مغفرت","anchor":{"paragraph":0,"token":46}},
+  {"from":"lib-nasiri-ike-kaz-baka-p08","to":"w03942","kind":"word","surface":"ورأفت","anchor":{"paragraph":0,"token":55}},
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w00398","kind":"word","surface":"وعهد","anchor":{"paragraph":0,"token":14}},
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w03942","kind":"word","surface":"رأفت","anchor":{"paragraph":0,"token":18}},
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w05591","kind":"word","surface":"اسفل","anchor":{"paragraph":0,"token":34}},
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w04111","kind":"word","surface":"حيات","anchor":{"paragraph":0,"token":48}},
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w05827","kind":"word","surface":"صالح","anchor":{"paragraph":0,"token":69}}
 ]
