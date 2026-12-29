@@ -11,6 +11,14 @@ const cyrillicMarker = '<!-- library:cyrillic -->';
 const heading = /^(#{2,6}) (.+)$/;
 export const hasArabic = value => /(?=\p{L})\p{Script=Arabic}/u.test(value);
 export const hasCyrillic = value => /(?=\p{L})\p{Script=Cyrillic}/u.test(value);
+export const validSourceLocator = value => visibleString(value) &&
+  !/^(?:todo|tbd|draft|placeholder|unknown|укажите|нет источника|неизвестно)(?:\s|$)/iu.test(value) &&
+  !/^(?:source|источник)$/iu.test(value);
+
+export function sourceLocators(raw) {
+  return raw.replaceAll('\r\n', '\n').split('\n')
+    .map(line => sourceMarker.exec(line)?.[1]).filter(value => value !== undefined);
+}
 
 // Permit exact, authored inline quotations, but require an Arabic-script work.
 export function hasArabicMajority(sections) {
@@ -48,7 +56,7 @@ export function libraryWorkFromMarkdown(raw, filename) {
   const level = Number(expect(/^<!-- library:level ([123]) -->$/, 'неверный уровень'));
   const sources = [];
   while (sourceMarker.test(lines[i] ?? '')) sources.push(expect(sourceMarker, 'нужен источник'));
-  assert(sources.length && sources.every(s => visibleString(s) && !/^(?:todo|tbd|draft|placeholder|unknown|укажите|нет источника|неизвестно)(?:\s|$)/iu.test(s) && !/^(?:source|источник)$/iu.test(s)), id + ': нужен проверяемый источник/локатор');
+  assert(sources.length && sources.every(validSourceLocator), id + ': нужен проверяемый источник/локатор');
   const sections = [], stack = [];
   const blank = () => { while (lines[i] === '') i++; };
   const textBefore = (stop) => {

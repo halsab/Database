@@ -8,10 +8,13 @@ import { validate } from './publication.mjs';
 const fixtures = JSON.parse(await readFile(new URL('./contract-fixtures.json', import.meta.url), 'utf8'));
 // All cases run the same producer semantic validator and canonical JSON schema.
 const schemaFile = fileURLToPath(new URL('../package.schema.json', import.meta.url));
+const toolsDir = fileURLToPath(new URL('./', import.meta.url));
 const python = process.env.TATARBOOK_SCHEMA_PYTHON || 'python3';
 const results = JSON.parse(execFileSync(python, ['-c', `
 import json, sys
 from jsonschema import Draft202012Validator
+sys.path.insert(0,sys.argv[2])
+from library_collections import validate_collections
 with open(sys.argv[1]) as f: schema = json.load(f)
 package = Draft202012Validator(schema)
 def package_for(x):
@@ -30,9 +33,16 @@ def package_for(x):
             descriptors.append(d)
             bodies.append(dict(id=w.get("id"),version="1.0.0",sections=w.get("sections"),links=lib.get("links",[])))
         result.update(library=dict(version=lib.get("version"),works=descriptors),libraryWorks=bodies)
+        if "collections" in lib: result["library"]["collections"]=lib["collections"]
     return result
-print(json.dumps([package.is_valid(package_for(x)) for x in json.load(sys.stdin)]))
-`, schemaFile], { input: JSON.stringify(fixtures), encoding: 'utf8' }));
+def is_valid(x):
+    data=package_for(x)
+    if not package.is_valid(data): return False
+    try: validate_collections(data)
+    except (AssertionError, KeyError, TypeError): return False
+    return True
+print(json.dumps([is_valid(x) for x in json.load(sys.stdin)]))
+`, schemaFile, toolsDir], { input: JSON.stringify(fixtures), encoding: 'utf8' }));
 for (const [i, fixture] of fixtures.entries()) {
   test('shared contract: ' + fixture.id, () => {
     let semantic = true;

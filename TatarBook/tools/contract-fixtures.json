@@ -13398,5 +13398,3237 @@
       ],
       "links": []
     }
+  },
+  {
+    "id": "library-collections-partial",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-complete",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lib-future",
+          "title": "Икенче бүлек",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-future-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-future-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-ordinary-with-partial",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lib-standalone",
+          "title": "Аерым әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-standalone-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-standalone-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-empty-array",
+    "valid": true,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": []
+    }
+  },
+  {
+    "id": "library-collections-empty-chapters",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-no-ready",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-ready-after-unavailable",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            },
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-duplicate-collection-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        },
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-duplicate-chapter",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            },
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-duplicate-ownership",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        },
+        {
+          "id": "lib-second-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-collection-core-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "w1",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-collection-work-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-work",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-unready-core-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "q1",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-unready-section-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-s1",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-unready-paragraph-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-p1",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-unready-collection-id",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-collection",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-title-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Different",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-author-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Different",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-kind-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "prose",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-level-mismatch",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 3,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-empty-source",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": " ",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "Synthetic source fixture, PDF p. 1"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "library-collections-placeholder-chapter-source",
+    "valid": false,
+    "book": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "l1",
+          "kind": "chapter",
+          "title": "Урок",
+          "contents": [
+            {
+              "id": "b1",
+              "kind": "block",
+              "text": {
+                "title": "Сүз",
+                "texts": [
+                  "⁧ب⁩ тест"
+                ]
+              },
+              "vTable": [
+                {
+                  "head": "б"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "b1",
+          "to": "w1",
+          "kind": "word",
+          "surface": "ب"
+        }
+      ]
+    },
+    "test": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "t1",
+          "name": "Тест",
+          "questions": [
+            {
+              "id": "q1",
+              "options": [
+                {
+                  "id": "a1",
+                  "text": "й",
+                  "isCorrect": true
+                },
+                {
+                  "id": "a2",
+                  "text": "ي",
+                  "isCorrect": false
+                }
+              ],
+              "prompt": [
+                {
+                  "id": "q1-prompt",
+                  "kind": "block",
+                  "text": {
+                    "texts": [
+                      "Question"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": "rules",
+          "topic": "alphabet"
+        }
+      ]
+    },
+    "dictionary": {
+      "version": "1.0.0",
+      "content": [
+        {
+          "id": "w1",
+          "tatar": "бә",
+          "oldTatar": "ب"
+        }
+      ]
+    },
+    "library": {
+      "version": "1.0.0",
+      "works": [
+        {
+          "id": "lib-work",
+          "title": "Әсәр",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "sections": [
+            {
+              "id": "lib-s1",
+              "title": "Бүлек",
+              "paragraphs": [
+                {
+                  "original": {
+                    "id": "lib-p1",
+                    "kind": "block",
+                    "text": {
+                      "style": "arabic",
+                      "texts": [
+                        "⁧سوز، ٧–١٠ سوز.⁩"
+                      ]
+                    }
+                  },
+                  "readingTt": "Сүз, 7–10 сүз."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [],
+      "collections": [
+        {
+          "id": "lib-collection",
+          "title": "Китап",
+          "author": "Автор",
+          "kind": "poem",
+          "level": 2,
+          "source": "Synthetic edition fixture, PDF pp. 1–2",
+          "chapters": [
+            {
+              "id": "lib-work",
+              "title": "Әсәр",
+              "source": "unknown"
+            },
+            {
+              "id": "lib-future",
+              "title": "Икенче бүлек",
+              "source": "Synthetic source fixture, PDF p. 2"
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

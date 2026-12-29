@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { bookFromVault, dictionaryFromTsv, testsFromVault, validQuizCatalog, visibleString, visibleChoice, decodeUtf8, readUtf8 } from './content.mjs';
 
 import { validateWordAnchor } from './word-anchors.mjs';
-import { libraryFromVault, hasArabic, hasCyrillic, hasArabicMajority } from './library.mjs';
+import { libraryFromVault, hasArabic, hasCyrillic, hasArabicMajority, validSourceLocator, sourceLocators } from './library.mjs';
 
 const requiredNames = ['book', 'test', 'dictionary'];
 const names = [...requiredNames, 'library'];
@@ -192,6 +192,42 @@ export function validate({ book, test, dictionary, library }) {
       visitLibrary(work.sections);
       assert(hasArabicMajority(work.sections), work.id + ': оригинал должен быть преимущественно арабографическим');
     }
+    // A collection is a lightweight source roster, not another work payload.
+    // Ready chapter IDs already belong to works; reserve future ones too.
+    if (library.collections !== undefined) {
+      assert(Array.isArray(library.collections), 'Некорректный список сборников');
+      const works = new Map(library.works.map(work => [work.id, work]));
+      const owned = new Set();
+      const exactKeys = (value, names) => value && typeof value === 'object' && !Array.isArray(value) &&
+        Object.keys(value).length === names.length && names.every(name => Object.hasOwn(value, name));
+      for (const collection of library.collections) {
+        assert(exactKeys(collection, ['id','title','author','kind','level','source','chapters']) &&
+          visibleString(collection.title) && visibleString(collection.author) &&
+          ['poem','prose'].includes(collection.kind) && [1,2,3].includes(collection.level) &&
+          validSourceLocator(collection.source) && Array.isArray(collection.chapters) && collection.chapters.length,
+          'Некорректные метаданные сборника');
+        addLibrary(collection, 'chapter');
+        let ready = 0, unavailable = false;
+        for (const chapter of collection.chapters) {
+          assert(exactKeys(chapter, ['id','title','source']) && visibleString(chapter.title) &&
+            validSourceLocator(chapter.source) && !owned.has(chapter.id),
+            'Некорректная или повторная глава сборника');
+          owned.add(chapter.id);
+          const work = works.get(chapter.id);
+          if (work) {
+            assert(!unavailable, collection.id + ': главы публикуются строго по порядку');
+            assert(work.title === chapter.title && work.author === collection.author &&
+              work.kind === collection.kind && work.level === collection.level,
+              chapter.id + ': метаданные главы не совпадают со сборником');
+            ready++;
+          } else {
+            addLibrary(chapter, 'chapter');
+            unavailable = true;
+          }
+        }
+        assert(ready > 0, collection.id + ': сборник без опубликованных глав');
+      }
+    }
   }
   const seen = new Set();
   const paragraphCache = new Map();
@@ -217,6 +253,10 @@ export function validate({ book, test, dictionary, library }) {
 export async function captureSource(root) {
   const source = resolve(root, 'source');
   const files = ['dictionary.tsv', 'links.json', 'library/links.json'].map(name => join(source, name));
+  const collectionPath = join(source, 'library/collections.json');
+  try { await lstat(collectionPath); files.push(collectionPath); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+
   for (const section of ['book', 'tests', 'library']) {
     const dir = join(source, section);
     for (const item of await readdir(dir, { recursive: true, withFileTypes: true })) {
@@ -236,6 +276,7 @@ export async function captureSource(root) {
     tests: section('tests'),
     library: section('library'),
     libraryLinks: filesByPath.get(join(source, 'library/links.json')),
+    libraryCollections: filesByPath.get(collectionPath),
     tsv: filesByPath.get(join(source, 'dictionary.tsv')),
     links: filesByPath.get(join(source, 'links.json')),
   };
@@ -349,7 +390,17 @@ export async function inspectPublication(root) {
     dictionary: { content: dictionaryFromTsv(tsv) },
     library: { works: await libraryFromVault(join(source, 'library'), captured.library), links: JSON.parse(captured.libraryLinks) },
   };
+  if (captured.libraryCollections !== undefined) draft.library.collections = JSON.parse(captured.libraryCollections);
   validate(draft);
+  for (const collection of draft.library.collections ?? []) {
+    for (const chapter of collection.chapters) {
+      const markdown = captured.library.get(join(source, 'library', chapter.id + '.md'));
+      if (markdown !== undefined) {
+        assert(sourceLocators(markdown).includes(chapter.source),
+          chapter.id + ': локатор оглавления отсутствует в источнике главы');
+      }
+    }
+  }
   assert.equal(await fingerprint(root), snapshot, 'Исходники изменились во время чтения');
   const warnings = draft.dictionary.content.filter(item => item.tatar.split(/\p{White_Space}+/u).some(token =>
     /\p{Script=Cyrillic}/u.test(token) && /\p{Script=Arabic}/u.test(token)))
@@ -388,7 +439,9 @@ export async function inspectPublication(root) {
     let body=draft[name];
     if (name==='library') {
       const split=await splitLibrary(root,draft.library,entry ? JSON.parse(oldBytes) : undefined,originals);
-      body={works:split.works};workFiles=split.workFiles;newWorkNames=split.newWorkNames;
+      body={works:split.works};
+      if (draft.library.collections?.length) body.collections=draft.library.collections;
+      workFiles=split.workFiles;newWorkNames=split.newWorkNames;
     }
     const contentChanged=!entry || encode({version,...body})!==oldBytes;
     const data={version:contentChanged && entry ? nextVersion(version) : version,...body};
