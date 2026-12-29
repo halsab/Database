@@ -739,6 +739,80 @@
         "links"
       ],
       "additionalProperties": false
+    },
+    "libraryCollectionChapter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "libraryCollection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "poem",
+            "prose"
+          ]
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/libraryCollectionChapter"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author",
+        "kind",
+        "level",
+        "source",
+        "chapters"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -1011,6 +1085,12 @@
             "$ref": "#/$defs/libraryWorkDescriptor"
           },
           "minItems": 1
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/libraryCollection"
+          }
         }
       },
       "required": [

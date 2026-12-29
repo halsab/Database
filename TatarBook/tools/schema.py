@@ -5,6 +5,7 @@ import re
 import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from library_collections import validate_collections
 
 root = Path(__file__).resolve().parents[1]
 schema = json.loads((root / "package.schema.json").read_text(encoding="utf-8"))
@@ -62,4 +63,5 @@ if "library" in data:
     for work_id, descriptor in descriptors.items():
         expected_path(descriptor)
         assert descriptor["version"] == bodies[work_id]["version"], "Library body version mismatch"
+validate_collections(data)
 print("Package schema OK")
