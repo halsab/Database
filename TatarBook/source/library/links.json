@@ -457,5 +457,11 @@
   {"from":"lib-nasiri-patshah-osta-p08","to":"w05642","kind":"word","surface":"خلعتى","anchor":{"paragraph":0,"token":9}},
   {"from":"lib-nasiri-patshah-osta-p08","to":"w02917","kind":"word","surface":"تحسين","anchor":{"paragraph":0,"token":12}},
   {"from":"lib-nasiri-patshah-osta-p08","to":"w05642","kind":"word","surface":"خلعتى","anchor":{"paragraph":0,"token":14}},
-  {"from":"lib-nasiri-patshah-osta-p08","to":"w00312","kind":"word","surface":"جهةكا","anchor":{"paragraph":0,"token":26}}
+  {"from":"lib-nasiri-patshah-osta-p08","to":"w00312","kind":"word","surface":"جهةكا","anchor":{"paragraph":0,"token":26}},
+  {"from":"lib-kamal-golchahra-p001","to":"w03618","kind":"word","surface":"خصوصاً","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-kamal-golchahra-p003","to":"w00248","kind":"word","surface":"افراط","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-kamal-golchahra-p003","to":"w00432","kind":"word","surface":"گوياكه","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-kamal-golchahra-p013","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":34}},
+  {"from":"lib-kamal-golchahra-p022","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":43}},
+  {"from":"lib-kamal-golchahra-p037","to":"w04111","kind":"word","surface":"حياتمنڭ","anchor":{"paragraph":0,"token":19}}
 ]
