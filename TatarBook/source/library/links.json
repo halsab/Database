@@ -349,5 +349,19 @@
   {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w03942","kind":"word","surface":"رأفت","anchor":{"paragraph":0,"token":18}},
   {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w05591","kind":"word","surface":"اسفل","anchor":{"paragraph":0,"token":34}},
   {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w04111","kind":"word","surface":"حيات","anchor":{"paragraph":0,"token":48}},
-  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w05827","kind":"word","surface":"صالح","anchor":{"paragraph":0,"token":69}}
+  {"from":"lib-nasiri-ike-kaz-baka-p09","to":"w05827","kind":"word","surface":"صالح","anchor":{"paragraph":0,"token":69}},
+  {"from":"lib-tukay-foryad-p001","to":"w00499","kind":"word","surface":"هنوز","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-tukay-foryad-p002","to":"w02933","kind":"word","surface":"جفاسندن","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-tukay-foryad-p002","to":"w00731","kind":"word","surface":"زندان","anchor":{"paragraph":0,"token":19}},
+  {"from":"lib-tukay-foryad-p003","to":"w01826","kind":"word","surface":"جاسوس","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-foryad-p004","to":"w00731","kind":"word","surface":"زندانغه","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-foryad-p004","to":"w00877","kind":"word","surface":"صحرا","anchor":{"paragraph":0,"token":21}},
+  {"from":"lib-tukay-foryad-p005","to":"w00192","kind":"word","surface":"لازم","anchor":{"paragraph":0,"token":20}},
+  {"from":"lib-tukay-foryad-p008","to":"w00731","kind":"word","surface":"زندانده","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-foryad-p010","to":"w00118","kind":"word","surface":"اخلاقڭ","anchor":{"paragraph":0,"token":19}},
+  {"from":"lib-tukay-foryad-p012","to":"w00932","kind":"word","surface":"رفيقلرچه","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-tukay-foryad-p012","to":"w00106","kind":"word","surface":"معامله","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-tukay-foryad-p012","to":"w05890","kind":"word","surface":"سجده","anchor":{"paragraph":0,"token":14}},
+  {"from":"lib-tukay-foryad-p014","to":"w05882","kind":"word","surface":"معصوم","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-tukay-foryad-p016","to":"w00196","kind":"word","surface":"قهر","anchor":{"paragraph":0,"token":0}}
 ]
