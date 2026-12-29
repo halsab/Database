@@ -463,5 +463,16 @@
   {"from":"lib-kamal-golchahra-p003","to":"w00432","kind":"word","surface":"گوياكه","anchor":{"paragraph":0,"token":12}},
   {"from":"lib-kamal-golchahra-p013","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":34}},
   {"from":"lib-kamal-golchahra-p022","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":43}},
-  {"from":"lib-kamal-golchahra-p037","to":"w04111","kind":"word","surface":"حياتمنڭ","anchor":{"paragraph":0,"token":19}}
+  {"from":"lib-kamal-golchahra-p037","to":"w04111","kind":"word","surface":"حياتمنڭ","anchor":{"paragraph":0,"token":19}},
+  {"from":"lib-tukay-usul-kadimche-p002","to":"w05672","kind":"word","surface":"فانى","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-usul-kadimche-p002","to":"w00313","kind":"word","surface":"جهاندن","anchor":{"paragraph":0,"token":3}},
+  {"from":"lib-tukay-usul-kadimche-p006","to":"w02232","kind":"word","surface":"فقط","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-tukay-usul-kadimche-p009","to":"w05515","kind":"word","surface":"تقوى","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-tukay-usul-kadimche-p012","to":"w04328","kind":"word","surface":"شرك","anchor":{"paragraph":0,"token":3}},
+  {"from":"lib-tukay-usul-kadimche-p016","to":"w00432","kind":"word","surface":"گوياكه","anchor":{"paragraph":0,"token":7}},
+  {"from":"lib-tukay-usul-kadimche-p017","to":"w04366","kind":"word","surface":"حورلر","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-usul-kadimche-p018","to":"w00559","kind":"word","surface":"شرابلر","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-usul-kadimche-p021","to":"w05900","kind":"word","surface":"دخى","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-tukay-usul-kadimche-p024","to":"w00326","kind":"word","surface":"حمايت","anchor":{"paragraph":0,"token":5}},
+  {"from":"lib-tukay-usul-kadimche-p034","to":"w01454","kind":"word","surface":"راستلغن","anchor":{"paragraph":0,"token":6}}
 ]
