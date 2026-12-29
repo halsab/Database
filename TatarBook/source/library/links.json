@@ -422,5 +422,22 @@
   {"from":"lib-tukay-madrasa-shakertlar-p04","to":"w01741","kind":"word","surface":"گور","anchor":{"paragraph":0,"token":13}},
   {"from":"lib-tukay-madrasa-shakertlar-p05","to":"w02747","kind":"word","surface":"لذتلندك","anchor":{"paragraph":0,"token":10}},
   {"from":"lib-tukay-madrasa-shakertlar-p11","to":"w02833","kind":"word","surface":"منطق","anchor":{"paragraph":0,"token":2}},
-  {"from":"lib-tukay-madrasa-shakertlar-p20","to":"w02928","kind":"word","surface":"گرچه","anchor":{"paragraph":0,"token":4}}
+  {"from":"lib-tukay-madrasa-shakertlar-p20","to":"w02928","kind":"word","surface":"گرچه","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p001","to":"w05099","kind":"word","surface":"توقف","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p001","to":"w00959","kind":"word","surface":"طالبى","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p002","to":"w01459","kind":"word","surface":"زهرى","anchor":{"paragraph":0,"token":13}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p003","to":"w00943","kind":"word","surface":"جسمى","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p006","to":"w03600","kind":"word","surface":"صباوت","anchor":{"paragraph":0,"token":9}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p007","to":"w04092","kind":"word","surface":"فقرڭ","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p007","to":"w04524","kind":"word","surface":"فخرڭ","anchor":{"paragraph":0,"token":3}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p008","to":"w03992","kind":"word","surface":"رفعت","anchor":{"paragraph":0,"token":13}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p009","to":"w05625","kind":"word","surface":"نامڭ","anchor":{"paragraph":0,"token":17}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p011","to":"w04902","kind":"word","surface":"طيران","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p013","to":"w02220","kind":"word","surface":"انتظار","anchor":{"paragraph":0,"token":15}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w04471","kind":"word","surface":"طعام","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w05591","kind":"word","surface":"اسفلدر","anchor":{"paragraph":0,"token":12}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w04844","kind":"word","surface":"سفيلدر","anchor":{"paragraph":0,"token":13}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w00431","kind":"word","surface":"کفيلدر","anchor":{"paragraph":0,"token":17}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p015","to":"w04320","kind":"word","surface":"تزلزل","anchor":{"paragraph":0,"token":4}},
+  {"from":"lib-tukay-shakert-ber-tasadef-p016","to":"w04949","kind":"word","surface":"ترياق","anchor":{"paragraph":0,"token":11}}
 ]
