@@ -418,5 +418,9 @@
   {"from":"lib-nasiri-imam-azam-chayan-p04","to":"w05913","kind":"word","surface":"ظهور","anchor":{"paragraph":0,"token":46}},
   {"from":"lib-nasiri-imam-azam-chayan-p04","to":"w04949","kind":"word","surface":"ترياق","anchor":{"paragraph":0,"token":66}},
   {"from":"lib-nasiri-imam-azam-chayan-p04","to":"w04376","kind":"word","surface":"سقيم","anchor":{"paragraph":0,"token":69}},
-  {"from":"lib-nasiri-imam-azam-chayan-p05","to":"w05913","kind":"word","surface":"ظهورغه","anchor":{"paragraph":0,"token":24}}
+  {"from":"lib-nasiri-imam-azam-chayan-p05","to":"w05913","kind":"word","surface":"ظهورغه","anchor":{"paragraph":0,"token":24}},
+  {"from":"lib-tukay-madrasa-shakertlar-p04","to":"w01741","kind":"word","surface":"گور","anchor":{"paragraph":0,"token":13}},
+  {"from":"lib-tukay-madrasa-shakertlar-p05","to":"w02747","kind":"word","surface":"لذتلندك","anchor":{"paragraph":0,"token":10}},
+  {"from":"lib-tukay-madrasa-shakertlar-p11","to":"w02833","kind":"word","surface":"منطق","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-madrasa-shakertlar-p20","to":"w02928","kind":"word","surface":"گرچه","anchor":{"paragraph":0,"token":4}}
 ]
