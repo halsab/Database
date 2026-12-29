@@ -423,3 +423,20 @@ lib-tukay-madrasa-shakertlar	lib-tukay-madrasa-shakertlar-p04	0	13	گور	w01741
 lib-tukay-madrasa-shakertlar	lib-tukay-madrasa-shakertlar-p05	0	10	لذتلندك	w02747	88b78116d70b95824b6e851c99893358951e763027de1752bc6f456ce2fb36ad	Ләззәтләндек — наслаждались, прош. вр. 1 л. мн. от ләззәтләнү.
 lib-tukay-madrasa-shakertlar	lib-tukay-madrasa-shakertlar-p11	0	2	منطق	w02833	639683537982b098324c6827ecb94687b8b2d0073302de0b6a9ca20dd27f0594	Мантыйк — логика, название дисциплины в медресе.
 lib-tukay-madrasa-shakertlar	lib-tukay-madrasa-shakertlar-p20	0	4	گرچه	w02928	ed52f0d8a52d267d94b1de15d7cfd254f9f9873ce5f6a647d1c7b9a1e96b0b7b	Гәрчә — хотя, книжный уступительный союз.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p001	0	4	توقف	w05099	5b890081b96b864c451320b9d6a90e0740fb600e95d9fc4d03a0f144cfba3731	Тәвәкъкыф — остановка, задержка; герой приостанавливается.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p001	0	11	طالبى	w00959	5b890081b96b864c451320b9d6a90e0740fb600e95d9fc4d03a0f144cfba3731	Талиб — ученик в изафете талиби тәхсыйль.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p002	0	13	زهرى	w01459	ed57fdd87822426d30f21eb762297f7d192144b07bdff1f257be86020d5daeb0	Зәһре — яд, образ резкого холода, притяжательная форма.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p003	0	1	جسمى	w00943	a654c361edba97dff6165b333c6f013bc5ae678064c66c1ebfd4a7d32f2b63a4	Җисме — тело, притяжательная форма.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p006	0	9	صباوت	w03600	3b32e240c13aa3afb6ad394c435432f2f0ddb62a133d74d036fcc35ec9baf812	Сәбавәт — детство, образ колыбели детства.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p007	0	1	فقرڭ	w04092	8604b4003666f370c825d9619a201d820b37d21144b8605a9275b474395988ed	Фәкърең — твоя бедность, нужда.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p007	0	3	فخرڭ	w04524	8604b4003666f370c825d9619a201d820b37d21144b8605a9275b474395988ed	Фәхрең — твоя гордость.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p008	0	13	رفعت	w03992	33cafbdb64e11157603c3ccc80fb1085e7fa152d9c95254ac7759d40014f4309	Рифгать — возвышение, подъём.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p009	0	17	نامڭ	w05625	6f891057dba6771a1c291695863d8815e987ad5a53f2adcc69a0b082b55475bc	Намың — твоё имя.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p011	0	11	طيران	w04902	a20c23997c634e6bf1f938a70d509146b3d763b8a7dd5680cd4b9a81957dbfdd	Тайран — полёт, образ полёта в саду просвещения.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p013	0	15	انتظار	w02220	bd6a82e0e9ad648db69f778180a9b5992dce622e0e946333518f118b2323a5dd	Интизар — ожидание; не жди содержания от скупого.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p014	0	2	طعام	w04471	f5c14e9fa7fabc9f6aa57ed9953ed09098edf9bbdf88d04edccf996683b6b94c	Тәгам — пища.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p014	0	12	اسفلدر	w05591	f5c14e9fa7fabc9f6aa57ed9953ed09098edf9bbdf88d04edccf996683b6b94c	Әсфәлдер — нижайший; характеристика алчности, предикативная форма.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p014	0	13	سفيلدر	w04844	f5c14e9fa7fabc9f6aa57ed9953ed09098edf9bbdf88d04edccf996683b6b94c	Сәфилдер — низкий, подлый; характеристика алчности.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p014	0	17	کفيلدر	w00431	f5c14e9fa7fabc9f6aa57ed9953ed09098edf9bbdf88d04edccf996683b6b94c	Кәфилдер — гарант, обеспечивающий пропитание.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p015	0	4	تزلزل	w04320	8b87b76e8fc4fe67cb2f8da0ee8a3cb09567dd56831476aeed8568b5402ae7a2	Тәзәлзел — содрогание, колебание.
+lib-tukay-shakert-ber-tasadef	lib-tukay-shakert-ber-tasadef-p016	0	11	ترياق	w04949	59c86aa17f3b667ff5fe52289f866c9a84c64b7e34e1ae408025c81ddf796509	Тирьяк — противоядие, метафора утешения боли.
