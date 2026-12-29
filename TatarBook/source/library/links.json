@@ -439,5 +439,20 @@
   {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w04844","kind":"word","surface":"سفيلدر","anchor":{"paragraph":0,"token":13}},
   {"from":"lib-tukay-shakert-ber-tasadef-p014","to":"w00431","kind":"word","surface":"کفيلدر","anchor":{"paragraph":0,"token":17}},
   {"from":"lib-tukay-shakert-ber-tasadef-p015","to":"w04320","kind":"word","surface":"تزلزل","anchor":{"paragraph":0,"token":4}},
-  {"from":"lib-tukay-shakert-ber-tasadef-p016","to":"w04949","kind":"word","surface":"ترياق","anchor":{"paragraph":0,"token":11}}
+  {"from":"lib-tukay-shakert-ber-tasadef-p016","to":"w04949","kind":"word","surface":"ترياق","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w05911","kind":"word","surface":"قديم","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w02180","kind":"word","surface":"جواهر","anchor":{"paragraph":0,"token":19}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w05105","kind":"word","surface":"نقصان","anchor":{"paragraph":0,"token":30}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w00392","kind":"word","surface":"ظاهر","anchor":{"paragraph":0,"token":31}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w00411","kind":"word","surface":"قصد","anchor":{"paragraph":0,"token":36}},
+  {"from":"lib-nasiri-padishah-ete-p01","to":"w00877","kind":"word","surface":"صحراغه","anchor":{"paragraph":0,"token":57}},
+  {"from":"lib-nasiri-padishah-ete-p02","to":"w04567","kind":"word","surface":"تفرج","anchor":{"paragraph":0,"token":18}},
+  {"from":"lib-nasiri-padishah-ete-p02","to":"w01522","kind":"word","surface":"فرمانن","anchor":{"paragraph":0,"token":51}},
+  {"from":"lib-nasiri-padishah-ete-p02","to":"w05067","kind":"word","surface":"ادا","anchor":{"paragraph":0,"token":52}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w03376","kind":"word","surface":"مقدم","anchor":{"paragraph":0,"token":9}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w00400","kind":"word","surface":"عزت","anchor":{"paragraph":0,"token":16}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w03479","kind":"word","surface":"انانيتنى","anchor":{"paragraph":0,"token":25}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w03785","kind":"word","surface":"صيدنده","anchor":{"paragraph":0,"token":36}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w04672","kind":"word","surface":"تمنى","anchor":{"paragraph":0,"token":78}},
+  {"from":"lib-nasiri-padishah-ete-p03","to":"w04331","kind":"word","surface":"ابدا","anchor":{"paragraph":0,"token":81}}
 ]
