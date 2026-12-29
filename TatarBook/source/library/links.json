@@ -309,5 +309,19 @@
   {"from":"lib-tukay-miyaubike-p076","to":"w05866","kind":"word","surface":"ظالم","anchor":{"paragraph":0,"token":7}},
   {"from":"lib-tukay-miyaubike-p077","to":"w00056","kind":"word","surface":"مرثيه","anchor":{"paragraph":0,"token":0}},
   {"from":"lib-tukay-miyaubike-p078","to":"w02144","kind":"word","surface":"آخرتكه","anchor":{"paragraph":0,"token":3}},
-  {"from":"lib-tukay-miyaubike-p079","to":"w00072","kind":"word","surface":"ظلم","anchor":{"paragraph":0,"token":3}}
+  {"from":"lib-tukay-miyaubike-p079","to":"w00072","kind":"word","surface":"ظلم","anchor":{"paragraph":0,"token":3}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p012","to":"w00432","kind":"word","surface":"گويا","anchor":{"paragraph":0,"token":21}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p023","to":"w00130","kind":"word","surface":"شفق","anchor":{"paragraph":0,"token":55}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p034","to":"w01515","kind":"word","surface":"علامتى","anchor":{"paragraph":0,"token":3}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p037","to":"w01828","kind":"word","surface":"خسته","anchor":{"paragraph":0,"token":26}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p038","to":"w00082","kind":"word","surface":"دقت","anchor":{"paragraph":0,"token":14}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p044","to":"w03618","kind":"word","surface":"خصوصا","anchor":{"paragraph":0,"token":8}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p044","to":"w00085","kind":"word","surface":"اميد","anchor":{"paragraph":0,"token":29}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p044","to":"w00108","kind":"word","surface":"مسكينگه","anchor":{"paragraph":0,"token":34}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p044","to":"w05725","kind":"word","surface":"شادلاندر‌و","anchor":{"paragraph":0,"token":41}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p055","to":"w05867","kind":"word","surface":"مرتبه","anchor":{"paragraph":0,"token":20}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p062","to":"w04405","kind":"word","surface":"نغمه‌لر","anchor":{"paragraph":0,"token":26}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p062","to":"w00491","kind":"word","surface":"وفا","anchor":{"paragraph":0,"token":68}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p070","to":"w00925","kind":"word","surface":"سعادت","anchor":{"paragraph":0,"token":101}},
+  {"from":"lib-kamal-bakhet-ezlaganda-p070","to":"w05882","kind":"word","surface":"معصوم","anchor":{"paragraph":0,"token":105}}
 ]
