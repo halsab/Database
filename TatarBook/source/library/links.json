@@ -403,5 +403,9 @@
   {"from":"lib-amirhan-millet-tarakky-itteru-p03","to":"w01887","kind":"word","surface":"نظامينه","anchor":{"paragraph":0,"token":10}},
   {"from":"lib-amirhan-millet-tarakky-itteru-p05","to":"w00472","kind":"word","surface":"مطلق","anchor":{"paragraph":0,"token":37}},
   {"from":"lib-amirhan-millet-tarakky-itteru-p16","to":"w00467","kind":"word","surface":"موافق","anchor":{"paragraph":0,"token":17}},
-  {"from":"lib-amirhan-millet-tarakky-itteru-p20","to":"w04224","kind":"word","surface":"رديه‌لرندن","anchor":{"paragraph":0,"token":37}}
+  {"from":"lib-amirhan-millet-tarakky-itteru-p20","to":"w04224","kind":"word","surface":"رديه‌لرندن","anchor":{"paragraph":0,"token":37}},
+  {"from":"lib-tukay-muzhik-yokysy-subtitle","to":"w01957","kind":"word","surface":"مشهور","anchor":{"paragraph":0,"token":1}},
+  {"from":"lib-tukay-muzhik-yokysy-p003","to":"w01285","kind":"word","surface":"أندر","anchor":{"paragraph":0,"token":0}},
+  {"from":"lib-tukay-muzhik-yokysy-p005","to":"w01795","kind":"word","surface":"كيبانڭ","anchor":{"paragraph":0,"token":2}},
+  {"from":"lib-tukay-muzhik-yokysy-p007","to":"w01741","kind":"word","surface":"گورده","anchor":{"paragraph":0,"token":11}}
 ]
