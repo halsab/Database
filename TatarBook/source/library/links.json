@@ -323,5 +323,17 @@
   {"from":"lib-kamal-bakhet-ezlaganda-p062","to":"w04405","kind":"word","surface":"نغمه‌لر","anchor":{"paragraph":0,"token":26}},
   {"from":"lib-kamal-bakhet-ezlaganda-p062","to":"w00491","kind":"word","surface":"وفا","anchor":{"paragraph":0,"token":68}},
   {"from":"lib-kamal-bakhet-ezlaganda-p070","to":"w00925","kind":"word","surface":"سعادت","anchor":{"paragraph":0,"token":101}},
-  {"from":"lib-kamal-bakhet-ezlaganda-p070","to":"w05882","kind":"word","surface":"معصوم","anchor":{"paragraph":0,"token":105}}
+  {"from":"lib-kamal-bakhet-ezlaganda-p070","to":"w05882","kind":"word","surface":"معصوم","anchor":{"paragraph":0,"token":105}},
+  {"from":"lib-nasiri-hindstanda-musafir-p01","to":"w02003","kind":"word","surface":"مسافرلر","anchor":{"paragraph":0,"token":17}},
+  {"from":"lib-nasiri-hindstanda-musafir-p01","to":"w04921","kind":"word","surface":"حماملردان","anchor":{"paragraph":0,"token":25}},
+  {"from":"lib-nasiri-hindstanda-musafir-p02","to":"w05900","kind":"word","surface":"دخى","anchor":{"paragraph":0,"token":28}},
+  {"from":"lib-nasiri-hindstanda-musafir-p03","to":"w03594","kind":"word","surface":"خلافدر","anchor":{"paragraph":0,"token":6}},
+  {"from":"lib-nasiri-hindstanda-musafir-p04","to":"w03556","kind":"word","surface":"حمله","anchor":{"paragraph":0,"token":57}},
+  {"from":"lib-nasiri-hindstanda-musafir-p04","to":"w00326","kind":"word","surface":"حمايه","anchor":{"paragraph":0,"token":63}},
+  {"from":"lib-nasiri-hindstanda-musafir-p06","to":"w00814","kind":"word","surface":"ولايتندن","anchor":{"paragraph":0,"token":22}},
+  {"from":"lib-nasiri-hindstanda-musafir-p06","to":"w01442","kind":"word","surface":"حاجت","anchor":{"paragraph":0,"token":38}},
+  {"from":"lib-nasiri-hindstanda-musafir-p07","to":"w04941","kind":"word","surface":"هلاكتدن","anchor":{"paragraph":0,"token":11}},
+  {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w00378","kind":"word","surface":"شقاوت","anchor":{"paragraph":0,"token":23}},
+  {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w04511","kind":"word","surface":"وحله","anchor":{"paragraph":0,"token":73}},
+  {"from":"lib-nasiri-hindstanda-musafir-p08","to":"w00449","kind":"word","surface":"مغفرتنه","anchor":{"paragraph":0,"token":78}}
 ]
